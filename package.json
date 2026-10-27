@@ -1,0 +1,39 @@
+{
+  "name": "practica-aw",
+  "version": "1.0.0",
+  "main": "app.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "dev": "nodemon app.js"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/rubenercio/practica-aw.git"
+  },
+  "keywords": [
+    "aplicaciones",
+    "web",
+    "node",
+    "cliente",
+    "servidor",
+    "choped"
+  ],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/rubenercio/practica-aw/issues"
+  },
+  "homepage": "https://github.com/rubenercio/practica-aw#readme",
+  "description": "",
+  "dependencies": {
+    "cookie-parser": "^1.4.7",
+    "ejs": "^7.0.1",
+    "express": "^5.3.0",
+    "express-session": "^1.19.0",
+    "morgan": "^1.12.1",
+    "mysql2": "^3.24.6"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.14"
+  }
+}
