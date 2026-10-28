@@ -9,11 +9,16 @@
 </head>
 <body>
     <%- include('partials/header') %>
-    <body>
+    <body class="d-flex flex-column min-vh-100">
         <div class="container rounded bg-light mt-3">
             <h5>Bienvenido/a a la Plataforma web de gestión del Centro de Formación</h5>
             <p>Aquí puedes gestionar aulas, cursos, docentes, matrículas...</p>
+            <div class="container rounded bg-warning mt-5 py-2">
+                <h5>¿No estás registrado/a? Hazlo aquí</h5>
+                <a class="btn btn-primary" href="/auth">Registrarse</a>
+            </div>
         </div>
     </body>
+    <%- include('partials/footer') %>
 </body>
 </html>
