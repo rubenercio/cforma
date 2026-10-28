@@ -10,12 +10,13 @@ const PORT = 3000;
 
 const pool = require('./config/db');
 
+/*
 pool.getConnection()
     .then(() => console.log('Conectado a la BD ✔'))
     .catch(err => {
         console.error('Error al conectar a la BD ✘', err);
         process.exit(1);
-    });
+    }); */
 
 app.use(morgan('dev'));
 app.use(express.json());
