@@ -8,9 +8,9 @@ const session = require('express-session');
 
 const PORT = 3000;
 
+/*
 const pool = require('./config/db');
 
-/*
 pool.getConnection()
     .then(() => console.log('Conectado a la BD ✔'))
     .catch(err => {
