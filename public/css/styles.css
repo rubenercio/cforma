@@ -7,3 +7,17 @@
     max-width: 100%;
     height: 100px;
 }
+
+body.alto-contraste {
+    background-color: #000 !important;
+    color: #ff0 !important;
+}
+
+body.alto-contraste a {
+    color: #0ff !important;
+}
+
+body.alto-contraste .card {
+    background-color: #111 !important;
+    border: 2px solid #ff0 !important;
+}
