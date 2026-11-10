@@ -46,13 +46,13 @@ const indexRoutes = require('./routes/');
 const cursosRoutes = require('./routes/cursos');
 const aulasRoutes = require('./routes/admin/aulas');
 const docentesRoutes = require('./routes/admin/docentes');
-const authRoutes = require('./routes/auth');
+const authRoutes = require('./routes/autenticacion');
 
 app.use('/', indexRoutes);
 app.use('/cursos', cursosRoutes);
 app.use('/aulas', aulasRoutes);
 app.use('/docentes', docentesRoutes);
-app.use('/auth', authRoutes);
+app.use('/autenticacion', authRoutes);
 
 app.listen(PORT, () => {
     console.log(`Web del Centro en ejecución en http://localhost:${PORT}`);

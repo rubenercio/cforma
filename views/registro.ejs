@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Página de registro</title>
+    <link rel="stylesheet" href="/css/styles.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
+        crossorigin="anonymous"></script>
+</head>
+
+    <body class="d-flex flex-column min-vh-100">
+        <%- include('partials/header') %>
+        
+        <main class="container my-4 flex-grow-1">
+            <div class="row justify-content-center">
+                <div class="col-12 col-md-8 col-lg-6">
+                    <div class="card shadow-sm">
+                        <div class="card-body p-4">
+                            <h1 class="h4 mb-3">Formulario de registro</h1>
+        
+                            <form id="formRegistro" action="/autenticacion/registro" method="POST" novalidate>
+                                <div class="row">
+                                    <div class="col-md-6 mb-3">
+                                        <label for="nombre" class="form-label">Nombre</label>
+                                        <input type="text" id="nombre" name="nombre" class="form-control">
+                                        <div class="respuesta-invalida"></div>
+                                    </div>
+                                    <div class="col-md-6 mb-3">
+                                        <label for="apellidos" class="form-label">Apellidos</label>
+                                        <input type="text" id="apellidos" name="apellidos" class="form-control">
+                                        <div class="respuesta-invalida"></div>
+                                    </div>
+                                </div>
+                                <div class="mb-3">
+                                    <label for="email" class="form-label">Correo electrónico</label>
+                                    <input type="email" id="email" name="email" class="form-control">
+                                    <div class="respuesta-invalida"></div>
+                                </div>
+                                <div class="mb-3">
+                                    <label for="password" class="form-label">Contraseña</label>
+                                    <input type="password" id="password" name="password" class="form-control"
+                                        aria-describedby="ayudaPass">
+                                    <div id="ayudaPass" class="form-text">6-10 caracteres, con mayúscula, minúscula, número y
+                                        símbolo.</div>
+                                    <div class="respuesta-invalida"></div>
+                                </div>
+                                <div class="mb-3">
+                                    <label for="repass" class="form-label">Repetir contraseña</label>
+                                    <input type="password" id="repass" name="repass" class="form-control">
+                                    <div class="respuesta-invalida"></div>
+                                </div>
+                                <button type="submit" class="btn btn-primary w-100">Registrarme</button>
+                            </form>
+        
+                            <p class="text-center mt-3 mb-0">¿Ya tienes cuenta? <a href="/autenticacion/login">Inicia sesión</a></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+        <%- include('partials/footer') %>
+        <script src="/js/registro.js"></script>
+    </body>
+</html>

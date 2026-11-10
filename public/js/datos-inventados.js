@@ -1,0 +1,80 @@
+[
+    {
+        "id": "CUR-2025-001",
+        "nombre": "Introducción al Desarrollo Web",
+        "descripcion": "Curso básico para aprender HTML, CSS y JavaScript desde cero, orientado a la creación de páginas web modernas y responsivas.",
+        "docenteResponsable": "María López García",
+        "aula": "Aula 204 - Edificio B",
+        "fechaInicio": "2025-09-15",
+        "fechaFin": "2025-12-20",
+        "horario": "Lunes y miércoles de 18:00 a 20:00",
+        "plazasMaximas": 30,
+        "imagen": "/img/cursos/desarrollo-web.jpg",
+        "estado": true
+    },
+    {
+        "id": "CUR-2025-002",
+        "nombre": "Bases de Datos con MySQL",
+        "descripcion": "Aprende a diseñar, crear y consultar bases de datos relacionales usando MySQL, incluyendo modelado y optimización de consultas.",
+        "docenteResponsable": "Carlos Ruiz Fernández",
+        "aula": "Laboratorio de Informática 1",
+        "fechaInicio": "2025-10-01",
+        "fechaFin": "2026-01-15",
+        "horario": "Martes y jueves de 16:00 a 18:00",
+        "plazasMaximas": 25,
+        "imagen": "/img/cursos/mysql.jpg",
+        "estado": true
+    },
+    {
+        "id": "CUR-2025-003",
+        "nombre": "Desarrollo de Aplicaciones Móviles",
+        "descripcion": "Curso práctico sobre el desarrollo de aplicaciones para Android e iOS utilizando frameworks multiplataforma como Flutter.",
+        "docenteResponsable": "Ana Torres Molina",
+        "aula": "Aula 310 - Edificio A",
+        "fechaInicio": "2025-11-05",
+        "fechaFin": "2026-02-28",
+        "horario": "Viernes de 17:00 a 21:00",
+        "plazasMaximas": 20,
+        "imagen": "/img/cursos/apps-moviles.jpg",
+        "estado": false
+    },
+    {
+        "id": "CUR-2025-004",
+        "nombre": "Fundamentos de Ciberseguridad",
+        "descripcion": "Introducción a los conceptos esenciales de seguridad informática: amenazas, criptografía, seguridad en redes y buenas prácticas.",
+        "docenteResponsable": "Javier Sánchez Prieto",
+        "aula": "Aula 105 - Edificio C",
+        "fechaInicio": "2026-01-10",
+        "fechaFin": "2026-04-10",
+        "horario": "Lunes y miércoles de 19:00 a 21:00",
+        "plazasMaximas": 35,
+        "imagen": "/img/cursos/ciberseguridad.jpg",
+        "estado": true
+    },
+    {
+        "id": "CUR-2025-005",
+        "nombre": "Python para Ciencia de Datos",
+        "descripcion": "Aprende a utilizar Python, NumPy, Pandas y Matplotlib para analizar y visualizar datos de forma efectiva.",
+        "docenteResponsable": "Lucía Ramírez Ortega",
+        "aula": "Laboratorio de Informática 2",
+        "fechaInicio": "2025-09-20",
+        "fechaFin": "2025-12-15",
+        "horario": "Sábados de 09:00 a 13:00",
+        "plazasMaximas": 28,
+        "imagen": "/img/cursos/python-datos.jpg",
+        "estado": false
+    },
+    {
+        "id": "CUR-2025-006",
+        "nombre": "Diseño UX/UI",
+        "descripcion": "Curso de diseño de experiencia e interfaz de usuario, centrado en usabilidad, prototipado y herramientas como Figma.",
+        "docenteResponsable": "Diego Navarro Campos",
+        "aula": "Aula 208 - Edificio B",
+        "fechaInicio": "2026-02-01",
+        "fechaFin": "2026-05-15",
+        "horario": "Martes y jueves de 18:30 a 20:30",
+        "plazasMaximas": 22,
+        "imagen": "/img/cursos/ux-ui.jpg",
+        "estado": true
+    }
+]
