@@ -13,7 +13,7 @@ let modalBootstrap = null;
 document.addEventListener('DOMContentLoaded', init);
 
 async function init() {
-    modalBootstrap = new bootstrap.Modal(document.getElementById('modalCurso'));
+    modalBootstrap = new bootstrap.Modal(document.getElementById('modalCur so'));
     try {
         const resp = await fetch('/api/cursos');
         if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
