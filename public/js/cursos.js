@@ -160,13 +160,13 @@ function abrirModal(curso) {
 }
 
 function aplicarFiltros() {
-    const texto = buscador.value.toLowerCase().trim();
+    const texto = buscador.value.toLowerCase().trim(); // si el texto es '' devolvera true
     const estado = filtroEstado.value;
 
     let filtrados = cursos.filter(c => {
         const coincideTexto =
             c.nombre.toLowerCase().includes(texto) ||
-            c.docente.toLowerCase().includes(texto);
+            c.docente.toLowerCase().includes(texto);  // cambiar A Regex
 
         const coincideEstado =
             estado === 'todos' ||
