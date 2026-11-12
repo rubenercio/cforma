@@ -1,6 +1,9 @@
 <header>
     <div class="container-fluid bg-dark d-flex justify-content-between align-items-center">
         <img src="/img/logo.png" class="logo">
+        <% if (usuario) { %>
+            <h2 class="bienvenida">Bienvenido, <%= usuario.nombre %></h3>
+        <% } %>
         <h1 class="titulo">Gestión del Centro de Formación</h3>
     </div>
     <nav class="navbar navbar-expand-sm navbar-dark bg-dark">

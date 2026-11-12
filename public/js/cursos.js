@@ -13,7 +13,7 @@ let modalBootstrap = null;
 document.addEventListener('DOMContentLoaded', init);
 
 async function init() {
-    modalBootstrap = new bootstrap.Modal(document.getElementById('modalCur so'));
+    modalBootstrap = new bootstrap.Modal(document.getElementById('modalCurso'));
     try {
         const resp = await fetch('/api/cursos');
         if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
@@ -136,7 +136,7 @@ function abrirModal(curso) {
 
     const campos = [
         ['Identificador', curso.id],
-        ['Docente responsable', curso.docenteResponsable],
+        ['Docente responsable', curso.docente],
         ['Aula asignada', curso.aula],
         ['Fecha de inicio', curso.inicio],
         ['Fecha de finalización', curso.fin],
@@ -166,7 +166,7 @@ function aplicarFiltros() {
     let filtrados = cursos.filter(c => {
         const coincideTexto =
             c.nombre.toLowerCase().includes(texto) ||
-            c.docenteResponsable.toLowerCase().includes(texto);
+            c.docente.toLowerCase().includes(texto);
 
         const coincideEstado =
             estado === 'todos' ||

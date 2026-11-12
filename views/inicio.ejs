@@ -28,44 +28,10 @@
                         <a class="btn btn-primary" href="/cursos">Ver catálogo de cursos</a>
                 <% } %>
             </div>
-            <button type="button" class="btn btn-primary position-fixed bottom-0 end-0 m-3 rounded-circle shadow"
-                style="z-index: 1050;" data-bs-toggle="offcanvas" data-bs-target="#panelAccesibilidad"
-                aria-label="Abrir panel de accesibilidad">
-                <i class="bi bi-universal-access"></i>
-            </button>
             
-            <!-- Panel deslizante (offcanvas) -->
-            <div class="offcanvas offcanvas-end" tabindex="-1" id="panelAccesibilidad">
-                <div class="offcanvas-header">
-                    <h5 class="offcanvas-title">Accesibilidad</h5>
-                    <button type="button" class="btn-close" data-bs-dismiss="offcanvas"></button>
-                </div>
-                <div class="offcanvas-body">
-                    <div class="mb-3">
-                        <label class="form-label">Tema</label>
-                        <div class="btn-group w-100" role="group">
-                            <button type="button" class="btn btn-outline-secondary" data-tema="light">Claro</button>
-                            <button type="button" class="btn btn-outline-secondary" data-tema="dark">Oscuro</button>
-                        </div>
-                    </div>
-                    
-                    <div class="mb-3">
-                        <label class="form-label">Tamaño de fuente</label>
-                        <div class="btn-group w-100" role="group">
-                            <button type="button" class="btn btn-outline-secondary" data-fuente="16">A</button>
-                            <button type="button" class="btn btn-outline-secondary" data-fuente="18">A+</button>
-                            <button type="button" class="btn btn-outline-secondary" data-fuente="20">A++</button>
-                        </div>
-                    </div>
-                    
-                    <div class="form-check form-switch">
-                        <input class="form-check-input" type="checkbox" id="toggleContraste">
-                        <label class="form-check-label" for="toggleContraste">Alto contraste</label>
-                    </div>
-                </div>
-            </div>
         </main>
         <%- include('partials/footer') %>
+        <%- include('partials/accesibilidad') %>
         <script src="/js/accesibilidad.js"></script>
     </body>
 </html>

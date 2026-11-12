@@ -21,3 +21,7 @@ body.alto-contraste .card {
     background-color: #111 !important;
     border: 2px solid #ff0 !important;
 }
+
+.bienvenida {
+    color:rgba(255, 251, 251, 0.55);
+}
