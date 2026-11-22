@@ -26,7 +26,7 @@
 
                             <div id="alertaRegistro" class="alert alert-danger d-none" role="alert"></div>
 
-                            <form id="formIncio" action="/login" method="POST" novalidate>
+                            <form id="formIncio" action="/autenticacion/login" method="POST" novalidate>
                                 <div class="mb-3">
                                     <label for="email" class="form-label">Correo electrónico</label>
                                     <input type="email" id="email" name="email" class="form-control">
@@ -50,7 +50,6 @@
         </main>
         <%- include('partials/footer') %>
         <%- include('partials/accesibilidad') %>
-        <script src="/js/registro.js"></script>
         <script src="/js/accesibilidad.js"></script>
 </body>
 

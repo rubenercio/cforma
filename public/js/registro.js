@@ -18,9 +18,9 @@ form.addEventListener('submit', async (e) => {
     const regexEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
     const regexPass = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[^a-zA-Z\d]).{6,10}$/;
 
-    const { nombre, apellidos, email, password, repass } = form.elements;
+    const { nombre, email, password, repass } = form.elements;
 
-    [nombre, apellidos].forEach(campo => {
+    [nombre].forEach(campo => {
         if (!campo.value.trim()) { marcarError(campo, 'Campo obligatorio'); ok = false; }
         else marcarOk(campo);
     });

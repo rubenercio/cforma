@@ -29,6 +29,40 @@ const autenticacionC = {
             console.error(err);
             res.status(500).render('registro', { usuario: null, error: 'Error interno al registrar' });
         }
+    },
+
+    async iniciarSesion(req, res) {
+        const { email, password } = req.body;
+
+        try {
+            const usuario = await usuarioM.buscarPorCorreo(email);
+
+            const comp = await bcrypt.compare(password, usuario.password);
+            if (!comp) {
+                return res.render('login', { error: 'Contraseña incorrecta' });
+            }
+
+            req.session.usuario = { id: usuario.id, nombre: usuario.nombre, email: usuario.email, rol: usuario.rol };
+            res.redirect('/');
+        } catch (err) {
+            console.error(err);
+            res.status(500).render('login', { usuario: null, error: 'Error interno al iniciar sesión' });
+        }
+    },
+
+    mostrarIniciarSesion(req, res) {
+        res.render('login', { usuario: req.session.usuario || null, error: null });
+    },
+
+    async cerrarSesion(req, res) {
+        req.session.destroy((err) => {
+            if (err) {
+                console.error('Error al cerrar sesión:', err);
+                return res.redirect('/');
+            }
+            res.clearCookie('connect.sid');
+            res.redirect('/');
+        });
     }
 };
 

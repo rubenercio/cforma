@@ -6,8 +6,10 @@ router.get('/registro', autenticacionC.mostrarRegistro);
 
 router.post('/registro', autenticacionC.procesarRegistro);
 
-router.get('/login', (req, res) => {
-    res.render('login', { usuario: req.session.usuario || null });
-});
+router.get('/login', autenticacionC.mostrarIniciarSesion);
+
+router.post('/login', autenticacionC.iniciarSesion);
+
+router.post('/logout', autenticacionC.cerrarSesion);
 
 module.exports = router;
