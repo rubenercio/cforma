@@ -8,7 +8,7 @@ const session = require('express-session');
 
 const PORT = 3000;
 
-/*
+
 const pool = require('./config/db');
 
 pool.getConnection()
@@ -16,7 +16,7 @@ pool.getConnection()
     .catch(err => {
         console.error('Error al conectar a la BD ✘', err);
         process.exit(1);
-    }); */
+});
 
 app.use(morgan('dev'));
 app.use(express.json());
@@ -42,11 +42,11 @@ app.set('view engine', 'ejs');
 /* ======================
      ROUTES
    ====================== */
-const indexRoutes = require('./routes/');
-const cursosRoutes = require('./routes/cursos');
-const aulasRoutes = require('./routes/admin/aulas');
-const docentesRoutes = require('./routes/admin/docentes');
-const authRoutes = require('./routes/autenticacion');
+const indexRoutes = require('./routes/indexR');
+const cursosRoutes = require('./routes/cursosR');
+const aulasRoutes = require('./routes/admin/aulasR');
+const docentesRoutes = require('./routes/admin/docentesR');
+const authRoutes = require('./routes/autenticacionR');
 const apiRoutes = require('./routes/api');
 app.use('/', indexRoutes);
 app.use('/cursos', cursosRoutes);
@@ -55,6 +55,37 @@ app.use('/docentes', docentesRoutes);
 app.use('/autenticacion', authRoutes);
 
 app.use('/api', apiRoutes);
+
+app.use((req, res, next) => {
+    // Si la petición iba a /api/..., responde con JSON
+    if (req.originalUrl.startsWith('/api')) {
+        return res.status(404).json({ error: 'Recurso de API no encontrado' });
+    }
+
+    res.status(404).render('error', {
+        titulo: '404 - Página no encontrada',
+        codigo: 404,
+        mensaje: `La ruta "${req.originalUrl}" no existe en este servidor.`,
+        usuario: req.session?.usuario || null
+    });
+});
+
+app.use((err, req, res, next) => {
+    console.error('Error en el servidor:', err.stack);
+
+    const status = err.status || 500;
+
+    if (req.originalUrl.startsWith('/api')) {
+        return res.status(status).json({ error: err.message || 'Error interno del servidor' });
+    }
+
+    res.status(status).render('error', {
+        titulo: `${status} - Error del servidor`,
+        codigo: status,
+        mensaje: 'Ha ocurrido un problema inesperado. Inténtalo de nuevo más tarde.',
+        usuario: req.session?.usuario || null
+    });
+});
 
 app.listen(PORT, () => {
     console.log(`Web del Centro en ejecución en http://localhost:${PORT}`);
