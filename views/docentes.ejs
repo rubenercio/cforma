@@ -12,12 +12,50 @@
 <body class="d-flex flex-column min-vh-100">
     <%- include('partials/header') %>
     <body>
-        <div class="container rounded bg-light mt-3">
-            <h2>Aquí se van a mostrar los docentes</h2>
-            <table>
-                
-            </table>
-        </div>
+        <main class="container my-4 flex-grow-1">
+            <div class="rounded bg-light p-3 mb-3">
+                <h2 class="h3 mb-0">Listado de los docentes</h2>
+            </div>
+            <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
+                <% if (docentes) { %>
+                    <% docentes.forEach(d => { %>
+                        <div class="col ">
+                            <div class="card h-100 shadow-sm">
+                                <img class="card-img-top" src="<%= d.imagen %>" alt="Foto de <%= d.nombre %>" onError="this.src='/img/noImage.jpg'">
+                                
+                                <div class="card-body d-flex flex-column">
+                                    <h5 class="card-title"><%= d.nombre %></h3>
+                                    <p class="text-primary fw-semibold mb-2">
+                                        <i class="bi bi-award"></i> <%= d.especialidad %>
+                                    </p>
+                                </div>
+                                <ul class="list-unstyled text-muted small mb-3">
+                                    <li class="mb-1">
+                                        <i class="bi bi-envelope-fill"></i> <%= d.email %>
+                                    </li>
+                                    <li>
+                                        <i class="bi bi-telephone-fill"></i> <%= d.telefono || 'Sin teléfono' %>
+                                    </li>
+                                </ul>
+
+                                <!-- Estado -->
+                                <div class="mt-auto">
+                                    <span class="badge <%= d.activo ? 'bg-success' : 'bg-secondary' %>">
+                                        <%= d.activo ? 'Activo' : 'Inactivo' %>
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+                    <% }) %>
+                <% } else { %>
+                <div class="col-12">
+                    <div class="alert alert-warning text-center">
+                        No hay docentes registrados en este momento.
+                    </div>
+                </div>
+                % } %>
+            </div>
+        </main>
     </body>
     <%- include('partials/footer') %>
     <%- include('partials/accesibilidad') %>
