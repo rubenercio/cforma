@@ -11,33 +11,33 @@
 </head>
 <body class="d-flex flex-column min-vh-100">
     <%- include('partials/header') %>
-    <body>
-        <main class="container my-4 flex-grow-1">
-            <div class="rounded bg-light p-3 mb-3">
-                <h2 class="h3 mb-0">Listado de los docentes</h2>
-            </div>
-            <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
-                <% if (docentes) { %>
-                    <% docentes.forEach(d => { %>
-                        <div class="col ">
-                            <div class="card h-100 shadow-sm">
-                                <img class="card-img-top" src="<%= d.imagen %>" alt="Foto de <%= d.nombre %>" onError="this.src='/img/noImage.jpg'">
-                                
-                                <div class="card-body d-flex flex-column">
-                                    <h5 class="card-title"><%= d.nombre %></h3>
-                                    <p class="text-primary fw-semibold mb-2">
-                                        <i class="bi bi-award"></i> <%= d.especialidad %>
-                                    </p>
-                                </div>
+    <main class="container my-4 flex-grow-1">
+        <div class="rounded bg-light p-3 mb-3">
+            <h2 class="h3 mb-0">Listado de los docentes</h2>
+        </div>
+        <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
+            <% if (locals.docentes) { %>
+                <% docentes.forEach(d => { %>
+                    <div class="col">
+                        <div class="card h-100 shadow-sm">
+                            <img class="card-img-top" src="/img/docentes/<%= d.foto %>" alt="Foto de <%= d.nombre %>" 
+                                onError="this.src='/img/noImage.jpg'">                        
+                            <div class="card-body d-flex flex-column">
+                                <h5 class="card-title"><%= d.nombre %></h5>
+                                <p class="text-primary fw-semibold mb-2">
+                                    <i class="bi bi-award"></i> <%= d.especialidad %>
+                                </p>
                                 <ul class="list-unstyled text-muted small mb-3">
                                     <li class="mb-1">
-                                        <i class="bi bi-envelope-fill"></i> <%= d.email %>
+                                        <i class="bi bi-envelope-fill"></i>
+                                        <%= d.email %>
                                     </li>
                                     <li>
-                                        <i class="bi bi-telephone-fill"></i> <%= d.telefono || 'Sin teléfono' %>
+                                        <i class="bi bi-telephone-fill"></i>
+                                        <%= d.telefono || 'Sin teléfono' %>
                                     </li>
                                 </ul>
-
+                                
                                 <!-- Estado -->
                                 <div class="mt-auto">
                                     <span class="badge <%= d.activo ? 'bg-success' : 'bg-secondary' %>">
@@ -46,17 +46,17 @@
                                 </div>
                             </div>
                         </div>
-                    <% }) %>
-                <% } else { %>
-                <div class="col-12">
-                    <div class="alert alert-warning text-center">
-                        No hay docentes registrados en este momento.
                     </div>
+                <% }) %>
+            <% } else { %>
+            <div class="col-12">
+                <div class="alert alert-warning text-center">
+                    No hay docentes registrados en este momento.
                 </div>
-                % } %>
             </div>
-        </main>
-    </body>
+            <% } %>
+        </div>
+    </main>
     <%- include('partials/footer') %>
     <%- include('partials/accesibilidad') %>
     <script src="/js/accesibilidad.js"></script>
