@@ -20,7 +20,7 @@
                 <% docentes.forEach(d => { %>
                     <div class="col">
                         <div class="card h-100 shadow-sm">
-                            <img class="card-img-top" src="/img/docentes/<%= d.foto %>" alt="Foto de <%= d.nombre %>" 
+                            <img class="card-img-top" src="<%= d.foto %>" alt="Foto de <%= d.nombre %>" 
                                 onError="this.src='/img/noImage.jpg'">                        
                             <div class="card-body d-flex flex-column">
                                 <h5 class="card-title"><%= d.nombre %></h5>

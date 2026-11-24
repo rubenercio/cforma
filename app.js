@@ -64,7 +64,7 @@ app.use((req, res, next) => {
 
     res.status(404).render('error', {
         titulo: '404 - Página no encontrada',
-        codigo: 404,
+        status: 404,
         mensaje: `La ruta "${req.originalUrl}" no existe en este servidor.`,
         usuario: req.session?.usuario || null
     });
@@ -81,9 +81,9 @@ app.use((err, req, res, next) => {
 
     res.status(status).render('error', {
         titulo: `${status} - Error del servidor`,
-        codigo: status,
+        status,
         mensaje: 'Ha ocurrido un problema inesperado. Inténtalo de nuevo más tarde.',
-        usuario: req.session?.usuario || null
+        usuario: req.session.usuario || null
     });
 });
 
