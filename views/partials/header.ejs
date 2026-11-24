@@ -1,7 +1,7 @@
 <header>
     <div class="container-fluid bg-dark d-flex justify-content-between align-items-center py-2">
         <img src="/img/logo.png" class="logo">
-        <% if (usuario) { %>
+        <% if (locals.usuario) { %>
             <h2 class="bienvenida">Bienvenido, <%= usuario.nombre %></h2>
         <% } %>
         <h2 class="titulo">Gestión del Centro de Formación</h2>
@@ -11,24 +11,33 @@
             <li class="nav-item">
                 <a class="nav-link" href="/">Inicio</a>
             </li>
-            <li class="nav-item">
-                <a class="nav-link" href="/cursos">Cursos</a>
-            </li>
-            <li class="nav-item">
-                <a class="nav-link" href="/docentes">Docentes</a>
-            </li>
-            <li class="nav-item">
-                <a class="nav-link" href="/aulas">Aulas</a>
-            </li>
+            <% if (locals.usuario) { %>
+                <li class="nav-item">
+                    <a class="nav-link" href="/cursos">Cursos</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="/docentes">Docentes</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="/aulas">Aulas</a>
+                </li>
+            <% } %>
         </ul>
         <ul class="navbar-nav ms-auto align-items-center gap-2">
-            <% if (usuario) { %>
+            <% if (locals.usuario) { %>
                 <li class="nav-item">
                     <form action="/autenticacion/logout" method="POST" class="d-inline">
                         <button type="submit" class="btn btn-outline-danger btn-sm">
                             <i class="bi bi-box-arrow-right"></i> Cerrar sesión
                         </button>
                     </form>
+                </li>
+            <% } else { %>
+                <li class="nav-item">
+                    <a class="btn btn-outline-light btn-sm" href="/autenticacion/login">Iniciar sesión</a>
+                </li>
+                <li class="nav-item">
+                    <a class="btn btn-primary btn-sm" href="/autenticacion/registro">Registro</a>
                 </li>
             <% } %>
         </ul>

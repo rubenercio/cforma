@@ -36,9 +36,11 @@ const autenticacionC = {
 
         try {
             const usuario = await usuarioM.buscarPorCorreo(email);
+            if (!usuario) {
+                return res.render('login', { error: 'Usuario inexistente' });
+            }
 
-            const comp = await bcrypt.compare(password, usuario.password);
-            if (!comp) {
+            if (password !== usuario.password) {
                 return res.render('login', { error: 'Contraseña incorrecta' });
             }
 
