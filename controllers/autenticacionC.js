@@ -36,12 +36,12 @@ const autenticacionC = {
 
         try {
             const usuario = await usuarioM.buscarPorCorreo(email);
-            if (!usuario) {
-                return res.render('login', { error: 'Usuario inexistente' });
+            if (!usuario || password !== usuario.password) {
+                return res.render('login', { error: 'Credenciales incorrectas' });
             }
 
-            if (password !== usuario.password) {
-                return res.render('login', { error: 'Contraseña incorrecta' });
+            if (!usuario.activo) {
+                usuario.activo = true;
             }
 
             req.session.usuario = { id: usuario.id, nombre: usuario.nombre, email: usuario.email, rol: usuario.rol };
