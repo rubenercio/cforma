@@ -1,7 +1,7 @@
 const express = require('express');
 const router = express.Router();
-const aulasC = require('../../controllers/aulasC')
+const adminC = require('../controllers/adminC');
 
-router.get('/', aulasC.listarAulas);
+router.get('/', adminC.mostrarPanel);
 
 module.exports = router;

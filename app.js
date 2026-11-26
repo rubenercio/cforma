@@ -44,17 +44,19 @@ app.set('view engine', 'ejs');
    ====================== */
 const indexRoutes = require('./routes/indexR');
 const cursosRoutes = require('./routes/cursosR');
-const aulasRoutes = require('./routes/admin/aulasR');
-const docentesRoutes = require('./routes/admin/docentesR');
+const aulasRoutes = require('./routes/aulasR');
+const docentesRoutes = require('./routes/docentesR');
 const authRoutes = require('./routes/autenticacionR');
+const adminRoutes = require('./routes/adminR');
 const apiRoutes = require('./routes/api');
-const { requiereSesion } = require('./middlewares/autenticacion');
+const { requiereSesion, requiereAdmin } = require('./middlewares/autenticacion');
 
 app.use('/', indexRoutes);
+app.use('/autenticacion', authRoutes);
 app.use('/cursos', requiereSesion, cursosRoutes);
 app.use('/aulas', requiereSesion, aulasRoutes);
 app.use('/docentes', requiereSesion, docentesRoutes);
-app.use('/autenticacion', authRoutes);
+app.use('/admin', requiereAdmin, adminRoutes);
 
 app.use('/api', apiRoutes);
 

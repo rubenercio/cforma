@@ -9,4 +9,9 @@ const listar = async () => {
     return resultado;
 }
 
-module.exports = { listar }
+const eliminar = async (id) => {
+    const [res] = await pool.execute(`UPDATE aulas SET estado = 'inactiva' WHERE id_aula = ?`, [id]);
+    return res.affectedRows;
+};
+
+module.exports = { listar, eliminar }

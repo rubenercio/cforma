@@ -1,5 +1,5 @@
 const bcrypt = require('bcrypt');
-const usuarioM = require('../models/usuarioM');
+const usuarioM = require('../models/usuariosM');
 
 const autenticacionC = {
     mostrarRegistro(req, res) {
@@ -65,6 +65,19 @@ const autenticacionC = {
             res.clearCookie('connect.sid');
             res.redirect('/');
         });
+    },
+
+    async eliminarUsuario(req, res) {
+        try {
+            const { id } = req.params;
+            await usuariosM.eliminar(id);
+            return res.redirect('/admin?tab=usuarios');
+        } catch (err) {
+            res.status(500).render('error', {
+                titulo: '500 - Error del servidor', status: 500,
+                mensaje: 'No se pudo dar de baja al usuario', usuario: req.session.usuario || null
+            });
+        }
     }
 };
 

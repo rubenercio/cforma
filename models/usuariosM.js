@@ -12,4 +12,16 @@ const buscarPorCorreo = async (correo) => {
     return resultado[0];
 }
 
-module.exports = { crear, buscarPorCorreo };
+const listar = async () => {
+    const sql = `SELECT * FROM usuarios`;
+    const [resultado] = await pool.execute(sql);
+    return resultado;
+}
+
+const eliminar = async (id) => {
+    const sql = `UPDATE usuarios SET activo = 0 WHERE usuario = ?`
+    const [resultado] = await pool.execute(sql, [id]);
+    return resultado.affectedRows;
+}
+
+module.exports = { crear, buscarPorCorreo, listar, eliminar };

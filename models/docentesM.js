@@ -10,4 +10,10 @@ const listar = async () => {
     return resultado;
 }
 
-module.exports = { listar };
+const eliminar = async (id) => {
+    const sql = `UPDATE docentes SET activo = 0 WHERE id_docente = ?`
+    const [resultado] = await pool.execute(sql, [id]);
+    return resultado.affectedRows;
+}
+
+module.exports = { listar, eliminar };

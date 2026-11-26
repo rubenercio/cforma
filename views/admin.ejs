@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cursos</title>
+    <link rel="icon" type="image/x-icon" href="/img/favicon.ico">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="/css/styles.css">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
+        crossorigin="anonymous"></script>
+</head>
+
+<body class="d-flex flex-column min-vh-100">
+    <%- include('partials/header') %>
+    <main class="container my-4 flex-grow-1">
+        <div class="d-flex justify-content-between align-items-center mb-3">
+            <h1 class="h3 mb-0"><i class="bi bi-speedometer2"></i> Panel de Administración</h1>
+        </div>
+    
+        <div class="row row-cols-2 row-cols-md-4 g-3 mb-4">
+            <div class="col">
+                <div class="card card-body py-2 text-center"><strong>
+                        <%= cursos.length %>
+                    </strong><span class="small text-muted">Cursos</span></div>
+            </div>
+            <div class="col">
+                <div class="card card-body py-2 text-center"><strong>
+                        <%= docentes.length %>
+                    </strong><span class="small text-muted">Docentes</span></div>
+            </div>
+            <div class="col">
+                <div class="card card-body py-2 text-center"><strong>
+                        <%= aulas.length %>
+                    </strong><span class="small text-muted">Aulas</span></div>
+            </div>
+            <div class="col">
+                <div class="card card-body py-2 text-center"><strong>
+                        <%= usuarios.length %>
+                    </strong><span class="small text-muted">Usuarios</span></div>
+            </div>
+        </div>
+    
+        <!-- 2. Pestañas de navegación -->
+        <% const tab=locals.tabActiva || 'cursos' ; %>
+            <ul class="nav nav-tabs mb-3" role="tablist">
+                <li class="nav-item">
+                    <button class="nav-link <%= tab === 'cursos' ? 'active' : '' %>" data-bs-toggle="tab"
+                        data-bs-target="#tab-cursos" type="button">Cursos</button>
+                </li>
+                <li class="nav-item">
+                    <button class="nav-link <%= tab === 'docentes' ? 'active' : '' %>" data-bs-toggle="tab"
+                        data-bs-target="#tab-docentes" type="button">Docentes</button>
+                </li>
+                <li class="nav-item">
+                    <button class="nav-link <%= tab === 'aulas' ? 'active' : '' %>" data-bs-toggle="tab"
+                        data-bs-target="#tab-aulas" type="button">Aulas</button>
+                </li>
+                <li class="nav-item">
+                    <button class="nav-link <%= tab === 'usuarios' ? 'active' : '' %>" data-bs-toggle="tab"
+                        data-bs-target="#tab-usuarios" type="button">Usuarios</button>
+                </li>
+            </ul>
+    
+            <div class="tab-content">
+                <!-- PESTAÑA CURSOS -->
+                <div class="tab-pane fade <%= tab === 'cursos' ? 'show active' : '' %>" id="tab-cursos">
+                    <%- include('partials/tablaAdmin', { entidad: 'cursos' , idCampo: 'id_curso' , filas: cursos, columnas: [ {
+                        campo: 'nombre' , titulo: 'Curso' }, { campo: 'docente' , titulo: 'Docente' }, { campo: 'aula' ,
+                        titulo: 'Aula' }, { campo: 'plazas' , titulo: 'Plazas' }, { campo: 'estado' , titulo: 'Estado' ,
+                        tipo: 'estado' } ] }) %>
+                </div>
+            
+                <!-- PESTAÑA DOCENTES -->
+                <div class="tab-pane fade <%= tab === 'docentes' ? 'show active' : '' %>" id="tab-docentes">
+                    <%- include('partials/tablaAdmin', { entidad: 'docentes' , idCampo: 'id_docente' , filas: docentes, columnas: [
+                        { campo: 'nombre' , titulo: 'Nombre' }, { campo: 'especialidad' , titulo: 'Especialidad' }, { campo: 'email'
+                        , titulo: 'Email' }, { campo: 'cursos_asignados' , titulo: 'Cursos' }, { campo: 'activo' , titulo: 'Estado'
+                        , tipo: 'estado' } ] }) %>
+                </div>
+            
+                <!-- PESTAÑA AULAS -->
+                <div class="tab-pane fade <%= tab === 'aulas' ? 'show active' : '' %>" id="tab-aulas">
+                    <%- include('partials/tablaAdmin', { entidad: 'aulas' , idCampo: 'id_aula' , filas: aulas, columnas: [ {
+                        campo: 'nombre' , titulo: 'Aula' }, { campo: 'edificio' , titulo: 'Edificio' }, { campo: 'planta' ,
+                        titulo: 'Planta' }, { campo: 'capacidad' , titulo: 'Capacidad' }, { campo: 'cursos_asignados' ,
+                        titulo: 'Cursos' }, { campo: 'estado' , titulo: 'Estado' , tipo: 'estado' } ] }) %>
+                </div>
+            
+                <!-- PESTAÑA USUARIOS -->
+                <div class="tab-pane fade <%= tab === 'usuarios' ? 'show active' : '' %>" id="tab-usuarios">
+                    <%- include('partials/tablaAdmin', { entidad: 'usuarios' , idCampo: 'id_usuario' , filas: usuarios, columnas: [
+                        { campo: 'nombre' , titulo: 'Nombre' }, { campo: 'email' , titulo: 'Email' }, { campo: 'rol' , titulo: 'Rol'
+                        , tipo: 'rol' } ] }) %>
+                </div>
+            </div>
+    </main>
+        
+
+    <%- include('partials/footer') %>
+    <%- include('partials/accesibilidad') %>
+    <script src="/js/accesibilidad.js"></script>
+</body>
+
+</html>
