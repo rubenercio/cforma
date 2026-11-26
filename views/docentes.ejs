@@ -38,6 +38,14 @@
                                         <%= d.telefono || 'Sin teléfono' %>
                                     </li>
                                 </ul>
+                                <div class="small">
+                                    <strong>Cursos:</strong>
+                                    <% if (d.cursos_asignados) { %>
+                                        <%= d.cursos_asignados %>
+                                    <% } else { %>
+                                        <span class="text-muted fst-italic">Sin cursos asignados</span>
+                                    <% } %>
+                                </div>
                                 
                                 <!-- Estado -->
                                 <div class="mt-auto">

@@ -1,12 +1,11 @@
 const express = require('express');
 const router = express.Router();
-const fs = require('fs');
-const path = require('path');
+const cursosM = require('../models/cursosM');
 
-router.get('/cursos', (req, res) => {
+router.get('/cursos', async (req, res) => {
     try {
-        const cursos = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'data', 'cursos.json'), 'utf8'));
-        res.json(cursos);
+        const cursos = await cursosM.listar();
+        return res.json(cursos);
     } catch (err) {
         console.error('Error leyendo cursos:', err);
         res.status(500).json({ error: 'No se pudieron cargar los cursos' });

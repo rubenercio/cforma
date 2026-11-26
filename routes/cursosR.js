@@ -1,8 +1,7 @@
 const express = require('express');
 const router = express.Router();
+const cursosC = require('../controllers/cursosC');
 
-router.get('/', (req, res) => {
-    res.render('cursos', { usuario: req.session.usuario || null });
-});
+router.get('/', cursosC.listarCursos);
 
 module.exports = router;
