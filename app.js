@@ -46,13 +46,13 @@ const indexRoutes = require('./routes/indexR');
 const cursosRoutes = require('./routes/cursosR');
 const aulasRoutes = require('./routes/aulasR');
 const docentesRoutes = require('./routes/docentesR');
-const authRoutes = require('./routes/autenticacionR');
+const ususariosRoutes = require('./routes/usuariosR');
 const adminRoutes = require('./routes/adminR');
 const apiRoutes = require('./routes/api');
 const { requiereSesion, requiereAdmin } = require('./middlewares/autenticacion');
 
 app.use('/', indexRoutes);
-app.use('/autenticacion', authRoutes);
+app.use('/usuarios', ususariosRoutes);
 app.use('/cursos', requiereSesion, cursosRoutes);
 app.use('/aulas', requiereSesion, aulasRoutes);
 app.use('/docentes', requiereSesion, docentesRoutes);

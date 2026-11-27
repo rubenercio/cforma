@@ -35,7 +35,7 @@
         <ul class="navbar-nav ms-auto align-items-center gap-2">
             <% if (locals.usuario) { %>
                 <li class="nav-item">
-                    <form action="/autenticacion/logout" method="POST" class="d-inline">
+                    <form action="/logout" method="POST" class="d-inline">
                         <button type="submit" class="btn btn-outline-danger btn-sm">
                             <i class="bi bi-box-arrow-right"></i> Cerrar sesión
                         </button>
@@ -43,10 +43,10 @@
                 </li>
             <% } else { %>
                 <li class="nav-item">
-                    <a class="btn btn-outline-light btn-sm" href="/autenticacion/login">Iniciar sesión</a>
+                    <a class="btn btn-outline-light btn-sm" href="login">Iniciar sesión</a>
                 </li>
                 <li class="nav-item">
-                    <a class="btn btn-primary btn-sm" href="/autenticacion/registro">Registro</a>
+                    <a class="btn btn-primary btn-sm" href="/registro">Registro</a>
                 </li>
             <% } %>
         </ul>

@@ -29,17 +29,17 @@
                         <% columnas.forEach(col=> { %>
                             <td>
                                 <% if (col.tipo==='estado' ) { %>
-                                    <span class="badge <%= esActivo ? 'bg-success' : 'bg-secondary' %>">
+                                    <span class="badge badge-estado <%= esActivo ? 'bg-success' : 'bg-secondary' %>">
                                         <%= esActivo ? 'Activo' : 'Inactivo' %>
                                     </span>
-                                    <% } else if (col.tipo==='rol' ) { %>
-                                        <span
-                                            class="badge <%= fila[col.campo] === 'admin' ? 'bg-primary' : 'bg-secondary' %>">
-                                            <%= fila[col.campo] %>
-                                        </span>
-                                    <% } else { %>
-                                        <%= fila[col.campo] || '—' %>
-                                    <% } %>
+                                <% } else if (col.tipo==='rol' ) { %>
+                                    <span
+                                        class="badge <%= fila[col.campo] === 'admin' ? 'bg-primary' : 'bg-secondary' %>">
+                                        <%= fila[col.campo] %>
+                                    </span>
+                                <% } else { %>
+                                    <%= fila[col.campo] || '—' %>
+                                <% } %>
                             </td>
                             <% }) %>
 

@@ -24,7 +24,7 @@ const eliminar = async (id) => {
 }
 
 const reactivar = async (id) => {
-    const [res] = await pool.execute(`UPDATE aulas SET activo = 1 WHERE id_usuario = ?`, [id]);
+    const [res] = await pool.execute(`UPDATE usuarios SET activo = 1 WHERE id_usuario = ?`, [id]);
     return res.affectedRows;
 }
 

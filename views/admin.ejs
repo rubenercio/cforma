@@ -69,7 +69,7 @@
             <div class="tab-content">
                 <!-- PESTAÑA CURSOS -->
                 <div class="tab-pane fade <%= tab === 'cursos' ? 'show active' : '' %>" id="tab-cursos">
-                    <%- include('partials/tablaAdmin', { entidad: 'cursos' , idCampo: 'id_curso' , filas: cursos, columnas: [ {
+                    <%- include('partials/admin/tabla', { entidad: 'cursos' , idCampo: 'id_curso' , filas: cursos, columnas: [ {
                         campo: 'nombre' , titulo: 'Curso' }, { campo: 'docente' , titulo: 'Docente' }, { campo: 'aula' ,
                         titulo: 'Aula' }, { campo: 'plazas' , titulo: 'Plazas' }, { campo: 'estado' , titulo: 'Estado' ,
                         tipo: 'estado' } ] }) %>
@@ -77,7 +77,7 @@
             
                 <!-- PESTAÑA DOCENTES -->
                 <div class="tab-pane fade <%= tab === 'docentes' ? 'show active' : '' %>" id="tab-docentes">
-                    <%- include('partials/tablaAdmin', { entidad: 'docentes' , idCampo: 'id_docente' , filas: docentes, columnas: [
+                    <%- include('partials/admin/tabla', { entidad: 'docentes' , idCampo: 'id_docente' , filas: docentes, columnas: [
                         { campo: 'nombre' , titulo: 'Nombre' }, { campo: 'especialidad' , titulo: 'Especialidad' }, { campo: 'email'
                         , titulo: 'Email' }, { campo: 'cursos_asignados' , titulo: 'Cursos' }, { campo: 'activo' , titulo: 'Estado'
                         , tipo: 'estado' } ] }) %>
@@ -85,7 +85,7 @@
             
                 <!-- PESTAÑA AULAS -->
                 <div class="tab-pane fade <%= tab === 'aulas' ? 'show active' : '' %>" id="tab-aulas">
-                    <%- include('partials/tablaAdmin', { entidad: 'aulas' , idCampo: 'id_aula' , filas: aulas, columnas: [ {
+                    <%- include('partials/admin/tabla', { entidad: 'aulas' , idCampo: 'id_aula' , filas: aulas, columnas: [ {
                         campo: 'nombre' , titulo: 'Aula' }, { campo: 'edificio' , titulo: 'Edificio' }, { campo: 'planta' ,
                         titulo: 'Planta' }, { campo: 'capacidad' , titulo: 'Capacidad' }, { campo: 'cursos_asignados' ,
                         titulo: 'Cursos' }, { campo: 'estado' , titulo: 'Estado' , tipo: 'estado' } ] }) %>
@@ -93,7 +93,7 @@
             
                 <!-- PESTAÑA USUARIOS -->
                 <div class="tab-pane fade <%= tab === 'usuarios' ? 'show active' : '' %>" id="tab-usuarios">
-                    <%- include('partials/tablaAdmin', { entidad: 'usuarios' , idCampo: 'id_usuario' , filas: usuarios, columnas: [
+                    <%- include('partials/admin/tabla', { entidad: 'usuarios' , idCampo: 'id_usuario' , filas: usuarios, columnas: [
                         { campo: 'nombre' , titulo: 'Nombre' }, { campo: 'email' , titulo: 'Email' }, { campo: 'rol' , titulo: 'Rol'
                         , tipo: 'rol' }, { campo: 'activo' , titulo: 'Estado' , tipo: 'estado' } ] }) %>
                 </div>
@@ -103,8 +103,8 @@
 
     <%- include('partials/footer') %>
     <%- include('partials/accesibilidad') %>
+    <%- include('partials/admin/modal') %>
     <script src="/js/accesibilidad.js"></script>
     <script src="/js/admin.js"></script>
 </body>
-
 </html>

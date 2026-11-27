@@ -1,7 +1,7 @@
 const bcrypt = require('bcrypt');
-const usuarioM = require('../models/usuariosM');
+const usuariosM = require('../models/usuariosM');
 
-const autenticacionC = {
+const usuariosC = {
     mostrarRegistro(req, res) {
         res.render('registro', { usuario: req.session.usuario || null, error: null });
     },
@@ -13,7 +13,7 @@ const autenticacionC = {
         try {
             const passwordHash = await bcrypt.hash(password, 10);
 
-            const idUsuario = await usuarioM.crear({
+            const idUsuario = await usuariosM.crear({
                 nombre,
                 email,
                 passwordHash
@@ -35,7 +35,7 @@ const autenticacionC = {
         const { email, password } = req.body;
 
         try {
-            const usuario = await usuarioM.buscarPorCorreo(email);
+            const usuario = await usuariosM.buscarPorCorreo(email);
             if (!usuario || password !== usuario.password) {
                 return res.render('login', { error: 'Credenciales incorrectas' });
             }
@@ -71,14 +71,23 @@ const autenticacionC = {
         try {
             const { id } = req.params;
             await usuariosM.eliminar(id);
-            return res.redirect('/admin?tab=usuarios');
+            return res.json({ ok: true, mensaje: 'Usuario dado de baja correctamente' });
         } catch (err) {
-            res.status(500).render('error', {
-                titulo: '500 - Error del servidor', status: 500,
-                mensaje: 'No se pudo dar de baja al usuario', usuario: req.session.usuario || null
-            });
+            console.error(err);
+            return res.status(500).json({ ok: false, error: 'Error al dar de baja' });
+        }
+    },
+
+    async reactivarUsusario(req, res) {
+        try {
+            const { id } = req.params;
+            await usuariosM.reactivar(id);
+            return res.json({ ok: true, mensaje: 'Usuario dado de alta correctamente' });
+        } catch (err) {
+            console.error(err);
+            return res.status(500).json({ ok: false, error: 'Error al reactivar' });
         }
     }
 };
 
-module.exports = autenticacionC;
+module.exports = usuariosC;

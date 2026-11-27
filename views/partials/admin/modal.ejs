@@ -1,0 +1,118 @@
+<div class="modal fade" id="modalAdmin" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog">
+        <form id="formAdmin" method="POST" class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="modalAdminTitulo">Registro</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body" id="modalAdminCuerpo">
+                <!-- Aquí se inyecta la plantilla de la entidad -->
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+                <button type="submit" class="btn btn-primary">Guardar</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- 1 plantilla por entidad -->
+<template id="tpl-docentes">
+    <div class="mb-3">
+        <label class="form-label">Nombre</label>
+        <input type="text" name="nombre" class="form-control" required>
+    </div>
+    <div class="mb-3">
+        <label class="form-label">Especialidad</label>
+        <input type="text" name="especialidad" class="form-control" required>
+    </div>
+    <div class="form-check">
+        <input type="checkbox" name="activo" value="1" class="form-check-input" id="chk-docente-activo" checked>
+        <label class="form-check-label" for="chk-docente-activo">Activo</label>
+    </div>
+</template>
+
+<template id="tpl-aulas">
+    <div class="mb-3">
+        <label class="form-label">Nombre</label>
+        <input type="text" name="nombre" class="form-control" required>
+    </div>
+    <div class="mb-3">
+        <label class="form-label">Edificio</label>
+        <input type="text" name="edificio" class="form-control" required>
+    </div>
+    <div class="mb-3">
+        <label class="form-label">Planta</label>
+        <input type="text" name="planta" class="form-control" required>
+    </div>
+    <div class="mb-3">
+        <label class="form-label">Capacidad</label>
+        <input type="text" name="capacidad" class="form-control" required>
+    </div>
+    <div class="mb-3">
+        <label class="form-label">Equipamiento</label>
+        <input type="text" name="equipamiento" class="form-control" required>
+    </div>
+    <div class="form-check">
+        <input type="checkbox" name="estado" value="1" class="form-check-input" id="chk-aula-activa" checked>
+        <label class="form-check-label" for="chk-aula-activa">Activo</label>
+    </div>
+</template>
+
+<template id="tpl-cursos">
+    <div class="mb-3">
+        <label class="form-label">Nombre</label>
+        <input type="text" name="nombre" class="form-control" required>
+    </div>
+    <div class="mb-3">
+        <label class="form-label">Descripción</label>
+        <input type="text" name="descripcion" class="form-control" required>
+    </div>
+    <div class="mb-3">
+        <label class="form-label">Fecha de inicio</label>
+        <input type="date" name="fecha_inicio" class="form-control" required>
+    </div>
+    <div class="mb-3">
+        <label class="form-label">Fecha de finalización</label>
+        <input type="date" name="fecha_fin" class="form-control" required>
+    </div>
+    <div class="mb-3">
+        <label class="form-label">Horario</label>
+        <input type="text" name="horario" class="form-control" required>
+    </div>
+    <div>
+        <label class="form-label">Plazas</label>
+        <input type="number" name="plazas" class="form-control" required>
+    </div>
+    <div class="form-check">
+        <input type="checkbox" name="estado" value="1" class="form-check-input" id="chk-curso-activo" checked>
+        <label class="form-check-label" for="chk-curso-activo">Activo</label>
+    </div>
+</template>
+
+<template id="tpl-usuarios">
+    <div class="mb-3">
+        <label class="form-label">Nombre</label>
+        <input type="text" name="nombre" class="form-control" required>
+    </div>
+    <div class="mb-3">
+        <label class="form-label">Email</label>
+        <input type="email" name="email" class="form-control" required>
+    </div>
+    <div class="mb-3">
+        <label class="form-label">Contraseña</label>
+        <input type="password" name="password" class="form-control" required>
+        <div class="form-text texto-pass-editar d-none">Déjalo en blanco para mantener la contraseña actual.</div>
+    </div>
+    <div class="mb-3">
+        <label class="form-label">Rol</label>
+        <select name="rol" class="form-select">
+            <option value="usuario">Usuario</option>
+            <option value="admin">Admin</option>
+        </select>
+    </div>
+    <div class="form-check">
+        <input type="checkbox" name="activo" value="1" class="form-check-input" id="chk-usuario-activo" checked>
+        <label class="form-check-label" for="chk-usuario-activo">Activo</label>
+    </div>
+</template>
