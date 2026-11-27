@@ -19,9 +19,13 @@ const listar = async () => {
 }
 
 const eliminar = async (id) => {
-    const sql = `UPDATE usuarios SET activo = 0 WHERE usuario = ?`
-    const [resultado] = await pool.execute(sql, [id]);
+    const [resultado] = await pool.execute(`UPDATE usuarios SET activo = 0 WHERE id_usuario = ?`, [id]);
     return resultado.affectedRows;
 }
 
-module.exports = { crear, buscarPorCorreo, listar, eliminar };
+const reactivar = async (id) => {
+    const [res] = await pool.execute(`UPDATE aulas SET activo = 1 WHERE id_usuario = ?`, [id]);
+    return res.affectedRows;
+}
+
+module.exports = { crear, buscarPorCorreo, listar, eliminar, reactivar };

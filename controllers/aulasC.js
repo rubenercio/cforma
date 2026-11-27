@@ -14,16 +14,24 @@ aulasC = {
 
     async eliminarAula(req, res) {
             try {
-                const { id }= req.params;
-                await aulasM.eliminar(id);
-                return res.redirect('/admin?tab=aulas');
+                const { id } = req.params;
+                await aulasM.eliminar(id); 
+                return res.json({ ok: true, mensaje: 'Aula dada de baja correctamente' });
             } catch (err) {
-                res.status(500).render('error', {
-                    titulo: '500 - Error del servidor', status: 500,
-                    mensaje: 'No se pudo dar de baja el aula', usuario: req.session.usuario || null
-                });
+                console.error(err);
+                return res.status(500).json({ ok: false, error: 'Error al dar de baja' });
             }
+        },
+
+    async reactivarAula(req, res) {
+        try {
+            await aulasM.reactivar(req.params.id);
+            return res.json({ ok: true, mensaje: 'Aula dada de alta correctamente' });
+        } catch (err) {
+            console.error(err);
+            return res.status(500).json({ ok: false, error: 'Error al reactivar' });
         }
+    }
 }
 
 module.exports = aulasC;

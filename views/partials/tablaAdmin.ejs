@@ -23,14 +23,12 @@
         <tbody>
             <% if (filas && filas.length> 0) { %>
                 <% filas.forEach(fila=> { %>
+                    <% const estado=fila.estado ?? fila.activo ?? '' ; 
+                        const esActivo=['1', 'true' , 'activo' , 'activa'].includes(String(estado).toLowerCase()); %>
                     <tr>
                         <% columnas.forEach(col=> { %>
                             <td>
                                 <% if (col.tipo==='estado' ) { %>
-                                    <% 
-                                        const val=fila[col.campo];
-                                        const esActivo = val == '1' || val === 'true' || val === 'activo' || val === 'activa';
-                                    %>
                                     <span class="badge <%= esActivo ? 'bg-success' : 'bg-secondary' %>">
                                         <%= esActivo ? 'Activo' : 'Inactivo' %>
                                     </span>
@@ -45,25 +43,25 @@
                             </td>
                             <% }) %>
 
-                                <td class="text-end text-nowrap">
-                                    <button type="button" class="btn btn-sm btn-outline-primary" data-bs-toggle="modal"
-                                        data-bs-target="#modalAdmin" data-modo="editar" data-entidad="<%= entidad %>"
-                                        data-registro="<%= JSON.stringify(fila) %>" title="Editar">
-                                        <i class="bi bi-pencil"></i>
+                            <td class="text-end text-nowrap">
+                                <button type="button" class="btn btn-sm btn-outline-primary" data-bs-toggle="modal"
+                                    data-bs-target="#modalAdmin" data-modo="editar" data-entidad="<%= entidad %>"
+                                    data-registro="<%= JSON.stringify(fila) %>" title="Editar">
+                                    Editar
+                                </button>
+                                <% if (esActivo) { %> 
+                                    <button type="button" class="btn btn-sm btn-outline-danger btn-estado" data-accion="baja"
+                                        data-url="/<%= entidad %>/eliminar/<%= fila[idCampo] %>" title="Dar de baja">
+                                        Dar de baja
                                     </button>
-
-                                    <% const esMiUsuario=entidad==='usuarios' && locals.usuario &&
-                                        fila[idCampo]===usuario.id; %>
-                                        <form action="/<%= entidad %>/eliminar/<%= fila[idCampo] %>" method="POST"
-                                            class="d-inline"
-                                            onsubmit="return confirm('¿Seguro que deseas eliminar este registro?');">
-                                            <button type="submit" class="btn btn-sm btn-outline-danger" title="Eliminar"
-                                                <%=esMiUsuario ? 'disabled' : '' %>>
-                                                <i class="bi bi-trash"></i>
-                                            </button>
-                                        </form>
-                                </td>
-                    </tr>
+                                <% } else { %> 
+                                    <button type="button" class="btn btn-sm btn-outline-success btn-estado" data-accion="reactivar"
+                                        data-url="/<%= entidad %>/reactivar/<%= fila[idCampo] %>" title="Reactivar">
+                                        Reactivar
+                                    </button>
+                                <% } %>                                         
+                            </td>
+                        </tr>
                     <% }) %>
                         <% } else { %>
                             <tr>

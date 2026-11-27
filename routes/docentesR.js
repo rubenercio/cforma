@@ -5,5 +5,6 @@ const { requiereAdmin } = require('../middlewares/autenticacion');
 
 router.get('/', docentesC.listarDocentes);
 router.post('/eliminar/:id', requiereAdmin, docentesC.eliminarDocente);
+router.post('/reactivar/:id', requiereAdmin, docentesC.reactivarDocente);
 
 module.exports = router;

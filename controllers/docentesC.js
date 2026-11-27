@@ -16,12 +16,20 @@ const docentesC = {
         try {
             const { id }= req.params;
             await docentesM.eliminar(id);
-            return res.redirect('/admin?tab=docentes');
+            return res.json({ ok: true, mensaje: 'Docente dado de baja correctamente' });
         } catch (err) {
-            res.status(500).render('error', {
-                titulo: '500 - Error del servidor', status: 500,
-                mensaje: 'No se pudo dar de baja el docente', usuario: req.session.usuario || null
-            });
+            console.error(err);
+            return res.status(500).json({ ok: false, error: 'Error al dar de baja' });
+        }
+    },
+
+    async reactivarDocente(req, res) {
+        try {
+            await docentesM.reactivar(req.params.id);
+            return res.json({ ok: true, mensaje: 'Docente dado de alta correctamente' });
+        } catch (err) {
+            console.error(err);
+            return res.status(500).json({ ok: false, error: 'Error al reactivar' });
         }
     }
 }

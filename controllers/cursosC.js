@@ -15,12 +15,20 @@ const cursosC = {
         try {
             const { id } = req.params;
             await cursosM.eliminar(id);
-            return res.redirect('/admin?tab=cursos');
+            return res.json({ ok: true });
         } catch (err) {
-            res.status(500).render('error', {
-                titulo: '500 - Error del servidor', status: 500,
-                mensaje: 'No se pudo dar de baja el curso', usuario: req.session.usuario || null
-            });
+            res.status(500).json({
+                ok: false, error: 'Error al dar de baja'});
+        }
+    },
+
+    async reactivarCurso(req, res) {
+        try {
+            await cursosM.reactivar(req.params.id);
+            return res.json({ ok: true, mensaje: 'Curso dado de alta correctamente' });
+        } catch (err) {
+            console.error(err);
+            return res.status(500).json({ ok: false, error: 'Error al reactivar' });
         }
     }
 }

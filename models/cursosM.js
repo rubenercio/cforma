@@ -14,4 +14,9 @@ const eliminar = async (id) => {
     return res.affectedRows;
 };
 
-module.exports = { listar, eliminar };
+const reactivar = async (id) => {
+    const [res] = await pool.execute(`UPDATE cursos SET estado = 'activo' WHERE id_curso = ?`, [id]);
+    return res.affectedRows;
+}
+
+module.exports = { listar, eliminar, reactivar };

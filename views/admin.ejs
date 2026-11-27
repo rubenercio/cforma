@@ -95,7 +95,7 @@
                 <div class="tab-pane fade <%= tab === 'usuarios' ? 'show active' : '' %>" id="tab-usuarios">
                     <%- include('partials/tablaAdmin', { entidad: 'usuarios' , idCampo: 'id_usuario' , filas: usuarios, columnas: [
                         { campo: 'nombre' , titulo: 'Nombre' }, { campo: 'email' , titulo: 'Email' }, { campo: 'rol' , titulo: 'Rol'
-                        , tipo: 'rol' } ] }) %>
+                        , tipo: 'rol' }, { campo: 'activo' , titulo: 'Estado' , tipo: 'estado' } ] }) %>
                 </div>
             </div>
     </main>
@@ -104,6 +104,7 @@
     <%- include('partials/footer') %>
     <%- include('partials/accesibilidad') %>
     <script src="/js/accesibilidad.js"></script>
+    <script src="/js/admin.js"></script>
 </body>
 
 </html>
