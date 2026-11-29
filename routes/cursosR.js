@@ -13,9 +13,9 @@ const upload = multer({ storage });
 
 router.get('/', cursosC.listarCursos);
 router.get('/nuevo', requiereAdmin, cursosC.mostrarAltaCurso);
-router.post('/nuevo', requiereAdmin, upload.single('foto'), reglasCurso, cursosC.nuevoCurso);
+router.post('/nuevo', requiereAdmin, upload.single('imagen'), reglasCurso, cursosC.nuevoCurso);
 router.get('/editar/:id', requiereAdmin, cursosC.mostrarEditarCurso);
-router.post('/editar/:id', requiereAdmin, upload.single('foto'), reglasCurso, cursosC.editarCurso);
+router.post('/editar/:id', requiereAdmin, upload.single('imagen'), reglasCurso, cursosC.editarCurso);
 router.post('/eliminar/:id', requiereAdmin, cursosC.eliminarCurso);
 router.post('/reactivar/:id', requiereAdmin, cursosC.reactivarCurso);
 

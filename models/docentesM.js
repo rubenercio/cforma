@@ -9,8 +9,8 @@ const nuevo = async (d) => {
 }
 
 const editar = async (d) => {
-    const datos = [d.nombre, d.email, d.especialidad, d.telefono, d.foto, d.activo];
-    const sql = `UPDATE docentes SET nombre = ?, email = ?, especialidad = ?, telefono = ?, foto = ?, activo = ?
+    const datos = [d.nombre, d.email, d.especialidad, d.telefono, d.foto, d.activo, d.id_docente];
+    const sql = `UPDATE docentes SET nombre = ?, email = ?, especialidad = ?, telefono = ?, foto = COALESCE(?, foto), activo = ?
         WHERE id_docente = ?`;
     const [resultado] = await pool.execute(sql, datos);
     return resultado.affectedRows;
@@ -19,7 +19,7 @@ const editar = async (d) => {
 const buscar = async (id) => {
     const sql = `SELECT * FROM docentes WHERE id_docente = ?`;
     const [resultado] = await pool.execute(sql, [id]);
-    return [resultado];
+    return resultado[0];
 }
 
 const listar = async () => {

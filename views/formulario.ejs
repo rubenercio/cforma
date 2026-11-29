@@ -43,8 +43,8 @@
             </div>
         <% } %>
         
-        <form id="formAdmin" action="<%= accion %>" method="POST" 
-            <% ['cursos', 'docentes' ].includes(entidad) ? 'enctype="multipart/form-data"' : '' %>" class="card card-body shadow-sm">
+        <form id="formAdmin" action="<%= accion %>" method="POST" class="card card-body shadow-sm"
+            <%- ['cursos', 'docentes' ].includes(entidad) ? 'enctype="multipart/form-data"' : '' %>>
             <% if (entidad ==='cursos' ) { %>
                 <div class="row">
                     <div class="col-md-6 mb-3">
@@ -136,18 +136,25 @@
                     <input type="text" id="docente-nombre" name="nombre" class="form-control"
                         value="<%= datos.nombre || '' %>" required>
                 </div>
-
+                <div class="mb-3">
+                    <label for="docente-email" class="form-label">Email</label>
+                    <input type="email" id="docente-email" name="email" class="form-control" value="<%= datos.email || '' %>"
+                        required>
+                </div>
                 <div class="mb-3">
                     <label for="docente-especialidad" class="form-label">Especialidad</label>
                     <input type="text" id="docente-especialidad" name="especialidad" class="form-control"
                         value="<%= datos.especialidad || '' %>" required>
                 </div>
-
+                <div class="mb-3">
+                    <label for="docente-telefono" class="form-label">Teléfono</label>
+                    <input type="text" id="docente-telefono" name="telefono" class="form-control"
+                        value="<%= datos.telefono || '' %>" required>
+                </div>
                 <div class="mb-3">
                     <label for="docente-foto" class="form-label">Foto</label>
                     <input type="file" id="docente-foto" name="foto" class="form-control">
                 </div>
-
                 <div class="form-check mb-3">
                     <input type="checkbox" id="docente-activo" name="activo" value="1" class="form-check-input"
                         <%=estaActivo ? 'checked' : '' %>>

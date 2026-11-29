@@ -27,7 +27,7 @@ const cursosC = {
                     datos: req.body, docentes, aulas, errores });
             }
             const datos = req.body;
-            datos.imagen = req.file ? req.file.originalname :    null;
+            datos.imagen = req.file ? `imagenes/${req.file.filename}` : null;
             const id = await cursosM.nuevo(datos);
             console.log(`Curso creado con id ${id}`);
             return res.redirect('/admin?tab=cursos');
@@ -73,7 +73,7 @@ const cursosC = {
             }
             const datos = req.body;
             datos.id = req.params.id;
-
+            datos.imagen = req.file ? `imagenes/${req.file.filename}` : null;
             await cursosM.editar(datos);
             console.log(`Curso editado de forma exitosa`);
             return res.redirect('/admin?tab=cursos');

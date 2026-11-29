@@ -11,7 +11,7 @@ const nuevo = async (c) => {
 const editar = async (c) => {
     const datos = [c.id_docente, c.id_aula, c.nombre, c.descripcion || '', c.fecha_inicio, c.fecha_fin, c.horario, c.plazas, c.imagen, c.estado, c.id];
     const sql = `UPDATE cursos SET id_docente = ?, id_aula = ?, nombre = ?, descripcion = ?, fecha_inicio = ?, fecha_fin = ?,
-        horario = ?, plazas = ?, imagen = ?, estado = ? WHERE id_curso = ?`;
+        horario = ?, plazas = ?, imagen = COALESCE(?, imagen), estado = ? WHERE id_curso = ?`;
     const [resultado] = await pool.execute(sql, datos);
     return resultado.affectedRows;
 }
