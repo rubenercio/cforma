@@ -1,6 +1,6 @@
 const requiereSesion = (req, res, next) => {
     if (!req.session.usuario) {
-        return res.redirect('/autenticacion/login');
+        return res.redirect('/login');
     }
     next();
 };
@@ -17,4 +17,4 @@ const requiereAdmin = (req, res, next) => {
     next();
 };
 
-module.exports = { requiereSesion, requiereAdmin }; 
+module.exports = { requiereSesion, requiereAdmin };

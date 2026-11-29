@@ -1,5 +1,27 @@
 const pool = require('../config/db');
 
+const nuevo = async (c) => {
+    const datos = [ c.id_docente, c.id_aula, c.nombre, c.descripcion || '', c.fecha_inicio, c.fecha_fin, c.horario, c.plazas, c.imagen, c.estado ];
+    const sql = `INSERT INTO cursos (id_docente, id_aula, nombre, descripcion, fecha_inicio, fecha_fin, horario, plazas, imagen, estado)
+            VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?);`
+    const [resultado] = await pool.execute(sql, datos);
+    return resultado.insertId;
+}
+
+const editar = async (c) => {
+    const datos = [c.id_docente, c.id_aula, c.nombre, c.descripcion || '', c.fecha_inicio, c.fecha_fin, c.horario, c.plazas, c.imagen, c.estado, c.id];
+    const sql = `UPDATE cursos SET id_docente = ?, id_aula = ?, nombre = ?, descripcion = ?, fecha_inicio = ?, fecha_fin = ?,
+        horario = ?, plazas = ?, imagen = ?, estado = ? WHERE id_curso = ?`;
+    const [resultado] = await pool.execute(sql, datos);
+    return resultado.affectedRows;
+}
+
+const buscar = async (id) => {
+    const sql = `SELECT * FROM cursos WHERE id_curso = ?`;
+    const [resultado] = await pool.execute(sql, [id]);
+    return resultado[0];
+}
+
 const listar = async () => {
     const sql = `SELECT c.*, d.nombre AS docente, a.nombre AS aula
         FROM cursos c LEFT JOIN docentes d ON c.id_docente = d.id_docente
@@ -19,4 +41,4 @@ const reactivar = async (id) => {
     return res.affectedRows;
 }
 
-module.exports = { listar, eliminar, reactivar };
+module.exports = { nuevo, editar, buscar, listar, eliminar, reactivar };

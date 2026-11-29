@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cursos</title>
+    <link rel="icon" type="image/x-icon" href="/img/favicon.ico">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="/css/styles.css">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
+        crossorigin="anonymous"></script>
+</head>
+<body class="d-flex flex-column min-vh-100">
+    <%- include('partials/header') %>
+    <%  const accion = modo==='crear' ? 
+    `/${entidad}/nuevo` : 
+    `/${entidad}/editar/${id}`;
+        const sinDatosPrevios = Object.keys(datos).length===0; 
+        const estaActivo = sinDatosPrevios ? true : Boolean(Number(datos.activo)); %>
+    <main class="container my-4 flex-grow-1">
+        <div class="d-flex justify-content-between align-items-center mb-3">
+            <h1 class="h3 mb-0">
+                <%= titulo %>
+            </h1>
+            <a href="/admin?tab=<%= entidad %>" class="btn btn-outline-secondary">
+                Volver al panel
+            </a>
+        </div>
+        
+        <% if (locals.errores && errores.length) { %>
+            <div class="alert alert-danger" role="alert">
+                <ul>
+                    <% errores.forEach(e => { %>
+                        <li>
+                            <%= e %>
+                        </li>
+                    <%}); %>
+                </ul>
+            </div>
+        <% } %>
+        
+        <form id="formAdmin" action="<%= accion %>" method="POST" 
+            <% ['cursos', 'docentes' ].includes(entidad) ? 'enctype="multipart/form-data"' : '' %>" class="card card-body shadow-sm">
+            <% if (entidad ==='cursos' ) { %>
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <label for="curso-docente" class="form-label">Docente</label>
+                        <select id="curso-docente" name="id_docente" class="form-select" required>
+                            <option value="">Selecciona un docente...</option>
+                            <% docentes.forEach(d=> { %>
+                                <option value="<%= d.id_docente %>" <%=String(datos.id_docente)===String(d.id_docente) ? 'selected' : ''
+                                    %>>
+                                    <%= d.nombre %>
+                                        <%= d.activo ? '' : '(Inactivo)' %>
+                                </option>
+                                <% }) %>
+                        </select>
+                    </div>
+                
+                    <div class="col-md-6 mb-3">
+                        <label for="curso-aula" class="form-label">Aula</label>
+                        <select id="curso-aula" name="id_aula" class="form-select" required>
+                            <option value="">Selecciona un aula...</option>
+                            <% aulas.forEach(a=> { %>
+                                <option value="<%= a.id_aula %>" <%=String(datos.id_aula)===String(a.id_aula) ? 'selected' : '' %>>
+                                    <%= a.nombre %> (Cap: <%= a.capacidad %>) <%= a.estado==='activa' ? '' : '(Inactiva)' %>
+                                </option>
+                                <% }) %>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="mb-3">
+                    <label for="curso-nombre" class="form-label">Nombre del curso</label>
+                    <input type="text" id="curso-nombre" name="nombre" class="form-control"
+                        value="<%= datos.nombre || '' %>" maxlength="100" required>
+                </div>
+
+                <div class="mb-3">
+                    <label for="curso-descripcion" class="form-label">Descripción</label>
+                    <textarea id="curso-descripcion" name="descripcion" class="form-control"
+                        rows="2"><%= datos.descripcion || '' %></textarea>
+                </div>
+
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <label for="curso-inicio" class="form-label">Fecha de inicio</label>
+                        <input type="date" id="curso-inicio" name="fecha_inicio" class="form-control"
+                            value="<%= datos.fecha_inicio ? String(datos.fecha_inicio).slice(0, 10) : '' %>" required>
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+                        <label for="curso-fin" class="form-label">Fecha de fin</label>
+                        <input type="date" id="curso-fin" name="fecha_fin" class="form-control"
+                            value="<%= datos.fecha_fin ? String(datos.fecha_fin).slice(0, 10) : '' %>" required>
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <label for="curso-horario" class="form-label">Horario</label>
+                        <input type="text" id="curso-horario" name="horario" class="form-control"
+                            value="<%= datos.horario || '' %>" placeholder="Ej. L-X 16:00-18:00" required>
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+                        <label for="curso-plazas" class="form-label">Plazas</label>
+                        <input type="number" id="curso-plazas" name="plazas" class="form-control"
+                            value="<%= datos.plazas || '' %>" min="1" step="1" required>
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="col-md-8 mb-3">
+                        <label for="curso-imagen" class="form-label">Imagen</label>
+                        <input type="file" id="curso-imagen" name="imagen" class="form-control">
+                    </div>
+
+                    <div class="col-md-4 mb-3">
+                        <label for="curso-estado" class="form-label">Estado</label>
+                        <select id="curso-estado" name="estado" class="form-select" required>
+                            <option value="activo" <%=(datos.estado || 'activo' )==='activo' ? 'selected' : '' %>>Activo
+                            </option>
+                            <option value="inactivo" <%=datos.estado==='inactivo' ? 'selected' : '' %>>Inactivo</option>
+                        </select>
+                    </div>
+                </div>
+
+            <% } else if (entidad == 'docentes' ) { %>
+                <div class="mb-3">
+                    <label for="docente-nombre" class="form-label">Nombre</label>
+                    <input type="text" id="docente-nombre" name="nombre" class="form-control"
+                        value="<%= datos.nombre || '' %>" required>
+                </div>
+
+                <div class="mb-3">
+                    <label for="docente-especialidad" class="form-label">Especialidad</label>
+                    <input type="text" id="docente-especialidad" name="especialidad" class="form-control"
+                        value="<%= datos.especialidad || '' %>" required>
+                </div>
+
+                <div class="mb-3">
+                    <label for="docente-foto" class="form-label">Foto</label>
+                    <input type="file" id="docente-foto" name="foto" class="form-control">
+                </div>
+
+                <div class="form-check mb-3">
+                    <input type="checkbox" id="docente-activo" name="activo" value="1" class="form-check-input"
+                        <%=estaActivo ? 'checked' : '' %>>
+                    <label for="docente-activo" class="form-check-label">Activo</label>
+                </div>
+
+            <% } else if (entidad==='aulas' ) { %>
+                <div class="mb-3">
+                    <label for="aula-nombre" class="form-label">Nombre del aula</label>
+                    <input type="text" id="aula-nombre" name="nombre" class="form-control"
+                        value="<%= datos.nombre || '' %>" required>
+                </div>
+
+                <div class="mb-3">
+                    <label for="aula-capacidad" class="form-label">Capacidad</label>
+                    <input type="number" id="aula-capacidad" name="capacidad" class="form-control"
+                        value="<%= datos.capacidad || '' %>" min="1" step="1" required>
+                </div>
+
+                <div class="mb-3">
+                    <label for="aula-estado" class="form-label">Estado</label>
+                    <select id="aula-estado" name="estado" class="form-select" required>
+                        <option value="activa" <%=(datos.estado || 'activa' )==='activa' ? 'selected' : '' %>
+                            >Activa</option>
+                        <option value="inactiva" <%=datos.estado==='inactiva' ? 'selected' : '' %>>Inactiva
+                        </option>
+                    </select>
+                </div>
+
+            <% } else if (entidad==='usuarios' ) { %>
+                <div class="mb-3">
+                    <label for="usuario-nombre" class="form-label">Nombre</label>
+                    <input type="text" id="usuario-nombre" name="nombre" class="form-control"
+                        value="<%= datos.nombre || '' %>" required>
+                </div>
+
+                <div class="mb-3">
+                    <label for="usuario-email" class="form-label">Email</label>
+                    <input type="email" id="usuario-email" name="email" class="form-control"
+                        value="<%= datos.email || '' %>" required>
+                </div>
+
+                <div class="mb-3">
+                    <label for="usuario-password" class="form-label">Contraseña</label>
+                    <input type="password" id="usuario-password" name="password" class="form-control"
+                        <%=modo==='crear' ? 'required' : '' %>>
+                    <% if (modo==='editar' ) { %>
+                        <div class="form-text">Déjalo en blanco para mantener la contraseña actual.</div>
+                        <% } %>
+                </div>
+
+                <div class="mb-3">
+                    <label for="usuario-rol" class="form-label">Rol</label>
+                    <select id="usuario-rol" name="rol" class="form-select" required>
+                        <option value="usuario" <%=(datos.rol || 'usuario' )==='usuario' ? 'selected' : ''
+                            %>>Usuario</option>
+                        <option value="admin" <%=datos.rol==='admin' ? 'selected' : '' %>>Admin</option>
+                    </select>
+                </div>
+
+                <div class="form-check mb-3">
+                    <input type="checkbox" id="usuario-activo" name="activo" value="1"
+                        class="form-check-input" <%=estaActivo ? 'checked' : '' %>>
+                    <label for="usuario-activo" class="form-check-label">Activo</label>
+                </div>
+            <% } %>
+
+            <div class="d-flex justify-content-end gap-2 mt-2">
+                <a href="/admin?tab=<%= entidad %>" class="btn btn-secondary">Cancelar</a>
+                <button type="submit" class="btn btn-primary">Guardar</button>
+            </div>
+        </form>
+    </main>
+    <%- include('partials/footer') %>
+    <%- include('partials/accesibilidad') %>
+    <script src="/js/accesibilidad.js"></script>
+</body>
+</html>

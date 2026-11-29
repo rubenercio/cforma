@@ -2,10 +2,9 @@
     <input type="search" class="form-control form-control-sm w-auto filtro-tabla" data-tabla="tabla-<%= entidad %>"
         placeholder="Filtrar <%= entidad %>...">
 
-    <button type="button" class="btn btn-success btn-sm" data-bs-toggle="modal" data-bs-target="#modalAdmin"
-        data-modo="crear" data-entidad="<%= entidad %>">
-        <i class="bi bi-plus-lg"></i> Nuevo registro
-    </button>
+    <a href="/<%= entidad %>/nuevo" class="btn btn-primary mb-3">
+        Nuevo registro
+    </a>
 </div>
 
 <div class="table-responsive bg-white rounded shadow-sm">
@@ -44,11 +43,9 @@
                             <% }) %>
 
                             <td class="text-end text-nowrap">
-                                <button type="button" class="btn btn-sm btn-outline-primary" data-bs-toggle="modal"
-                                    data-bs-target="#modalAdmin" data-modo="editar" data-entidad="<%= entidad %>"
-                                    data-registro="<%= JSON.stringify(fila) %>" title="Editar">
+                                <a href="/<%= entidad %>/editar/<%= fila[idCampo] %>" class="btn btn-sm btn-warning">
                                     Editar
-                                </button>
+                                </a>
                                 <% if (esActivo) { %> 
                                     <button type="button" class="btn btn-sm btn-outline-danger btn-estado" data-accion="baja"
                                         data-url="/<%= entidad %>/eliminar/<%= fila[idCampo] %>" title="Dar de baja">

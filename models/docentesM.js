@@ -1,5 +1,27 @@
 const pool = require('../config/db');
 
+const nuevo = async (d) => {
+    const datos = [d.nombre, d.email, d.especialidad, d.telefono, d.foto, d.activo];
+    const sql = `INSERT INTO docentes (nombre, email, especialidad, telefono, foto, activo)
+            VALUES (?, ?, ?, ?, ?, ?);`
+    const [resultado] = await pool.execute(sql, datos);
+    return resultado.insertId;
+}
+
+const editar = async (d) => {
+    const datos = [d.nombre, d.email, d.especialidad, d.telefono, d.foto, d.activo];
+    const sql = `UPDATE docentes SET nombre = ?, email = ?, especialidad = ?, telefono = ?, foto = ?, activo = ?
+        WHERE id_docente = ?`;
+    const [resultado] = await pool.execute(sql, datos);
+    return resultado.affectedRows;
+}
+
+const buscar = async (id) => {
+    const sql = `SELECT * FROM docentes WHERE id_docente = ?`;
+    const [resultado] = await pool.execute(sql, [id]);
+    return [resultado];
+}
+
 const listar = async () => {
     const sql = `
         SELECT d.*, GROUP_CONCAT(c.nombre SEPARATOR ', ') AS cursos_asignados
@@ -21,4 +43,4 @@ const reactivar = async (id) => {
     return res.affectedRows;
 }
 
-module.exports = { listar, eliminar, reactivar };
+module.exports = { nuevo, editar, buscar, listar, eliminar, reactivar };

@@ -52,7 +52,7 @@ const apiRoutes = require('./routes/api');
 const { requiereSesion, requiereAdmin } = require('./middlewares/autenticacion');
 
 app.use('/', indexRoutes);
-app.use('/usuarios', ususariosRoutes);
+app.use('/ususarios', ususariosRoutes);
 app.use('/cursos', requiereSesion, cursosRoutes);
 app.use('/aulas', requiereSesion, aulasRoutes);
 app.use('/docentes', requiereSesion, docentesRoutes);
@@ -62,7 +62,7 @@ app.use('/api', apiRoutes);
 
 app.use((req, res, next) => {
     // Si la petición iba a /api/..., responde con JSON
-    if (req.originalUrl.startsWith('/api')) {
+    if (req.headers.accept?.includes('application/json') || req.xhr) {
         return res.status(404).json({ error: 'Recurso de API no encontrado' });
     }
 
@@ -84,9 +84,9 @@ app.use((err, req, res, next) => {
     }
 
     res.status(status).render('error', {
-        titulo: `${status} - Error del servidor`,
+        titulo: `Error ${status}`,
         status,
-        mensaje: 'Ha ocurrido un problema inesperado. Inténtalo de nuevo más tarde.',
+        mensaje: status === 500 ? 'Ha ocurrido un problema inesperado. Inténtalo de nuevo más tarde.' : err.message,
         usuario: req.session.usuario || null
     });
 });
