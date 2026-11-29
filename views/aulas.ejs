@@ -26,7 +26,6 @@
                                 <th>Capacidad</th>
                                 <th>Equipamiento</th>
                                 <th>Cursos:</th>
-                                <th>Estado</th>
                             </tr>
                         </thead>
                         <tbody>
@@ -53,11 +52,6 @@
                                         <% } else { %>
                                             <span class="text-muted fst-italic">Sin cursos asignados</span>
                                         <% } %>
-                                    </td>
-                                    <td>
-                                        <span class="badge <%= a.estado == 'activa' ? 'bg-success' : 'bg-secondary' %>">
-                                            <%= a.estado == 'activa' ? 'Activa' : 'Inactiva' %>
-                                        </span>
                                     </td>
                                 </tr>
                                 <% }) %>

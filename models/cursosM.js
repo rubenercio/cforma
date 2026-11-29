@@ -25,6 +25,15 @@ const buscar = async (id) => {
 const listar = async () => {
     const sql = `SELECT c.*, d.nombre AS docente, a.nombre AS aula
         FROM cursos c LEFT JOIN docentes d ON c.id_docente = d.id_docente
+        LEFT JOIN aulas a ON c.id_aula = a.id_aula WHERE c.estado = "activo"
+    `;
+    const [resultado] = await pool.execute(sql);
+    return resultado;
+}
+
+const listarTodos = async () => {
+    const sql = `SELECT c.*, d.nombre AS docente, a.nombre AS aula
+        FROM cursos c LEFT JOIN docentes d ON c.id_docente = d.id_docente
         LEFT JOIN aulas a ON c.id_aula = a.id_aula
     `;
     const [resultado] = await pool.execute(sql);
@@ -41,4 +50,4 @@ const reactivar = async (id) => {
     return res.affectedRows;
 }
 
-module.exports = { nuevo, editar, buscar, listar, eliminar, reactivar };
+module.exports = { nuevo, editar, buscar, listar, listarTodos, eliminar, reactivar };

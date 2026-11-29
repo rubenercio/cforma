@@ -6,6 +6,12 @@ const crear = async ({ nombre, email, passwordHash }) => {
     return resultado.insertId;
 }
 
+const editar = async ({ nombre, email, password, rol, activo, id }) => {
+    const sql = 'UPDATE usuarios SET nombre = ?, email = ?, password = ?, rol = ?, activo = ? WHERE id_usuario = ?';
+    const [resultado] = await pool.execute(sql, [nombre, email, password, rol, activo, id]);
+    return resultado.insertId;
+}
+
 const buscarPorCorreo = async (correo) => {
     const sql = 'SELECT * FROM usuarios WHERE email = ? LIMIT 1';
     const [resultado] = await pool.execute(sql, [correo]);
@@ -28,4 +34,4 @@ const reactivar = async (id) => {
     return res.affectedRows;
 }
 
-module.exports = { crear, buscarPorCorreo, listar, eliminar, reactivar };
+module.exports = { crear, editar, buscarPorCorreo, listar, eliminar, reactivar };

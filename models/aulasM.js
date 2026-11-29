@@ -23,6 +23,15 @@ const buscar = async (id) => {
 const listar = async () => {
     const sql = `SELECT a.*, GROUP_CONCAT(c.nombre SEPARATOR ', ') AS cursos_asignados
         FROM aulas a
+        LEFT JOIN cursos c ON c.id_aula = a.id_aula WHERE a.estado = "activa"
+        GROUP BY a.id_aula`;
+    const [resultado] = await pool.execute(sql);
+    return resultado;
+}
+
+const listarTodas = async () => {
+    const sql = `SELECT a.*, GROUP_CONCAT(c.nombre SEPARATOR ', ') AS cursos_asignados
+        FROM aulas a
         LEFT JOIN cursos c ON c.id_aula = a.id_aula
         GROUP BY a.id_aula`;
     const [resultado] = await pool.execute(sql);
@@ -35,8 +44,8 @@ const eliminar = async (id) => {
 };
 
 const reactivar = async (id) => {
-    const [res] = await pool.execute(`UPDATE aulas SET estado = 'activo' WHERE id_aula = ?`, [id]);
+    const [res] = await pool.execute(`UPDATE aulas SET estado = 'activa' WHERE id_aula = ?`, [id]);
     return res.affectedRows;
 }
 
-module.exports = { nueva, editar, buscar, listar, eliminar, reactivar }
+module.exports = { nueva, editar, buscar, listar, listarTodas, eliminar, reactivar }
