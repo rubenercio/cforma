@@ -44,7 +44,8 @@ const usuariosC = {
                 usuario.activo = true;
             }
 
-            req.session.usuario = { id: usuario.id, nombre: usuario.nombre, email: usuario.email, rol: usuario.rol };
+            req.session.usuario = { id: usuario.id_usuario, nombre: usuario.nombre, email: usuario.email, rol: usuario.rol };
+            console.log(req.session.usuario);
             res.redirect('/');
         } catch (err) {
             console.error(err);

@@ -86,11 +86,18 @@
                                     data-curso="<%= JSON.stringify(c) %>">
                                     <i class="bi bi-info-circle"></i> Ver más
                                 </button>
-                                <button type="button" class="btn btn-sm btn-warning btn-inscribir"
-                                    data-plazas="<%= c.plazas %>" data-ocupacion="0" <%=c.plazas <=0
-                                    ? 'disabled' : '' %>>
-                                    <%= c.plazas <=0 ? 'Sin plazas' : 'Inscribirme' %>
-                                </button>
+                                <% if (usuario.rol == 'alumno') { %>
+                                    <% if (c.disponibles <= 0) { %>
+                                        <button class="btn btn-sm btn-secondary" disabled>Sin plazas</button>
+                                    <% } else { %>
+                                        <form action="/matriculas/nueva/<%= c.id_curso %>" method="POST" class="m-0" 
+                                            onsubmit="return confirm('¿Matricularte en <%= c.nombre %>?')">
+                                            <button type="submit" class="btn btn-sm btn-warning">
+                                                <%= matriculas[c.id_curso]==='cancelada' ? 'Volver a matricularme' : 'Inscribirme' %>
+                                            </button>
+                                        </form>
+                                    <% } %>
+                                <% } %>
                             </div>
                         </div>
                     </div>

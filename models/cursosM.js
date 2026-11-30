@@ -23,9 +23,21 @@ const buscar = async (id) => {
 }
 
 const listar = async () => {
-    const sql = `SELECT c.*, d.nombre AS docente, a.nombre AS aula
-        FROM cursos c LEFT JOIN docentes d ON c.id_docente = d.id_docente
-        LEFT JOIN aulas a ON c.id_aula = a.id_aula WHERE c.estado = "activo"
+    const sql = `
+        SELECT c.*,
+               d.nombre AS docente,
+               a.nombre AS aula,
+               COALESCE(o.ocupadas, 0)             AS ocupadas,
+               c.plazas - COALESCE(o.ocupadas, 0)  AS disponibles
+        FROM cursos c
+        LEFT JOIN docentes d ON d.id_docente = c.id_docente
+        LEFT JOIN aulas a    ON a.id_aula    = c.id_aula
+        LEFT JOIN (
+            SELECT id_curso, COUNT(*) AS ocupadas
+            FROM matriculas
+            WHERE estado = 'activa'
+            GROUP BY id_curso
+        ) o ON o.id_curso = c.id_curso WHERE c.estado = "activo"
     `;
     const [resultado] = await pool.execute(sql);
     return resultado;

@@ -1,6 +1,7 @@
 const cursosM = require('../models/cursosM');
 const docentesM = require('../models/docentesM');
 const aulasM = require('../models/aulasM');
+const matriculasM = require('../models/matriculasM');
 const { validationResult } = require('express-validator');
 
 const cursosC = {
@@ -38,11 +39,13 @@ const cursosC = {
 
     async listarCursos(req, res) {
         try {
+            const matriculas = await matriculasM.listarPorUsuario(req.session.usuario.id);
             const cursos = await cursosM.listar();
-            return res.render('cursos', { usuario: req.session.usuario || null, cursos });
+            return res.render('cursos', { usuario: req.session.usuario || null, cursos, matriculas });
         } catch (err) {
             console.log(err);
-            return res.status(500).render('cursos', { usuario: req.session.usuario || null, error: 'No se pudieron cargar los cursos'});
+            return res.status(500).render('cursos', { usuario: req.session.usuario || null, cursos: {}, 
+                error: 'No se pudieron cargar los cursos'});
         }
     },
 
