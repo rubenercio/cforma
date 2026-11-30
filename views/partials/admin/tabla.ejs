@@ -60,13 +60,13 @@
                             </td>
                         </tr>
                     <% }) %>
-                        <% } else { %>
-                            <tr>
-                                <td colspan="<%= columnas.length + 1 %>" class="text-center text-muted py-3">
-                                    No hay registros en <%= entidad %>.
-                                </td>
-                            </tr>
-                            <% } %>
+                <% } else { %>
+                    <tr>
+                        <td colspan="<%= columnas.length + 1 %>" class="text-center text-muted py-3">
+                            No hay registros en <%= entidad %>.
+                        </td>
+                    </tr>
+                <% } %>
         </tbody>
     </table>
 </div>

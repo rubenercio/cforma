@@ -2,7 +2,7 @@ const pool = require('../config/db')
 
 const nueva = async (a) => {
     const datos = [ a.nombre, a.edificio, a.planta, a.capacidad, a.equipamiento, a.estado ];
-    const sql = `INSTERT INTO aulas (nombre, edificio, planta, capacidad, equipamiento, estado) VALUES (?, ?, ?, ?, ?, ?)`;
+    const sql = `INSERT INTO aulas (nombre, edificio, planta, capacidad, equipamiento, estado) VALUES (?, ?, ?, ?, ?, ?)`;
     const [resultado] = await pool.execute(sql, datos);
     return resultado.insertId;
 }

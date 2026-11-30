@@ -104,7 +104,7 @@
                     <div class="col-md-6 mb-3">
                         <label for="curso-horario" class="form-label">Horario</label>
                         <input type="text" id="curso-horario" name="horario" class="form-control"
-                            value="<%= datos.horario || '' %>" placeholder="Ej. L-X 16:00-18:00" required>
+                            value="<%= datos.horario || '' %>" placeholder="Ej. Luneas y Miércoles 16:00-18:00" required>
                     </div>
 
                     <div class="col-md-6 mb-3">
@@ -167,20 +167,34 @@
                     <input type="text" id="aula-nombre" name="nombre" class="form-control"
                         value="<%= datos.nombre || '' %>" required>
                 </div>
-
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <label for="aula-edificio" class="form-label">Edificio</label>
+                        <input type="text" id="aula-edificio" name="edificio" class="form-control" value="<%= datos.edificio || '' %>"
+                            min="1" step="1" required>
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <label for="aula-planta" class="form-label">Planta</label>
+                        <input type="number" id="aula-planta" name="planta" class="form-control" value="<%= datos.planta || '' %>"
+                            min="1" step="1" required>
+                    </div>
+                </div>
                 <div class="mb-3">
                     <label for="aula-capacidad" class="form-label">Capacidad</label>
                     <input type="number" id="aula-capacidad" name="capacidad" class="form-control"
                         value="<%= datos.capacidad || '' %>" min="1" step="1" required>
                 </div>
-
+                <div class="mb-3">
+                    <label for="aula-equipamiento" class="form-label">Equipamiento</label>
+                    <textarea id="aula-equipamiento" name="equipamiento" class="form-control"
+                        rows="2"><%= datos.equipamiento || '' %></textarea>
+                </div>
+                
                 <div class="mb-3">
                     <label for="aula-estado" class="form-label">Estado</label>
                     <select id="aula-estado" name="estado" class="form-select" required>
-                        <option value="activa" <%=(datos.estado || 'activa' )==='activa' ? 'selected' : '' %>
-                            >Activa</option>
-                        <option value="inactiva" <%=datos.estado==='inactiva' ? 'selected' : '' %>>Inactiva
-                        </option>
+                        <option value="activa" <%= datos.estado =='activa' ? 'selected' : '' %>>Activa</option>
+                        <option value="inactiva" <%= datos.estado =='inactiva' ? 'selected' : '' %>>Inactiva</option>
                     </select>
                 </div>
 

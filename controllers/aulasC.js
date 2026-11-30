@@ -1,6 +1,68 @@
 const aulasM = require('../models/aulasM');
+const { validationResult } = require('express-validator');
 
 aulasC = {
+    async mostrarNuevaAula(req, res, next) {
+        try {            
+            return res.render('formulario', { 
+                usuario: req.session.usuario, titulo: 'Nueva Aula', entidad: 'aulas', modo: 'crear', id: null,
+                datos: {}, errores: {} });
+        } catch (err) {
+            return next(err);
+        }
+    },
+
+    async nuevaAula(req, res, next) {
+        try {
+            const resultado = validationResult(req);
+            if (!resultado.isEmpty()) {
+                const errores = resultado.array().map(err => err.msg);
+                return res.render('formulario', {
+                    usuario: req.session.usuario, titulo: 'Nueva Aula', entidad: 'aulas', modo: 'crear', id: null,
+                    datos: req.body, errores
+                });
+            }
+            const datos = req.body;
+            const id = await aulasM.nueva(datos);
+            console.log(`Aula creada con id ${id}`);
+            return res.redirect('/admin?tab=aulas');
+        } catch (err) {
+            return next(err);
+        }
+    },
+
+    async mostrarEditarAula(req, res, next) {
+        try {
+            const datos = await aulasM.buscar(req.params.id);
+            return res.render('formulario', {
+                usuario: req.session.usuario || null, titulo: 'Editar Aula', entidad: 'aulas', modo: 'editar', id: datos.id_aula,
+                datos, errores: {}
+            });
+        } catch (err) {
+            return next(err);
+        }
+    },
+
+    async editarAula(req, res, next) {
+        try {
+            const resultado = validationResult(req);
+            if (!resultado.isEmpty()) { 
+                const errores = resultado.array().map(err => err.msg);
+                return res.status(400).render('formulario', {
+                    usuario: req.session.usuario || null, titulo: 'Editar Aula', entidad: 'aulas', modo: 'editar', id: req.params.id,
+                    datos: req.body, errores
+                });
+            }
+            const datos = req.body;
+            datos.id_aula = req.params.id;
+            await aulasM.editar(datos);
+            console.log(`Aula editada de forma exitosa`);
+            return res.redirect('/admin?tab=aulas');
+        } catch (err) {
+            return next(err);
+        }
+    },
+
     async listarAulas(req, res) {
         try {
             const aulas = await aulasM.listar();
