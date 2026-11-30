@@ -37,6 +37,34 @@ document.addEventListener('click', async (e) => {
             btn.dataset.accion = 'baja';
             btn.dataset.url = btn.dataset.url.replace('/reactivar/', '/eliminar/');
         }
+
+        const tabActivas = document.querySelector('#tabActivas');
+        const tabCanceladas = document.querySelector('#tabCanceladas');
+
+        if (tabActivas && tabCanceladas) {
+            const tabDestino = esBaja ? tabCanceladas : tabActivas;
+            const tbodyDestino = tabDestino.querySelector('tbody');
+
+            if (!tbodyDestino) {
+                // Si la pestaña destino estaba vacía y tabla.ejs no pintó <table>, recargamos
+                location.reload();
+                return;
+            }
+
+            const filaVacia = tbodyDestino.querySelector('tr td[colspan]')?.closest('tr');
+            if (filaVacia) filaVacia.remove();
+
+            tbodyDestino.appendChild(fila);
+
+            const badgeActivas = document.querySelector('[data-bs-target="#tabActivas"] .badge');
+            const badgeCanceladas = document.querySelector('[data-bs-target="#tabCanceladas"] .badge');
+
+            if (badgeActivas && badgeCanceladas) {
+                const delta = esBaja ? -1 : 1;
+                badgeActivas.textContent = Number(badgeActivas.textContent) + delta;
+                badgeCanceladas.textContent = Number(badgeCanceladas.textContent) - delta;
+            }
+        }
     } catch (err) {
         console.error(err);
         alert(err.message);

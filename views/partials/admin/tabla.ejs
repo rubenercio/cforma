@@ -16,7 +16,7 @@
                         <%= col.titulo %>
                     </th>
                     <% }) %>
-                        <th class="text-end">Acciones</th>
+                        <th>Acciones</th>
             </tr>
         </thead>
         <tbody>
@@ -42,10 +42,12 @@
                             </td>
                             <% }) %>
 
-                            <td class="text-end text-nowrap">
-                                <a href="/<%= entidad %>/editar/<%= fila[idCampo] %>" class="btn btn-sm btn-outline-warning">
-                                    Editar
-                                </a>
+                            <td class="text-nowrap">
+                                <% if (entidad!='matriculas') { %>
+                                    <a href="/<%= entidad %>/editar/<%= fila[idCampo] %>" class="btn btn-sm btn-outline-warning me-4">
+                                        Editar
+                                    </a>
+                                <% } %>
                                 <% if (esActivo) { %> 
                                     <button type="button" class="btn btn-sm btn-outline-danger btn-estado" data-accion="baja"
                                         data-url="/<%= entidad %>/eliminar/<%= fila[idCampo] %>" title="Dar de baja">

@@ -1,9 +1,9 @@
 const pool = require('../config/db');
 
-const nueva = async (m) => {
+const nueva = async (id_usuario, id_curso) => {
     const sql = `INSERT INTO matriculas (id_usuario, id_curso, estado)
             VALUES (?, ?, ?);`
-    const [resultado] = await pool.execute(sql, [m.id_usuario, m.id_curso, 'activa']);
+    const [resultado] = await pool.execute(sql, [id_usuario, id_curso, 'activa']);
     return resultado.insertId;
 }
 
@@ -20,7 +20,8 @@ const reactivar = async (id) => {
 }
 
 const listarPorUsuario = async (id_usuario) => {
-    const [resultado] = await pool.execute(`SELECT * FROM matriculas WHERE id_usuario = ?`, [id_usuario]);
+    const [resultado] = await pool.execute(`SELECT m.*, c.nombre AS nombre_curso FROM matriculas m LEFT JOIN cursos c
+        ON m.id_curso = c.id_curso WHERE id_usuario = ?`, [id_usuario]);
     return resultado;
 }
 

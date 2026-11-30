@@ -39,12 +39,14 @@ const cursosC = {
 
     async listarCursos(req, res) {
         try {
-            const matriculas = await matriculasM.listarPorUsuario(req.session.usuario.id);
+            const lista = await matriculasM.listarPorUsuario(req.session.usuario.id);
+            const matriculados = lista.map(m => m.id_curso);
+            console.log(matriculados);
             const cursos = await cursosM.listar();
-            return res.render('cursos', { usuario: req.session.usuario || null, cursos, matriculas });
+            return res.render('cursos', { usuario: req.session.usuario || null, cursos, matriculados });
         } catch (err) {
             console.log(err);
-            return res.status(500).render('cursos', { usuario: req.session.usuario || null, cursos: {}, 
+            return res.status(500).render('cursos', { usuario: req.session.usuario || null, cursos: {},
                 error: 'No se pudieron cargar los cursos'});
         }
     },

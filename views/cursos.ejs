@@ -28,13 +28,6 @@
                 <input type="search" id="buscador" class="form-control"
                     placeholder="Buscar por nombre o docente...">
             </div>
-            <div class="col-6 col-md-3">
-                <select id="filtroEstado" class="form-select">
-                    <option value="todos">Todos los estados</option>
-                    <option value="activos">Solo activos</option>
-                    <option value="inactivos">Solo inactivos</option>
-                </select>
-            </div>
             <div class="col-6 col-md-4">
                 <button id="btnOrdenar" class="btn btn-outline-secondary w-100">
                     <i class="bi bi-sort-down"></i> Ordenar por fecha (asc)
@@ -46,64 +39,71 @@
             <div class="alert alert-danger" role="alert">
                 <%= error %>
             </div>
-        <% } %>
-
-        <div id="mensajeVacio"
-            class="alert alert-info <%= cursos.length === 0 && !locals.error ? '' : 'd-none' %>"
-            role="alert">
-            No hay cursos que coincidan con los filtros.
-        </div>
-
-        <div id="listaCursos" class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
-            <% cursos.forEach(c=> {
-                const inicioFmt = new Date(c.fecha_inicio).toLocaleDateString('es-ES');
-                const finFmt = new Date(c.fecha_fin).toLocaleDateString('es-ES');
-            %>
-                <div class="col item-curso" data-nombre="<%= (c.nombre || '').toLowerCase() %>"
-                    data-docente="<%= (c.docente || '').toLowerCase() %>"
-                    data-fecha="<%= new Date(c.fecha_inicio).getTime() %>">
-                    <div class="card h-100 shadow-sm">
-                        <img src="<%= c.imagen || '/img/noImage.jpg' %>" alt="Imagen de <%= c.nombre %>"
-                            class="card-img-top" style="height: 180px; object-fit: cover;"
-                            onerror="this.onerror=null; this.src='/img/noImage.jpg';">
-
-                        <div class="card-body d-flex flex-column">
-                            <h5 class="card-title">
-                                <%= c.nombre %>
-                            </h5>
-                            <p class="card-text text-muted mb-1">
-                                <i class="bi bi-person-fill"></i>
-                                <%= c.docente || 'Sin asignar' %>
-                            </p>
-                            <p class="card-text text-muted mb-2">
-                                <i class="bi bi-calendar-event"></i>
-                                <%= inicioFmt %> — <%= finFmt %>
-                            </p>
-                            <p class="card-text mb-3 texto-plazas">Plazas: <%= c.plazas %></p>
-
-                            <div class="mt-auto d-flex justify-content-center align-items-center gap-4">
-                                <button type="button" class="btn btn-sm btn-info btn-ver-mas"
-                                    data-curso="<%= JSON.stringify(c) %>">
-                                    <i class="bi bi-info-circle"></i> Ver más
-                                </button>
-                                <% if (usuario.rol == 'alumno') { %>
-                                    <% if (c.disponibles <= 0) { %>
-                                        <button class="btn btn-sm btn-secondary" disabled>Sin plazas</button>
-                                    <% } else { %>
-                                        <form action="/matriculas/nueva/<%= c.id_curso %>" method="POST" class="m-0" 
-                                            onsubmit="return confirm('¿Matricularte en <%= c.nombre %>?')">
-                                            <button type="submit" class="btn btn-sm btn-warning">
-                                                <%= matriculas[c.id_curso]==='cancelada' ? 'Volver a matricularme' : 'Inscribirme' %>
+        <% } else if (locals.cursos && cursos.length === 0) { %> 
+            <div id="mensajeVacio" class="alert alert-info" role="alert">
+                No hay cursos que coincidan con los filtros.
+            </div>
+        <% } else { %>
+            <div id="listaCursos" class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
+                <% cursos.forEach(c=> {
+                    const inicioFmt = new Date(c.fecha_inicio).toLocaleDateString('es-ES');
+                    const finFmt = new Date(c.fecha_fin).toLocaleDateString('es-ES');
+                    const pct = Math.round(c.ocupadas / c.plazas * 100);
+                    %>
+                    <div class="col item-curso" data-nombre="<%= (c.nombre || '').toLowerCase() %>"
+                        data-docente="<%= (c.docente || '').toLowerCase() %>"
+                        data-fecha="<%= new Date(c.fecha_inicio).getTime() %>">
+                        <div class="card h-100 shadow-sm">
+                            <img src="<%= c.imagen || '/img/noImage.jpg' %>" alt="Imagen de <%= c.nombre %>" class="card-img-top"
+                                style="height: 180px; object-fit: cover;" onerror="this.onerror=null; this.src='/img/noImage.jpg';">
+            
+                            <div class="card-body d-flex flex-column">
+                                <h5 class="card-title">
+                                    <%= c.nombre %>
+                                </h5>
+                                <p class="card-text text-muted mb-1">
+                                    <i class="bi bi-person-fill"></i>
+                                    <%= c.docente || 'Sin asignar' %>
+                                </p>
+                                <p class="card-text text-muted mb-2">
+                                    <i class="bi bi-calendar-event"></i>
+                                    <%= inicioFmt %> — <%= finFmt %>
+                                </p>
+                                <p class="card-text mb-1 texto-plazas">
+                                    <%= c.disponibles %> libres de <%= c.plazas %>
+                                </p>
+                                <div class="progress mb-3" style="height:6px" role="progressbar"
+                                    aria-label="Ocupación de <%= c.nombre %>" aria-valuenow="<%= pct %>" aria-valuemin="0"
+                                    aria-valuemax="100">
+                                    <progress value="<%= c.ocupadas %>" max="<%= c.plazas %>"></progress>
+                                </div>
+            
+                                <div class="mt-auto d-flex justify-content-center align-items-center gap-4">
+                                    <button type="button" class="btn btn-sm btn-info btn-ver-mas"
+                                        data-curso="<%= JSON.stringify(c) %>">
+                                        <i class="bi bi-info-circle"></i> Ver más
+                                    </button>
+                                    <% if (usuario.rol=='alumno' && locals.matriculados) { %>
+                                        <% if (matriculados.includes(c.id_curso)) { %>
+                                            <button class="btn btn-sm btn-success">
+                                                <i class="bi bi-check-circle"></i> Matriculado
                                             </button>
-                                        </form>
+                                        <% } else if (c.disponibles <= 0) { %>
+                                            <button class="btn btn-sm btn-secondary" disabled>Sin plazas</button>
+                                        <% } else { %>
+                                            <form action="/matriculas/nueva/<%= c.id_curso %>" method="POST" class="m-0"
+                                                onsubmit="return confirm('¿Matricularte en <%= c.nombre %>?')">
+                                                <button type="submit" class="btn btn-sm btn-warning">Inscribirme</button>
+                                            </form>
+                                        <% } %>
                                     <% } %>
-                                <% } %>
+                                </div>
                             </div>
                         </div>
                     </div>
-                </div>
-            <% }) %>
-        </div>
+                <% }) %>
+            </div>
+        <% } %>
     </main>
 
     <%- include('partials/footer') %>
@@ -125,7 +125,7 @@
         </div>
     </div>
 
-    <script src="/js/cursos.js"></script>
+    <script src="/js/cursos.js"></script> 
     <script src="/js/accesibilidad.js"></script>
 </body>
 </html>
