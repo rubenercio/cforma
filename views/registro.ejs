@@ -24,7 +24,11 @@
                     <div class="card shadow-sm">
                         <div class="card-body p-4">
                             <h1 class="h4 mb-3">Formulario de registro</h1>
-        
+                            <% if (locals.error) { %>
+                                <div class="alert alert-danger" role="alert">
+                                    <%= error %>
+                                </div>
+                            <% } %>
                             <form id="formRegistro" action="/registro" method="POST" novalidate>
                                 <div class="mb-3">
                                     <label for="nombre" class="form-label">Nombre</label>

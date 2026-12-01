@@ -24,10 +24,10 @@ const usuariosC = {
 
         } catch (err) {
             if (err.code === 'ER_DUP_ENTRY') {
-                return res.render('registro', { usuario: null, error: 'Ese correo ya está registrado' });
+                return res.status(409).render('registro', { usuario: null, error: 'Ese correo ya está registrado' });
             }
             console.error(err);
-            res.status(500).render('registro', { usuario: null, error: 'Error interno al registrar' });
+            return res.status(500).render('registro', { usuario: null, error: 'Error interno al registrar' });
         }
     },
 
