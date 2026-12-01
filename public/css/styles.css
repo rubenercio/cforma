@@ -1,11 +1,93 @@
-.titulo {
-    color:#f8f9fa;
-    font-style: italic;
+.marca-cabecera {
+    background: var(--bs-tertiary-bg);
+    border-bottom: 1px solid var(--bs-border-color);
+}
+
+.marca-enlace {
+    display: inline-flex;
+    max-width: 100%;
+    padding: .375rem .625rem;
+    background: #fff;
+    border-radius: .625rem;
 }
 
 .logo {
+    display: block;
+    width: clamp(9rem, 26vw, 13rem);
     max-width: 100%;
-    height: 100px;
+    height: auto;
+}
+
+.marca-saludo {
+    font-weight: 600;
+    overflow-wrap: anywhere;
+}
+
+.navegacion-centro {
+    background: #092743;
+    --bs-navbar-color: #e2edf7;
+    --bs-navbar-hover-color: #fff;
+}
+
+.pie-centro {
+    padding-inline: 3.75rem;
+    color: var(--bs-body-color);
+    background-color: var(--bs-tertiary-bg);
+    border-top: 1px solid var(--bs-border-color);
+}
+
+.pie-centro-logo {
+    display: block;
+    width: 2rem;
+    height: auto;
+}
+
+body.alto-contraste .pie-centro {
+    background-color: var(--bs-body-bg);
+    border-color: currentColor;
+}
+
+.inicio-contenedor {
+    max-width: 760px;
+}
+
+.portada,
+.cabecera-vista {
+    background: var(--bs-tertiary-bg);
+}
+
+.portada-imagen {
+    display: block;
+    width: 100%;
+    height: clamp(7rem, 17vw, 10rem);
+    object-fit: cover;
+    object-position: center 44%;
+}
+
+@media (max-width: 575.98px) {
+    .portada-imagen {
+        height: auto;
+    }
+}
+
+.icono-vista {
+    width: 3rem;
+    height: 3rem;
+    flex: none;
+    object-fit: contain;
+}
+
+.ocupacion-curso {
+    --bs-progress-height: .625rem;
+}
+
+.ocupacion-curso .progress-bar {
+    width: var(--ocupacion, 0%);
+}
+
+.foto-listado {
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
 }
 
 body.alto-contraste {
@@ -20,10 +102,6 @@ body.alto-contraste a {
 body.alto-contraste .card {
     background-color: #111 !important;
     border: 2px solid #ff0 !important;
-}
-
-.bienvenida {
-    color:#f8f9fa;
 }
 
 :focus-visible {
@@ -41,7 +119,13 @@ body.alto-contraste {
     --bs-secondary-color: #fff;
 }
 
-body.alto-contraste .table-light {
+.cabecera-tabla {
+    --bs-table-color: var(--bs-emphasis-color);
+    --bs-table-bg: var(--bs-tertiary-bg);
+    --bs-table-border-color: var(--bs-border-color);
+}
+
+body.alto-contraste .cabecera-tabla {
     --bs-table-color: #ff0;
     --bs-table-bg: #111;
     --bs-table-border-color: #777;

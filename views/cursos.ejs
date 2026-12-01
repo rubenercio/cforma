@@ -19,8 +19,9 @@
     <%- include('partials/header') %>
 
     <main class="container my-4 flex-grow-1">
-        <div class="rounded bg-light p-3 mb-3">
-            <h2 class="h3 mb-0">Listado de los cursos</h2>
+        <div class="cabecera-vista d-flex align-items-center gap-3 p-3 mb-4 rounded-3">
+            <img class="icono-vista" src="/img/icono_cursos.png" alt="">
+            <h1 class="h3 mb-0">Listado de los cursos</h1>
         </div>
 
         <div class="row g-2 mb-4">
@@ -48,14 +49,17 @@
                 <% cursos.forEach(c=> {
                     const inicioFmt = new Date(c.fecha_inicio).toLocaleDateString('es-ES');
                     const finFmt = new Date(c.fecha_fin).toLocaleDateString('es-ES');
-                    const pct = Math.round(c.ocupadas / c.plazas * 100);
+                    const plazas = Number(c.plazas);
+                    const ocupadas = Number(c.ocupadas);
+                    const pct = plazas > 0 ? Math.min(100, Math.max(0, Math.floor(ocupadas / plazas * 100))) : 0;
+                    const libres = Math.max(0, Number(c.disponibles));
                     %>
                     <div class="col item-curso" data-nombre="<%= (c.nombre || '').toLowerCase() %>"
                         data-docente="<%= (c.docente || '').toLowerCase() %>"
                         data-fecha="<%= new Date(c.fecha_inicio).getTime() %>">
                         <div class="card h-100 shadow-sm">
-                            <img src="<%= c.imagen || '/img/noImage.jpg' %>" alt="Imagen de <%= c.nombre %>" class="card-img-top"
-                                style="height: 180px; object-fit: cover;" onerror="this.onerror=null; this.src='/img/noImage.jpg';">
+                            <img src="<%= c.imagen || '/img/noImage.jpg' %>" alt="Imagen de <%= c.nombre %>" class="card-img-top foto-listado"
+                                onerror="this.onerror=null; this.src='/img/noImage.jpg';">
             
                             <div class="card-body d-flex flex-column">
                                 <h5 class="card-title">
@@ -69,13 +73,15 @@
                                     <i class="bi bi-calendar-event"></i>
                                     <%= inicioFmt %> — <%= finFmt %>
                                 </p>
-                                <p class="card-text mb-1 texto-plazas">
-                                    <%= c.disponibles %> libres de <%= c.plazas %>
-                                </p>
-                                <div class="progress mb-3" style="height:6px" role="progressbar"
-                                    aria-label="Ocupación de <%= c.nombre %>" aria-valuenow="<%= pct %>" aria-valuemin="0"
-                                    aria-valuemax="100">
-                                    <progress value="<%= c.ocupadas %>" max="<%= c.plazas %>"></progress>
+                                <div class="d-flex flex-wrap justify-content-between gap-1 small mb-1">
+                                    <span><strong><%= libres %></strong> <%= libres === 1 ? 'plaza libre' : 'plazas libres' %></span>
+                                    <span class="text-body-secondary"><%= pct %>% de ocupación</span>
+                                </div>
+                                <div class="progress ocupacion-curso mb-3 rounded-pill" role="progressbar"
+                                    aria-label="Ocupaci&oacute;n de <%= c.nombre %>" aria-valuenow="<%= pct %>"
+                                    aria-valuemin="0" aria-valuemax="100"
+                                    aria-valuetext="<%= ocupadas %> de <%= plazas %> plazas ocupadas">
+                                    <div class="progress-bar rounded-pill <%= libres === 0 ? 'bg-danger' : 'bg-primary' %>"></div>
                                 </div>
             
                                 <div class="mt-auto d-flex justify-content-center align-items-center gap-4">

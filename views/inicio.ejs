@@ -12,24 +12,30 @@
 </head>
     <body class="d-flex flex-column min-vh-100">
         <%- include('partials/header') %>
-        <main class="container my-4 flex-grow-1">
-            <div class="p-4 bg-light rounded">
-                <h1 class="h3">Bienvenido/a a la Plataforma del Centro de Formación</h1>
-                <p>Consulta cursos, docentes y aulas, y gestiona tus matrículas.</p>
+        <main class="container inicio-contenedor my-4 flex-grow-1">
+            <section class="portada border rounded-4 overflow-hidden">
+                <img class="portada-imagen" src="/img/banner.jpg" alt="Sede de CFORMA. Aprende hoy, construye tu mañana. Formación de calidad para un futuro mejor.">
+                <div class="p-4">
+                    <h1 class="h2 fw-semibold">Bienvenido/a a la Plataforma del Centro de Formación</h1>
+                    <p>Consulta cursos, docentes y aulas, y gestiona tus matrículas.</p>
         
-                <% if (!usuario) { %>
-                    <div class="alert alert-info d-flex flex-wrap justify-content-between align-items-center gap-2">
-                        <span>Para matricularte necesitas una cuenta.</span>
-                        <div class="d-flex gap-2">
-                            <a class="btn btn-primary" href="/registro">Registrarme</a>
-                            <a class="btn btn-outline-primary" href="/login">Ya tengo cuenta</a>
+                    <% if (!usuario) { %>
+                        <div class="d-flex flex-wrap justify-content-between align-items-center gap-2">
+                            <span>Para matricularte necesitas una cuenta.</span>
+                            <div class="d-flex flex-wrap gap-2">
+                                <a class="btn btn-primary" href="/registro">Registrarme</a>
+                                <a class="btn btn-outline-primary" href="/login">Ya tengo cuenta</a>
+                            </div>
                         </div>
-                    </div>
-                <% } else { %>
-                        <a class="btn btn-primary" href="/cursos">Ver catálogo de cursos</a>
-                <% } %>
-            </div>
-            
+                    <% } else { %>
+                        <div class="d-flex flex-column gap-2">
+                            <a class="btn btn-primary" href="/cursos">Ver catálogo de cursos</a>
+                            <a class="btn btn-secondary" href="/docentes">Consultar docentes del centro</a>
+                            <a class="btn btn-light border border-dark" href="/aulas">Ver información de las aulas</a>
+                        </div>
+                    <% } %>
+                </div>
+            </section>
         </main>
         <%- include('partials/footer') %>
         <%- include('partials/accesibilidad') %>

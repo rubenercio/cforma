@@ -3,6 +3,11 @@ const buscador = document.getElementById('buscador');
 const btnOrdenar = document.getElementById('btnOrdenar');
 const mensajeVacio = document.getElementById('mensajeVacio');
 
+document.querySelectorAll('.ocupacion-curso').forEach(barra => {
+    const porcentaje = barra.getAttribute('aria-valuenow');
+    barra.style.setProperty('--ocupacion', porcentaje + '%');
+});
+
 let ordenAsc = true;
 let modalBootstrap = null;
 

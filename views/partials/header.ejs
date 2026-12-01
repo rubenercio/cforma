@@ -1,54 +1,59 @@
 <header>
-    <div class="container-fluid bg-dark d-flex justify-content-between align-items-center py-2">
-        <img src="/img/logo.png" class="logo" alt="Centro de Formaci?n">
-        <% if (locals.usuario) { %>
-            <h2 class="bienvenida">Hola, <%= usuario.nombre %></h2>
-        <% } %>
-        <h2 class="titulo">Gestión del Centro de Formación</h2>
-    </div>
-    <nav class="navbar navbar-expand-sm navbar-dark bg-dark px-3 border-top border-secondary">
-        <ul class="navbar-nav">
-            <li class="nav-item">
-                <a class="nav-link" href="/">Inicio</a>
-            </li>
+    <div class="marca-cabecera">
+        <div class="container marca-cabecera-interior d-flex flex-wrap justify-content-between align-items-center gap-2 py-2">
+            <a href="/" class="marca-enlace" aria-label="CFORMA, inicio">
+                <img src="/img/logo.png" class="logo" width="368" height="119" alt="CFORMA, Centro de Formaci&oacute;n">
+            </a>
             <% if (locals.usuario) { %>
+                <span class="marca-saludo">Hola, <%= usuario.nombre %></span>
+            <% } %>
+        </div>
+    </div>
+    <nav class="navbar navbar-expand navbar-dark navegacion-centro" aria-label="Navegaci&oacute;n principal">
+        <div class="container d-flex flex-wrap gap-2">
+            <ul class="navbar-nav flex-wrap">
                 <li class="nav-item">
-                    <a class="nav-link" href="/cursos">Cursos</a>
+                    <a class="nav-link" href="/">Inicio</a>
                 </li>
-                <li class="nav-item">
-                    <a class="nav-link" href="/docentes">Docentes</a>
-                </li>
-                <li class="nav-item">
-                    <a class="nav-link" href="/aulas">Aulas</a>
-                </li>
-                <% if (usuario.rol == 'alumno') { %>
+                <% if (locals.usuario) { %>
                     <li class="nav-item">
-                        <a class="nav-link" href="/matriculas">Mis matrículas</a>
+                        <a class="nav-link" href="/cursos">Cursos</a>
                     </li>
-                <% } else if (usuario.rol == 'admin') { %>
                     <li class="nav-item">
-                        <a class="nav-link" href="/admin">Panel de administración</a>
+                        <a class="nav-link" href="/docentes">Docentes</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/aulas">Aulas</a>
+                    </li>
+                    <% if (usuario.rol == 'alumno') { %>
+                        <li class="nav-item">
+                            <a class="nav-link" href="/matriculas">Mis matrículas</a>
+                        </li>
+                    <% } else if (usuario.rol == 'admin') { %>
+                        <li class="nav-item">
+                            <a class="nav-link" href="/admin">Panel de administración</a>
+                        </li>
+                    <% } %>
+                <% } %>
+            </ul>
+            <ul class="navbar-nav flex-wrap align-items-center gap-2">
+                <% if (locals.usuario) { %>
+                    <li class="nav-item">
+                        <form action="/logout" method="POST" class="d-inline">
+                            <button type="submit" class="btn btn-outline-danger btn-sm">
+                                <i class="bi bi-box-arrow-right"></i> Cerrar sesión
+                            </button>
+                        </form>
+                    </li>
+                <% } else { %>
+                    <li class="nav-item">
+                        <a class="btn btn-outline-light btn-sm" href="/login">Iniciar sesión</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="btn btn-primary btn-sm" href="/registro">Registro</a>
                     </li>
                 <% } %>
-            <% } %>
-        </ul>
-        <ul class="navbar-nav ms-auto align-items-center gap-2">
-            <% if (locals.usuario) { %>
-                <li class="nav-item">
-                    <form action="/logout" method="POST" class="d-inline">
-                        <button type="submit" class="btn btn-outline-danger btn-sm">
-                            <i class="bi bi-box-arrow-right"></i> Cerrar sesión
-                        </button>
-                    </form>
-                </li>
-            <% } else { %>
-                <li class="nav-item">
-                    <a class="btn btn-outline-light btn-sm" href="login">Iniciar sesión</a>
-                </li>
-                <li class="nav-item">
-                    <a class="btn btn-primary btn-sm" href="/registro">Registro</a>
-                </li>
-            <% } %>
-        </ul>
+            </ul>
+        </div>
     </nav>
 </header>

@@ -13,13 +13,14 @@
 <body class="d-flex flex-column min-vh-100">
     <%- include('partials/header') %>
         <main class="container my-4 flex-grow-1">
-            <div class="rounded bg-light p-3 mb-3">
-                <h2 class="h3 mb-0">Listado de las aulas</h2>
+            <div class="cabecera-vista d-flex align-items-center gap-3 p-3 mb-4 rounded-3">
+                <img class="icono-vista" src="/img/icono_aulas.png" alt="">
+                <h1 class="h3 mb-0">Listado de las aulas</h1>
             </div>
             <% if (locals.aulas && aulas.length> 0) { %>
                 <div class="table-responsive shadow-sm rounded">
                     <table class="table table-hover align-middle mb-0 bg-body">
-                        <thead class="table-light">
+                        <thead class="cabecera-tabla">
                             <tr>
                                 <th>Aula</th>
                                 <th>Ubicación</th>
