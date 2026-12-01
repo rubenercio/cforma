@@ -1,6 +1,7 @@
+<% const sufijoTabla = locals.idTabla || entidad; %>
 <div class="d-flex justify-content-between align-items-center mb-3 gap-2">
-    <input type="search" class="form-control form-control-sm w-auto filtro-tabla" data-tabla="tabla-<%= entidad %>"
-        placeholder="Filtrar <%= entidad %>...">
+    <input type="search" class="form-control form-control-sm w-auto filtro-tabla" data-tabla="tabla-<%= sufijoTabla %>"
+        aria-label="Filtrar <%= locals.nombreTabla || entidad %>" placeholder="Filtrar <%= entidad %>...">
 
         <% if (entidad!='matriculas' ) { %>
             <a href="/<%= entidad %>/nuevo" class="btn btn-primary mb-3">
@@ -9,16 +10,16 @@
         <% } %>
 </div>
 
-<div class="table-responsive bg-white rounded shadow-sm">
-    <table class="table table-sm table-hover align-middle mb-0" id="tabla-<%= entidad %>">
+<div class="table-responsive bg-body rounded shadow-sm">
+    <table class="table table-sm table-hover align-middle mb-0" id="tabla-<%= sufijoTabla %>">
         <thead class="table-light">
             <tr>
                 <% columnas.forEach(col=> { %>
-                    <th>
+                    <th scope="col">
                         <%= col.titulo %>
                     </th>
                     <% }) %>
-                        <th>Acciones</th>
+                        <th scope="col">Acciones</th>
             </tr>
         </thead>
         <tbody>

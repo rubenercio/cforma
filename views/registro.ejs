@@ -38,26 +38,26 @@
                             <form id="formRegistro" action="/registro" method="POST" novalidate>
                                 <div class="mb-3">
                                     <label for="nombre" class="form-label">Nombre</label>
-                                    <input type="text" id="nombre" name="nombre" class="form-control">
-                                    <div class="respuesta-invalida"></div>
+                                    <input type="text" id="nombre" name="nombre" class="form-control" aria-describedby="error-nombre" required>
+                                    <div id="error-nombre" class="respuesta-invalida invalid-feedback"></div>
                                 </div>
                                 <div class="mb-3">
                                     <label for="email" class="form-label">Correo electrónico</label>
-                                    <input type="email" id="email" name="email" class="form-control">
-                                    <div class="respuesta-invalida"></div>
+                                    <input type="email" id="email" name="email" class="form-control" aria-describedby="error-email" required>
+                                    <div id="error-email" class="respuesta-invalida invalid-feedback"></div>
                                 </div>
                                 <div class="mb-3">
                                     <label for="password" class="form-label">Contraseña</label>
                                     <input type="password" id="password" name="password" class="form-control"
-                                        aria-describedby="ayudaPass">
+                                        aria-describedby="ayudaPass error-password" required>
                                     <div id="ayudaPass" class="form-text">6-10 caracteres, con mayúscula, minúscula, número y
                                         símbolo.</div>
-                                    <div class="respuesta-invalida"></div>
+                                    <div id="error-password" class="respuesta-invalida invalid-feedback"></div>
                                 </div>
                                 <div class="mb-3">
                                     <label for="repass" class="form-label">Repetir contraseña</label>
-                                    <input type="password" id="repass" name="repass" class="form-control">
-                                    <div class="respuesta-invalida"></div>
+                                    <input type="password" id="repass" name="repass" class="form-control" aria-describedby="error-repass" required>
+                                    <div id="error-repass" class="respuesta-invalida invalid-feedback"></div>
                                 </div>
                                 <button type="submit" class="btn btn-primary w-100">Registrarme</button>
                             </form>

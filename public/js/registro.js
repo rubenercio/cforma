@@ -2,12 +2,14 @@ const form = document.getElementById('formRegistro');
 
 function marcarError(input, mensaje) {
     input.classList.add('is-invalid');
+    input.setAttribute('aria-invalid', 'true');
     input.classList.remove('is-valid');
     input.parentElement.querySelector('.respuesta-invalida').textContent = mensaje;
 }
 
 function marcarOk(input) {
     input.classList.remove('is-invalid');
+    input.removeAttribute('aria-invalid');
     input.classList.add('is-valid');
 }
 
@@ -36,6 +38,10 @@ form.addEventListener('submit', async (e) => {
         marcarError(repass, 'Las contraseñas no coinciden'); ok = false;
     } else marcarOk(repass);
 
-    if (!ok) return;
-    else form.submit();
+    if (!ok) {
+        form.querySelector('[aria-invalid=true]').focus();
+        return;
+    }
+
+    form.submit();
 });

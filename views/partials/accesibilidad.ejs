@@ -1,14 +1,14 @@
 <button type="button" class="btn btn-primary position-fixed bottom-0 end-0 m-3 rounded-circle shadow"
     style="z-index: 1050;" data-bs-toggle="offcanvas" data-bs-target="#panelAccesibilidad"
-    aria-label="Abrir panel de accesibilidad">
+    aria-controls="panelAccesibilidad" aria-label="Abrir panel de accesibilidad">
     <i class="bi bi-universal-access"></i>
 </button>
 
 <!-- Panel deslizante -->
-<div class="offcanvas offcanvas-end" tabindex="-1" id="panelAccesibilidad">
+<div class="offcanvas offcanvas-end" tabindex="-1" id="panelAccesibilidad" aria-labelledby="tituloAccesibilidad">
     <div class="offcanvas-header">
-        <h5 class="offcanvas-title">Accesibilidad</h5>
-        <button type="button" class="btn-close" data-bs-dismiss="offcanvas"></button>
+        <h2 class="offcanvas-title h5" id="tituloAccesibilidad">Accesibilidad</h2>
+        <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Cerrar panel de accesibilidad"></button>
     </div>
     <div class="offcanvas-body">
         <div class="mb-3">
@@ -22,9 +22,9 @@
         <div class="mb-3">
             <label class="form-label">Tamaño de fuente</label>
             <div class="btn-group w-100" role="group">
-                <button type="button" class="btn btn-outline-secondary" data-fuente="16">A</button>
-                <button type="button" class="btn btn-outline-secondary" data-fuente="18">A+</button>
-                <button type="button" class="btn btn-outline-secondary" data-fuente="20">A++</button>
+                <button type="button" class="btn btn-outline-secondary" data-fuente="16" aria-label="Tamaño de fuente normal">A</button>
+                <button type="button" class="btn btn-outline-secondary" data-fuente="18" aria-label="Tamaño de fuente grande">A+</button>
+                <button type="button" class="btn btn-outline-secondary" data-fuente="20" aria-label="Tamaño de fuente muy grande">A++</button>
             </div>
         </div>
         

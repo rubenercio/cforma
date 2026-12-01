@@ -14,6 +14,7 @@ document.addEventListener('DOMContentLoaded', () => {
         if (btnVer) {
             const curso = JSON.parse(btnVer.dataset.curso);
             abrirModal(curso);
+            document.getElementById('modalCurso').addEventListener('hidden.bs.modal', () => btnVer.focus(), { once: true });
             return;
         }
     });

@@ -1,5 +1,5 @@
 .titulo {
-    color:rgba(255, 251, 251, 0.55);
+    color:#f8f9fa;
     font-style: italic;
 }
 
@@ -23,5 +23,26 @@ body.alto-contraste .card {
 }
 
 .bienvenida {
-    color:rgba(255, 251, 251, 0.55);
+    color:#f8f9fa;
+}
+
+:focus-visible {
+    outline: 3px solid #fff !important;
+    outline-offset: 2px;
+    box-shadow: 0 0 0 2px #151515, 0 0 0 6px #151515 !important;
+}
+
+body.alto-contraste {
+    --bs-body-color: #ff0;
+    --bs-body-color-rgb: 255, 255, 0;
+    --bs-body-bg: #000;
+    --bs-body-bg-rgb: 0, 0, 0;
+    --bs-emphasis-color: #ff0;
+    --bs-secondary-color: #fff;
+}
+
+body.alto-contraste .table-light {
+    --bs-table-color: #ff0;
+    --bs-table-bg: #111;
+    --bs-table-border-color: #777;
 }

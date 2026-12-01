@@ -18,16 +18,17 @@
 <body class="d-flex flex-column min-vh-100">
     <%- include('partials/header') %>
     <main class="container my-4 flex-grow-1">
-        <ul class="nav nav-tabs mb-3" role="tablist">
+        <h1 class="h3 mb-3">Mis matrículas</h1>
+        <ul class="nav nav-tabs mb-3" role="tablist" aria-label="Estado de mis matr?culas">
             <li class="nav-item" role="presentation">
-                <button class="nav-link active" data-bs-toggle="tab" data-bs-target="#tabActivas" type="button" role="tab">
+                <button class="nav-link active" data-bs-toggle="tab" data-bs-target="#tabActivas" id="pestana-activas" type="button" role="tab" aria-controls="tabActivas" aria-selected="true">
                     Activas <span class="badge bg-success">
                         <%= activas.length %>
                     </span>
                 </button>
             </li>
             <li class="nav-item" role="presentation">
-                <button class="nav-link" data-bs-toggle="tab" data-bs-target="#tabCanceladas" type="button" role="tab">
+                <button class="nav-link" data-bs-toggle="tab" data-bs-target="#tabCanceladas" id="pestana-canceladas" type="button" role="tab" aria-controls="tabCanceladas" aria-selected="false" tabindex="-1">
                     Canceladas <span class="badge bg-secondary">
                         <%= canceladas.length %>
                     </span>
@@ -36,13 +37,13 @@
         </ul>
         
         <div class="tab-content">
-            <div class="tab-pane fade show active" id="tabActivas" role="tabpanel">
-                <%- include('partials/admin/tabla', { entidad: 'matriculas' , idCampo: 'id_curso' , filas: activas, columnas: [ {
+            <div class="tab-pane fade show active" id="tabActivas" role="tabpanel" aria-labelledby="pestana-activas">
+                <%- include('partials/admin/tabla', { entidad: 'matriculas' , idCampo: 'id_curso' , filas: activas, idTabla: 'matriculas-activas', nombreTabla: 'matr?culas activas', columnas: [ {
                 campo: 'nombre_curso' , titulo: 'Nombre del Curso' }, { campo: 'fecha_matricula' , titulo: 'Fecha de matrculación' }, { 
                 campo: 'estado' , titulo: 'Estado' , tipo: 'estado' } ] }) %>
             </div>
-            <div class="tab-pane fade" id="tabCanceladas" role="tabpanel">
-                <%- include('partials/admin/tabla', { entidad: 'matriculas' , idCampo: 'id_curso' , filas: canceladas, columnas: [ {
+            <div class="tab-pane fade" id="tabCanceladas" role="tabpanel" aria-labelledby="pestana-canceladas">
+                <%- include('partials/admin/tabla', { entidad: 'matriculas' , idCampo: 'id_curso' , filas: canceladas, idTabla: 'matriculas-canceladas', nombreTabla: 'matr?culas canceladas', columnas: [ {
                 campo: 'nombre_curso' , titulo: 'Nombre del Curso' }, { campo: 'fecha_matricula' , titulo: 'Fecha de matrculación' }, { 
                 campo: 'estado' , titulo: 'Estado' , tipo: 'estado' } ] }) %>
             </div>

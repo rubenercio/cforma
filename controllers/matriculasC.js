@@ -45,9 +45,11 @@ const matriculasC = {
         try {
             const id_curso = req.params.id;
             const id_usuario = req.session.usuario.id;
-            await matriculasM.cancelar(id_usuario, id_curso);
-            console.log(`Matricula eliminada`);
-            return res.json({ ok: true });
+            const filas = await matriculasM.cancelar(id_usuario, id_curso);
+            if (filas == 1) {
+                console.log(`Matricula eliminada`);
+                return res.json({ ok: true });
+            }
         } catch (err) {
             return res.status(500).json({ ok: false, error: 'Error al dar de baja la matrícula'});
         }

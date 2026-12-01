@@ -17,7 +17,7 @@
 
 <body class="d-flex flex-column min-vh-100">
     <%- include('partials/header') %>
-    <main class="container my-4 flex-grow-1">
+    <main id="contenido-principal" tabindex="-1" class="container my-4 flex-grow-1">
         <div class="d-flex justify-content-between align-items-center mb-3">
             <h1 class="h3 mb-0"><i class="bi bi-speedometer2"></i> Panel de Administración</h1>
         </div>
@@ -46,29 +46,33 @@
         </div>
     
         <!-- 2. Pestañas de navegación -->
-        <% const tab=locals.tabActiva || 'cursos' ; %>
-            <ul class="nav nav-tabs mb-3" role="tablist">
-                <li class="nav-item">
+        <% const tab = ['cursos', 'docentes', 'aulas', 'usuarios'].includes(locals.tabActiva) ? tabActiva : 'cursos'; %>
+            <ul class="nav nav-tabs mb-3" role="tablist" aria-label="Secciones de administraci?n">
+                <li class="nav-item" role="presentation">
                     <button class="nav-link <%= tab === 'cursos' ? 'active' : '' %>" data-bs-toggle="tab"
-                        data-bs-target="#tab-cursos" type="button">Cursos</button>
+                        data-bs-target="#tab-cursos" id="pestana-cursos" type="button" role="tab"
+                        aria-controls="tab-cursos" aria-selected="<%= tab === 'cursos' %>"<% if (tab !== 'cursos') { %> tabindex="-1"<% } %>>Cursos</button>
                 </li>
-                <li class="nav-item">
+                <li class="nav-item" role="presentation">
                     <button class="nav-link <%= tab === 'docentes' ? 'active' : '' %>" data-bs-toggle="tab"
-                        data-bs-target="#tab-docentes" type="button">Docentes</button>
+                        data-bs-target="#tab-docentes" id="pestana-docentes" type="button" role="tab"
+                        aria-controls="tab-docentes" aria-selected="<%= tab === 'docentes' %>"<% if (tab !== 'docentes') { %> tabindex="-1"<% } %>>Docentes</button>
                 </li>
-                <li class="nav-item">
+                <li class="nav-item" role="presentation">
                     <button class="nav-link <%= tab === 'aulas' ? 'active' : '' %>" data-bs-toggle="tab"
-                        data-bs-target="#tab-aulas" type="button">Aulas</button>
+                        data-bs-target="#tab-aulas" id="pestana-aulas" type="button" role="tab"
+                        aria-controls="tab-aulas" aria-selected="<%= tab === 'aulas' %>"<% if (tab !== 'aulas') { %> tabindex="-1"<% } %>>Aulas</button>
                 </li>
-                <li class="nav-item">
+                <li class="nav-item" role="presentation">
                     <button class="nav-link <%= tab === 'usuarios' ? 'active' : '' %>" data-bs-toggle="tab"
-                        data-bs-target="#tab-usuarios" type="button">Usuarios</button>
+                        data-bs-target="#tab-usuarios" id="pestana-usuarios" type="button" role="tab"
+                        aria-controls="tab-usuarios" aria-selected="<%= tab === 'usuarios' %>"<% if (tab !== 'usuarios') { %> tabindex="-1"<% } %>>Usuarios</button>
                 </li>
             </ul>
     
             <div class="tab-content">
                 <!-- PESTAÑA CURSOS -->
-                <div class="tab-pane fade <%= tab === 'cursos' ? 'show active' : '' %>" id="tab-cursos">
+                <div class="tab-pane fade <%= tab === 'cursos' ? 'show active' : '' %>" id="tab-cursos" role="tabpanel" aria-labelledby="pestana-cursos">
                     <%- include('partials/admin/tabla', { entidad: 'cursos' , idCampo: 'id_curso' , filas: cursos, columnas: [ {
                         campo: 'nombre' , titulo: 'Curso' }, { campo: 'docente' , titulo: 'Docente' }, { campo: 'aula' ,
                         titulo: 'Aula' }, { campo: 'plazas' , titulo: 'Plazas' }, { campo: 'estado' , titulo: 'Estado' ,
@@ -76,7 +80,7 @@
                 </div>
             
                 <!-- PESTAÑA DOCENTES -->
-                <div class="tab-pane fade <%= tab === 'docentes' ? 'show active' : '' %>" id="tab-docentes">
+                <div class="tab-pane fade <%= tab === 'docentes' ? 'show active' : '' %>" id="tab-docentes" role="tabpanel" aria-labelledby="pestana-docentes">
                     <%- include('partials/admin/tabla', { entidad: 'docentes' , idCampo: 'id_docente' , filas: docentes, columnas: [
                         { campo: 'nombre' , titulo: 'Nombre' }, { campo: 'especialidad' , titulo: 'Especialidad' }, { campo: 'email'
                         , titulo: 'Email' }, { campo: 'cursos_asignados' , titulo: 'Cursos' }, { campo: 'activo' , titulo: 'Estado'
@@ -84,7 +88,7 @@
                 </div>
             
                 <!-- PESTAÑA AULAS -->
-                <div class="tab-pane fade <%= tab === 'aulas' ? 'show active' : '' %>" id="tab-aulas">
+                <div class="tab-pane fade <%= tab === 'aulas' ? 'show active' : '' %>" id="tab-aulas" role="tabpanel" aria-labelledby="pestana-aulas">
                     <%- include('partials/admin/tabla', { entidad: 'aulas' , idCampo: 'id_aula' , filas: aulas, columnas: [ {
                         campo: 'nombre' , titulo: 'Aula' }, { campo: 'edificio' , titulo: 'Edificio' }, { campo: 'planta' ,
                         titulo: 'Planta' }, { campo: 'capacidad' , titulo: 'Capacidad' }, { campo: 'cursos_asignados' ,
@@ -92,7 +96,7 @@
                 </div>
             
                 <!-- PESTAÑA USUARIOS -->
-                <div class="tab-pane fade <%= tab === 'usuarios' ? 'show active' : '' %>" id="tab-usuarios">
+                <div class="tab-pane fade <%= tab === 'usuarios' ? 'show active' : '' %>" id="tab-usuarios" role="tabpanel" aria-labelledby="pestana-usuarios">
                     <%- include('partials/admin/tabla', { entidad: 'usuarios' , idCampo: 'id_usuario' , filas: usuarios, columnas: [
                         { campo: 'nombre' , titulo: 'Nombre' }, { campo: 'email' , titulo: 'Email' }, { campo: 'rol' , titulo: 'Rol'
                         , tipo: 'rol' }, { campo: 'activo' , titulo: 'Estado' , tipo: 'estado' } ] }) %>
