@@ -1,6 +1,8 @@
 const express = require('express');
 const router = express.Router();
 const cursosM = require('../models/cursosM');
+const fs = require('fs');
+const path = require('path');
 
 router.get('/cursos', async (req, res) => {
     try {

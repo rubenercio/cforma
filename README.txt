@@ -12,17 +12,11 @@ Instrucciones de instalación y ejecución
 Inicia MariaDB. Si utilizas XAMPP, inicia el servicio MySQL desde
 su panel de control. Si vas a usar phpMyAdmin, inicia también Apache.
 
-Importa el archivo aw_practica.sql oficial. Si el script no crea la
-base de datos, crea una con el nombre aw_practica, selecciónala e
-importa el script dentro de ella.
+Importa el archivo aw_practica.sql oficial. Si el script no crea la base de datos, 
+crea una con el nombre aw_practica, selecciónala e importa el script dentro de ella.
+Haz el mismo proceso para cargar los datos iniciales con aw_datos.sql.
 
-Haz el mismo proceso para ecargar los datos iniciales con aw_datos.sql. Las contraseñas de los usuarios 
-están en texto plano. La aplicación verifica las contraseñas con bcrypt, por lo que primero 
-debes convertirlas a hashes. Para ello ejecuta el siguiente comando en la terminal:
-
-    node encriptar-pwds.js
-
-3. Configurar la conexión
+3. Configurar la conexión [OPCIONAL]
 
 En la carpeta raíz del proyecto, crea un archivo llamado .env y rellénalo
 para cada variable process.env.* de config/db.js
@@ -34,9 +28,7 @@ y contraseña vacía:
     DB_PASSWORD=
     DB_NAME=aw_practica
 
-Ajusta los valores según tu instalación. En Windows, comprueba que
-el archivo se llame .env y no .env.txt. El archivo .env
-es local, está en .gitignore y debe quedar fuera del ZIP de entrega.
+Ajusta los valores según tu instalación. El archivo .env es local, está en el .gitignore.
 
 4. Instalar y arrancar la aplicación
 
@@ -44,11 +36,19 @@ Abre una terminal en la raíz del proyecto, donde está package.json,
 y ejecuta:
 
     npm ci
+
+Las contraseñas de los usuarios de aw_datos.sql están en texto plano. La aplicación 
+verifica las contraseñas con bcrypt, por lo que primero debes convertirlas a hashes. 
+Para ello ejecuta el siguiente comando en la terminal:
+    
+    node encriptar-pwds.js
+
+Por último, para ejecutar la aplicación puedes usar:
+
     npm run dev
 
-El script npm run dev arranca la aplicación con Nodemon y carga
-la configuración del .env. También puedes iniciar la aplicación
-directamente con:
+Este script arranca la aplicación con Nodemon sin cargar la configuración del .env. 
+Para usarlas puedes iniciar la aplicación directamente con:
 
     node --env-file=.env app.js
 

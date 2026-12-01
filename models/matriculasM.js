@@ -1,9 +1,15 @@
 const pool = require('../config/db');
 
-const cancelar = async (id) => {
-    const sql = `UPDATE matriculas SET estado = 'cancelada' WHERE id_matricula = ?`
-    const [resultado] = await pool.execute(sql, [id]);
+const cancelar = async (id_usuario, id_curso) => {
+    const sql = `UPDATE matriculas SET estado = 'cancelada' WHERE id_usuario = ? AND id_curso = ?`
+    const [resultado] = await pool.execute(sql, [id_usuario, id_curso]);
     return resultado.affectedRows;
+}
+
+const listar = async () => {
+    const [resultado] = await pool.execute(`SELECT m.*, c.nombre AS nombre_curso, u.nombre AS nombre_alumno FROM matriculas m 
+        LEFT JOIN cursos c ON m.id_curso = c.id_curso LEFT JOIN usuarios u ON m.id_usuario = u.id_usuario`);
+    return resultado;
 }
 
 const listarPorUsuario = async (id_usuario) => {
@@ -94,4 +100,4 @@ const matricular = async (id_usuario, id_curso) => {
     }
 };
 
-module.exports = { matricular, cancelar, listarPorUsuario };
+module.exports = { matricular, cancelar, listar, listarPorUsuario };

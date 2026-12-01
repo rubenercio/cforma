@@ -40,7 +40,7 @@ const cursosC = {
     async listarCursos(req, res) {
         try {
             const lista = await matriculasM.listarPorUsuario(req.session.usuario.id);
-            const matriculados = lista.map(m => m.id_curso);
+            const matriculados = lista.filter(m => m.estado === 'activa').map(m => m.id_curso);
             console.log(matriculados);
             const cursos = await cursosM.listar();
             return res.render('cursos', { usuario: req.session.usuario || null, cursos, matriculados });

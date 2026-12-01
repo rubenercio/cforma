@@ -29,22 +29,23 @@ const matriculasC = {
             res.redirect('/cursos');
         } catch (err) {
             const status = estadosMatricula[err.code];
-            if (!estadosMatricula[err.code]) {
-                next(err);
+            if (estadosMatricula[err.code]) {
+                return res.status(status).render('error', {
+                    titulo: 'No se pudo completar la matrícula',
+                    status,
+                    mensaje: err.message,
+                    usuario: req.session.usuario
+                });
             }
-            return res.status(status).render('error', {
-                titulo: 'No se pudo completar la matrícula',
-                status,
-                mensaje: err.message,
-                usuario
-            });
+            next(err);
         }
     },
 
     async eliminarMatricula(req, res) {
         try {
-            const id = req.params.id;
-            await matriculasM.cancelar(id);
+            const id_curso = req.params.id;
+            const id_usuario = req.session.usuario.id;
+            await matriculasM.cancelar(id_usuario, id_curso);
             console.log(`Matricula eliminada`);
             return res.json({ ok: true });
         } catch (err) {

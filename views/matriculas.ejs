@@ -37,7 +37,7 @@
         
         <div class="tab-content">
             <div class="tab-pane fade show active" id="tabActivas" role="tabpanel">
-                <%- include('partials/admin/tabla', { entidad: 'matriculas' , idCampo: 'id_matricula' , filas: activas, columnas: [ {
+                <%- include('partials/admin/tabla', { entidad: 'matriculas' , idCampo: 'id_curso' , filas: activas, columnas: [ {
                 campo: 'nombre_curso' , titulo: 'Nombre del Curso' }, { campo: 'fecha_matricula' , titulo: 'Fecha de matrculación' }, { 
                 campo: 'estado' , titulo: 'Estado' , tipo: 'estado' } ] }) %>
             </div>

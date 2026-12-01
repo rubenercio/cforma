@@ -8,7 +8,7 @@ const usuariosC = {
     },
 
     async procesarRegistro(req, res) {
-        const { nombre, email, password } = req.body;
+        const { nombre, email, password, repass } = req.body;
 
         try {
             const resultado = validationResult(req);

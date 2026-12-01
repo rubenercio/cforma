@@ -109,7 +109,15 @@ const reglasUsuarioRegistro = [
     ...reglasUsuarioBase,
     body('password')
         .notEmpty().withMessage('La contraseña es obligatoria.')
-        .isLength({ min: 6 }).withMessage('La contraseña debe tener al menos 6 caracteres.')
+        .isLength({ min: 6 }).withMessage('La contraseña debe tener al menos 6 caracteres.'),
+    
+    body('repass')
+        .isString().withMessage('Repite la contraseña.')
+        .bail()
+        .notEmpty().withMessage('Repite la contraseña.')
+        .bail()
+        .custom((repass, { req }) => repass === req.body.password)
+        .withMessage('Las contraseñas no coinciden.')
 ];
 
 const reglasUsuarioEditar = [
