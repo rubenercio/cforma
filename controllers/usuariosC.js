@@ -36,7 +36,7 @@ const usuariosC = {
 
         try {
             const usuario = await usuariosM.buscarPorCorreo(email);
-            if (!usuario || password !== usuario.password) {
+            if (!usuario || await !bcrypt.compare(password, usuario.password)) {
                 return res.render('login', { error: 'Credenciales incorrectas' });
             }
 
