@@ -1,7 +1,7 @@
 const pool = require('../config/db');
 
 const cancelar = async (id_usuario, id_curso) => {
-    const sql = `UPDATE matriculas SET estado = 'cancelada' WHERE id_usuario = ? AND id_curso = ?`
+    const sql = `UPDATE matriculas SET estado = 'cancelada' WHERE id_usuario = ? AND id_curso = ? AND estado = 'activa'`
     const [resultado] = await pool.execute(sql, [id_usuario, id_curso]);
     return resultado.affectedRows;
 }
@@ -18,7 +18,7 @@ const listarPorUsuario = async (id_usuario) => {
     return resultado;
 }
 
-const matricular = async (id_usuario, id_curso) => {
+const matricular = async (id_usuario, id_curso, { soloReactivar = false } = {}) => {
     const conexion = await pool.getConnection();
 
     try {
@@ -57,6 +57,12 @@ const matricular = async (id_usuario, id_curso) => {
             });
         }
 
+        if (soloReactivar && matricula?.estado !== 'cancelada') {
+            throw Object.assign(new Error('No hay una matrícula cancelada para reactivar.'), {
+                code: 'MATRICULA_NO_CANCELADA'
+            });
+        }
+
         const [[{ ocupadas }]] = await conexion.execute(
             `SELECT COUNT(*) AS ocupadas
              FROM matriculas
@@ -71,14 +77,25 @@ const matricular = async (id_usuario, id_curso) => {
         }
 
         let id_matricula;
+        let filasReactivadas;
 
         if (matricula) {
-            await conexion.execute(
+            const [resultado] = await conexion.execute(
                 `UPDATE matriculas
                  SET estado = 'activa', fecha_matricula = CURRENT_TIMESTAMP
-                 WHERE id_matricula = ?`,
+                 WHERE id_matricula = ? AND estado = 'cancelada'`,
                 [matricula.id_matricula]
             );
+            filasReactivadas = resultado.affectedRows;
+            if (filasReactivadas !== 1) {
+                if (!soloReactivar) {
+                    throw Object.assign(new Error('No se pudo reactivar la matrícula.'), {
+                        code: 'MATRICULA_NO_CANCELADA'
+                    });
+                }
+                await conexion.rollback();
+                return filasReactivadas;
+            }
             id_matricula = matricula.id_matricula;
         } else {
             const [resultado] = await conexion.execute(
@@ -91,7 +108,7 @@ const matricular = async (id_usuario, id_curso) => {
         }
 
         await conexion.commit();
-        return id_matricula;
+        return soloReactivar ? filasReactivadas : id_matricula;
     } catch (err) {
         await conexion.rollback();
         throw err;
@@ -100,4 +117,6 @@ const matricular = async (id_usuario, id_curso) => {
     }
 };
 
-module.exports = { matricular, cancelar, listar, listarPorUsuario };
+const reactivar = (id_usuario, id_curso) => matricular(id_usuario, id_curso, { soloReactivar: true });
+
+module.exports = { matricular, cancelar, reactivar, listar, listarPorUsuario };

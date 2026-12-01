@@ -52,12 +52,12 @@ const listarTodas = async () => {
 }
 
 const eliminar = async (id) => {
-    const [res] = await pool.execute(`UPDATE aulas SET estado = 'inactiva' WHERE id_aula = ?`, [id]);
+    const [res] = await pool.execute(`UPDATE aulas SET estado = 'inactiva' WHERE id_aula = ? AND estado = 'activa'`, [id]);
     return res.affectedRows;
 };
 
 const reactivar = async (id) => {
-    const [res] = await pool.execute(`UPDATE aulas SET estado = 'activa' WHERE id_aula = ?`, [id]);
+    const [res] = await pool.execute(`UPDATE aulas SET estado = 'activa' WHERE id_aula = ? AND estado = 'inactiva'`, [id]);
     return res.affectedRows;
 }
 

@@ -43,13 +43,13 @@ const listarTodos = async () => {
 }
 
 const eliminar = async (id) => {
-    const sql = `UPDATE docentes SET activo = 0 WHERE id_docente = ?`
+    const sql = `UPDATE docentes SET activo = 0 WHERE id_docente = ? AND activo = 1`
     const [resultado] = await pool.execute(sql, [id]);
     return resultado.affectedRows;
 }
 
 const reactivar = async (id) => {
-    const [res] = await pool.execute(`UPDATE docentes SET activo = 1 WHERE id_docente = ?`, [id]);
+    const [res] = await pool.execute(`UPDATE docentes SET activo = 1 WHERE id_docente = ? AND activo = 0`, [id]);
     return res.affectedRows;
 }
 

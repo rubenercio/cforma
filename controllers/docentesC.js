@@ -82,7 +82,10 @@ const docentesC = {
     async eliminarDocente(req, res) {
         try {
             const { id }= req.params;
-            await docentesM.eliminar(id);
+            const filas = await docentesM.eliminar(id);
+            if (filas !== 1) {
+                return res.status(409).json({ ok: false, error: 'El registro no existe o no se puede dar de baja en su estado actual.' });
+            }
             return res.json({ ok: true, mensaje: 'Docente dado de baja correctamente' });
         } catch (err) {
             console.error(err);
@@ -92,7 +95,10 @@ const docentesC = {
 
     async reactivarDocente(req, res) {
         try {
-            await docentesM.reactivar(req.params.id);
+            const filas = await docentesM.reactivar(req.params.id);
+            if (filas !== 1) {
+                return res.status(409).json({ ok: false, error: 'El registro no existe o no se puede reactivar en su estado actual.' });
+            }
             return res.json({ ok: true, mensaje: 'Docente dado de alta correctamente' });
         } catch (err) {
             console.error(err);

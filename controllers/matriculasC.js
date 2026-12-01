@@ -4,6 +4,7 @@ const estadosMatricula = {
     CURSO_NO_ENCONTRADO: 404,
     CURSO_INACTIVO: 409,
     MATRICULA_ACTIVA: 409,
+    MATRICULA_NO_CANCELADA: 409,
     CURSO_COMPLETO: 409
 };
 
@@ -46,10 +47,10 @@ const matriculasC = {
             const id_curso = req.params.id;
             const id_usuario = req.session.usuario.id;
             const filas = await matriculasM.cancelar(id_usuario, id_curso);
-            if (filas == 1) {
-                console.log(`Matricula eliminada`);
-                return res.json({ ok: true });
+            if (filas !== 1) {
+                return res.status(409).json({ ok: false, error: 'No hay una matrícula activa para cancelar.' });
             }
+            return res.json({ ok: true });
         } catch (err) {
             return res.status(500).json({ ok: false, error: 'Error al dar de baja la matrícula'});
         }
@@ -59,8 +60,10 @@ const matriculasC = {
         try {
             const id_curso = req.params.id;
             const id_usuario = req.session.usuario.id;            
-            await matriculasM.matricular(id_usuario, id_curso);
-            console.log(`Matricula reactivada`);
+            const filas = await matriculasM.reactivar(id_usuario, id_curso);
+            if (filas !== 1) {
+                return res.status(409).json({ ok: false, error: 'No se pudo reactivar la matrícula.' });
+            }
             return res.json({ ok: true });
         } catch (err) {
             const status = estadosMatricula[err.code];

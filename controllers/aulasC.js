@@ -77,7 +77,10 @@ aulasC = {
     async eliminarAula(req, res) {
             try {
                 const { id } = req.params;
-                await aulasM.eliminar(id); 
+                const filas = await aulasM.eliminar(id);
+                if (filas !== 1) {
+                    return res.status(409).json({ ok: false, error: 'El registro no existe o no se puede dar de baja en su estado actual.' });
+                }
                 return res.json({ ok: true, mensaje: 'Aula dada de baja correctamente' });
             } catch (err) {
                 console.error(err);
@@ -87,7 +90,10 @@ aulasC = {
 
     async reactivarAula(req, res) {
         try {
-            await aulasM.reactivar(req.params.id);
+            const filas = await aulasM.reactivar(req.params.id);
+            if (filas !== 1) {
+                return res.status(409).json({ ok: false, error: 'El registro no existe o no se puede reactivar en su estado actual.' });
+            }
             return res.json({ ok: true, mensaje: 'Aula dada de alta correctamente' });
         } catch (err) {
             console.error(err);

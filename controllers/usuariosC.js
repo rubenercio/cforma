@@ -74,7 +74,10 @@ const usuariosC = {
     async eliminarUsuario(req, res) {
         try {
             const { id } = req.params;
-            await usuariosM.eliminar(id);
+            const filas = await usuariosM.eliminar(id);
+            if (filas !== 1) {
+                return res.status(409).json({ ok: false, error: 'El registro no existe o no se puede dar de baja en su estado actual.' });
+            }
             return res.json({ ok: true, mensaje: 'Usuario dado de baja correctamente' });
         } catch (err) {
             console.error(err);
@@ -85,7 +88,10 @@ const usuariosC = {
     async reactivarUsusario(req, res) {
         try {
             const { id } = req.params;
-            await usuariosM.reactivar(id);
+            const filas = await usuariosM.reactivar(id);
+            if (filas !== 1) {
+                return res.status(409).json({ ok: false, error: 'El registro no existe o no se puede reactivar en su estado actual.' });
+            }
             return res.json({ ok: true, mensaje: 'Usuario dado de alta correctamente' });
         } catch (err) {
             console.error(err);
