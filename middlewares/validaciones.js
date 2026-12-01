@@ -99,15 +99,7 @@ const reglasUsuarioBase = [
         .notEmpty().withMessage('El correo electrónico es obligatorio.')
         .isEmail().withMessage('El formato del correo electrónico no es válido.')
         .normalizeEmail()
-        .bail()
-        .custom(async (email, { req }) => {
-            const existente = await usuariosM.buscarPorEmail(email);
-            const idEditado = req.params.id ? Number(req.params.id) : null;
-
-            if (existente && existente.id_usuario !== idEditado) {
-                throw new Error('Ya existe un usuario registrado con ese correo.');
-            }
-        }),
+        .bail(),
     
     body('activo')
         .customSanitizer((valor) => (valor ? 1 : 0))

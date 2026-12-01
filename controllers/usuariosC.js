@@ -14,7 +14,7 @@ const usuariosC = {
             const resultado = validationResult(req);
             if (!resultado.isEmpty()) {
                 const errores = resultado.array().map(err => err.msg);
-                return res.status(400).render('login', {
+                return res.status(400).render('registro', {
                     usuario: req.session.usuario, datos: req.body, errores
                 });
             }
@@ -43,12 +43,8 @@ const usuariosC = {
 
         try {
             const usuario = await usuariosM.buscarPorCorreo(email);
-            if (!usuario || await !bcrypt.compare(password, usuario.password)) {
+            if (!usuario || !usuario.activo || !(await bcrypt.compare(password, usuario.password))) {
                 return res.render('login', { error: 'Credenciales incorrectas' });
-            }
-
-            if (!usuario.activo) {
-                usuario.activo = true;
             }
 
             req.session.usuario = { id: usuario.id_usuario, nombre: usuario.nombre, email: usuario.email, rol: usuario.rol };
