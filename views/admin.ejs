@@ -41,6 +41,11 @@
             </div>
             <div class="col">
                 <div class="card card-body py-2 text-center"><strong>
+                        <%= matriculas.length %>
+                    </strong><span class="small text-muted">Matrículas</span></div>
+            </div>
+            <div class="col">
+                <div class="card card-body py-2 text-center"><strong>
                         <%= usuarios.length %>
                     </strong><span class="small text-muted">Usuarios</span></div>
             </div>
@@ -63,6 +68,11 @@
                     <button class="nav-link <%= tab === 'aulas' ? 'active' : '' %>" data-bs-toggle="tab"
                         data-bs-target="#tab-aulas" id="pestana-aulas" type="button" role="tab"
                         aria-controls="tab-aulas" aria-selected="<%= tab === 'aulas' %>"<% if (tab !== 'aulas') { %> tabindex="-1"<% } %>>Aulas</button>
+                </li>
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link <%= tab === 'matriculas' ? 'active' : '' %>" data-bs-toggle="tab"
+                        data-bs-target="#tab-matriculas" id="pestana-matriculas" type="button" role="tab" aria-controls="tab-matriculas"
+                        aria-selected="<%= tab === 'matriculas' %>" <% if (tab !=='matriculas' ) { %> tabindex="-1"<% } %>>Matrículas</button>
                 </li>
                 <li class="nav-item" role="presentation">
                     <button class="nav-link <%= tab === 'usuarios' ? 'active' : '' %>" data-bs-toggle="tab"
@@ -101,6 +111,14 @@
                     <%- include('partials/admin/tabla', { entidad: 'usuarios' , idCampo: 'id_usuario' , filas: usuarios, columnas: [
                         { campo: 'nombre' , titulo: 'Nombre' }, { campo: 'email' , titulo: 'Email' }, { campo: 'rol' , titulo: 'Rol'
                         , tipo: 'rol' }, { campo: 'activo' , titulo: 'Estado' , tipo: 'estado' } ] }) %>
+                </div>
+
+                <!-- PESTAÑA MATRÍCULAS -->
+                <div class="tab-pane fade <%= tab === 'matriculas' ? 'show active' : '' %>" id="tab-matriculas" role="tabpanel"
+                    aria-labelledby="pestana-matriculas">
+                    <%- include('partials/admin/tabla', { entidad: 'matriculas' , idCampo: 'id_matricula' , filas: matriculas, columnas: [ {
+                        campo: 'nombre_curso' , titulo: 'Nombre del curso' }, { campo: 'nombre_alumno' , titulo: 'Alumno matriculado' }, 
+                        { campo: 'fecha_matricula' , titulo: 'Fecha de matriculación' }, { campo: 'estado' , titulo: 'Estado' , tipo: 'estado' } ] }) %>
                 </div>
             </div>
     </main>
