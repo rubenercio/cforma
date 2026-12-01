@@ -17,7 +17,7 @@ const matriculasC = {
         try {
             const id_curso = req.params.id;
             const id_usuario = req.session.usuario.id;
-            const id = await matriculasM.nueva(id_usuario, id_curso);
+            const id = await matriculasM.matricular(id_usuario, id_curso);
             console.log(`Matricula creada con ID ${id}`);
             res.redirect('/cursos');
         } catch (err) {
@@ -44,8 +44,9 @@ const matriculasC = {
 
     async reactivarMatricula(req, res) {
         try {
-            const id = req.params.id;
-            await matriculasM.reactivar(id);
+            const id_curso = req.params.id;
+            const id_usuario = req.session.usuario.id;            
+            await matriculasM.matricular(id_usuario, id_curso);
             console.log(`Matricula reactivada`);
             return res.json({ ok: true });
         } catch (err) {

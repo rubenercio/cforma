@@ -1,6 +1,5 @@
 const listaCursos = document.getElementById('listaCursos');
 const buscador = document.getElementById('buscador');
-const filtroEstado = document.getElementById('filtroEstado');
 const btnOrdenar = document.getElementById('btnOrdenar');
 const mensajeVacio = document.getElementById('mensajeVacio');
 
@@ -14,33 +13,13 @@ document.addEventListener('DOMContentLoaded', () => {
         const btnVer = e.target.closest('.btn-ver-mas');
         if (btnVer) {
             const curso = JSON.parse(btnVer.dataset.curso);
-            const col = btnVer.closest('.item-curso');
-            const ocupacion = Number(col.querySelector('.btn-inscribir').dataset.ocupacion);
-            abrirModal(curso, ocupacion);
+            abrirModal(curso);
             return;
-        }
-
-        const btnInscribir = e.target.closest('.btn-inscribir');
-        if (btnInscribir) {
-            const plazas = Number(btnInscribir.dataset.plazas);
-            let ocupacion = Number(btnInscribir.dataset.ocupacion);
-            if (ocupacion >= plazas) return;
-
-            ocupacion++;
-            btnInscribir.dataset.ocupacion = ocupacion;
-
-            const col = btnInscribir.closest('.item-curso');
-            col.querySelector('.texto-plazas').textContent = `Plazas: ${ocupacion}/${plazas}`;
-
-            if (ocupacion >= plazas) {
-                btnInscribir.disabled = true;
-                btnInscribir.textContent = 'Sin plazas';
-            }
         }
     });
 });
 
-function abrirModal(curso, ocupacion) {
+function abrirModal(curso) {
     document.getElementById('modalTitulo').textContent = curso.nombre;
 
     const cuerpo = document.getElementById('modalCuerpo');
@@ -55,13 +34,12 @@ function abrirModal(curso, ocupacion) {
 
     const esActivo = curso.estado === 1 || curso.estado === true || curso.estado === 'activo';
     const campos = [
-        ['Identificador', curso.id_curso],
         ['Docente responsable', curso.docente || 'Sin asignar'],
         ['Aula asignada', curso.aula || 'Por determinar'],
         ['Fecha de inicio', new Date(curso.fecha_inicio).toLocaleDateString('es-ES')],
         ['Fecha de finalización', new Date(curso.fecha_fin).toLocaleDateString('es-ES')],
         ['Horario', curso.horario || 'No especificado'],
-        ['Plazas máximas', `${ocupacion}/${curso.plazas}`],
+        ['Ocupación', `${curso.ocupadas}/${curso.plazas}`],
         ['Estado', esActivo ? 'Activo' : 'Inactivo']
     ];
 
@@ -80,20 +58,14 @@ function abrirModal(curso, ocupacion) {
 
 function aplicarFiltros() {
     const texto = buscador.value.toLowerCase().trim();
-    const estado = filtroEstado.value;
     const tarjetas = Array.from(listaCursos.querySelectorAll('.item-curso'));
 
     let visibles = 0;
 
     tarjetas.forEach(col => {
-        const coincideTexto =
-            col.dataset.nombre.includes(texto) ||
-            col.dataset.docente.includes(texto);
+        const coincideTexto = col.dataset.nombre.startsWith(texto) || col.dataset.docente.startsWith(texto);
 
-        const coincideEstado =
-            estado === 'todos' || col.dataset.estado === estado;
-
-        const mostrar = coincideTexto && coincideEstado;
+        const mostrar = coincideTexto;
         col.classList.toggle('d-none', !mostrar);
         if (mostrar) visibles++;
     });
@@ -109,7 +81,6 @@ function aplicarFiltros() {
 }
 
 buscador.addEventListener('input', aplicarFiltros);
-filtroEstado.addEventListener('change', aplicarFiltros);
 
 btnOrdenar.addEventListener('click', () => {
     ordenAsc = !ordenAsc;

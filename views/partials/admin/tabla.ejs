@@ -2,9 +2,11 @@
     <input type="search" class="form-control form-control-sm w-auto filtro-tabla" data-tabla="tabla-<%= entidad %>"
         placeholder="Filtrar <%= entidad %>...">
 
-    <a href="/<%= entidad %>/nuevo" class="btn btn-primary mb-3">
-        Nuevo registro
-    </a>
+        <% if (entidad!='matriculas' ) { %>
+            <a href="/<%= entidad %>/nuevo" class="btn btn-primary mb-3">
+                Nuevo registro
+            </a>
+        <% } %>
 </div>
 
 <div class="table-responsive bg-white rounded shadow-sm">
