@@ -108,15 +108,12 @@ const reglasUsuarioBase = [
                 throw new Error('Ya existe un usuario registrado con ese correo.');
             }
         }),
-
-    body('rol')
-        .isIn(['usuario', 'admin']).withMessage('El rol seleccionado no es válido.'),
-
+    
     body('activo')
         .customSanitizer((valor) => (valor ? 1 : 0))
 ];
 
-const reglasUsuarioCrear = [
+const reglasUsuarioRegistro = [
     ...reglasUsuarioBase,
     body('password')
         .notEmpty().withMessage('La contraseña es obligatoria.')
@@ -134,6 +131,6 @@ module.exports = {
     reglasCurso,
     reglasDocente,
     reglasAula,
-    reglasUsuarioCrear,
+    reglasUsuarioRegistro,
     reglasUsuarioEditar
 };

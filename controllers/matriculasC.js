@@ -1,5 +1,12 @@
 const matriculasM = require('../models/matriculasM');
 
+const estadosMatricula = {
+    CURSO_NO_ENCONTRADO: 404,
+    CURSO_INACTIVO: 409,
+    MATRICULA_ACTIVA: 409,
+    CURSO_COMPLETO: 409
+};
+
 const matriculasC = {
     async cargarMatriculas(req, res, next) {
         try {
@@ -21,13 +28,16 @@ const matriculasC = {
             console.log(`Matricula creada con ID ${id}`);
             res.redirect('/cursos');
         } catch (err) {
-            if (err.code === 'ER_DUP_ENTRY') {
-                return res.status(500).render('cursos', {
-                    usuario: req.session.usuario || null, cursos: {},
-                    error: 'Ya estás matriculado en este curso'
-                });
+            const status = estadosMatricula[err.code];
+            if (!estadosMatricula[err.code]) {
+                next(err);
             }
-            next(err);
+            return res.status(status).render('error', {
+                titulo: 'No se pudo completar la matrícula',
+                status,
+                mensaje: err.message,
+                usuario
+            });
         }
     },
 
@@ -50,7 +60,11 @@ const matriculasC = {
             console.log(`Matricula reactivada`);
             return res.json({ ok: true });
         } catch (err) {
-            return res.status(500).json({ ok: false, error: 'Error al reactivar la matrícula' });
+            const status = estadosMatricula[err.code];
+            if (!estadosMatricula[err.code]) {
+                return res.status(500).json({ ok: false, error: 'Error al reactivar la matrícula' });
+            }
+            return res.status(status).json({ ok: false, error: err.message });            
         }
     }
 }

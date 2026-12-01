@@ -1,5 +1,6 @@
 const bcrypt = require('bcrypt');
 const usuariosM = require('../models/usuariosM');
+const { validationResult } = require('express-validator');
 
 const usuariosC = {
     mostrarRegistro(req, res) {
@@ -7,27 +8,33 @@ const usuariosC = {
     },
 
     async procesarRegistro(req, res) {
-        const { nombre, email, password, repass } = req.body;
-
+        const { nombre, email, password } = req.body;
 
         try {
+            const resultado = validationResult(req);
+            if (!resultado.isEmpty()) {
+                const errores = resultado.array().map(err => err.msg);
+                return res.status(400).render('login', {
+                    usuario: req.session.usuario, datos: req.body, errores
+                });
+            }
             const passwordHash = await bcrypt.hash(password, 10);
 
-            const idUsuario = await usuariosM.crear({
+            const id = await usuariosM.crear({
                 nombre,
                 email,
                 passwordHash
             });
 
-            req.session.usuario = { id: idUsuario, nombre, email, rol: 'alumno' };
+            req.session.usuario = { id, nombre, email, rol: 'alumno' };
             res.redirect('/');
 
         } catch (err) {
             if (err.code === 'ER_DUP_ENTRY') {
-                return res.status(409).render('registro', { usuario: null, error: 'Ese correo ya está registrado' });
+                return res.status(409).render('registro', { usuario: null, errores: [ 'Ese correo ya está registrado' ] });
             }
             console.error(err);
-            return res.status(500).render('registro', { usuario: null, error: 'Error interno al registrar' });
+            return res.status(500).render('registro', { usuario: null, errores: [ 'Error interno al registrar' ] });
         }
     },
 
