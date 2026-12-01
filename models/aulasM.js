@@ -21,12 +21,25 @@ const buscar = async (id) => {
 }
 
 const listar = async () => {
-    const sql = `SELECT a.*, GROUP_CONCAT(c.nombre SEPARATOR ', ') AS cursos_asignados
+    const sql = `SELECT a.*, c.nombre AS nombre_curso
         FROM aulas a
-        LEFT JOIN cursos c ON c.id_aula = a.id_aula WHERE a.estado = "activa"
-        GROUP BY a.id_aula`;
-    const [resultado] = await pool.execute(sql);
-    return resultado;
+        LEFT JOIN cursos c ON c.id_aula = a.id_aula
+        WHERE a.estado = 'activa'
+        ORDER BY a.id_aula, c.nombre`;
+    const [filas] = await pool.execute(sql);
+    const aulas = new Map();
+
+    for (const { nombre_curso, ...datosAula } of filas) {
+        if (!aulas.has(datosAula.id_aula)) {
+            aulas.set(datosAula.id_aula, { ...datosAula, cursos_asignados: [] });
+        }
+
+        if (nombre_curso !== null) {
+            aulas.get(datosAula.id_aula).cursos_asignados.push(nombre_curso);
+        }
+    }
+
+    return [...aulas.values()];
 }
 
 const listarTodas = async () => {

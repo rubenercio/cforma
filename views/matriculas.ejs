@@ -18,10 +18,13 @@
 <body class="d-flex flex-column min-vh-100">
     <%- include('partials/header') %>
     <main class="container my-4 flex-grow-1">
-        <h1 class="h3 mb-3 d-flex align-items-center gap-3">
+        <div class="cabecera-vista d-flex align-items-center gap-3 p-3 mb-4 rounded-3">
             <img class="icono-vista" src="/img/icono_matriculas.png" alt="">
-            Mis matrículas
-        </h1>
+            <div>
+                <h1 class="h3 mb-1">Mis matr&iacute;culas</h1>
+                <p class="text-body-secondary mb-0">Consulta tus matr&iacute;culas activas y canceladas. Puedes cancelar una activa o reactivar una cancelada si quedan plazas en el curso.</p>
+            </div>
+        </div>
         <ul class="nav nav-tabs mb-3" role="tablist" aria-label="Estado de mis matr?culas">
             <li class="nav-item" role="presentation">
                 <button class="nav-link active" data-bs-toggle="tab" data-bs-target="#tabActivas" id="pestana-activas" type="button" role="tab" aria-controls="tabActivas" aria-selected="true">

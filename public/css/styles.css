@@ -130,3 +130,9 @@ body.alto-contraste .cabecera-tabla {
     --bs-table-bg: #111;
     --bs-table-border-color: #777;
 }
+
+@media (min-width: 992px) {
+    .aula-dato-breve {
+        white-space: nowrap;
+    }
+}

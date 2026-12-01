@@ -21,7 +21,13 @@
     <main class="container my-4 flex-grow-1">
         <div class="cabecera-vista d-flex align-items-center gap-3 p-3 mb-4 rounded-3">
             <img class="icono-vista" src="/img/icono_cursos.png" alt="">
-            <h1 class="h3 mb-0">Listado de los cursos</h1>
+            <div>
+                <h1 class="h3 mb-1">Cat&aacute;logo de cursos</h1>
+                <p class="text-body-secondary mb-0">
+                        Busca cursos por nombre o docente y consulta sus fechas y plazas disponibles.<% if (locals.usuario?.rol === 'alumno') { %>
+                            Inscr&iacute;bete desde el cat&aacute;logo si quedan plazas.<% } %>
+                    </p>
+            </div>
         </div>
 
         <div class="row g-2 mb-4">

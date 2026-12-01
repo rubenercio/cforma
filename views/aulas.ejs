@@ -15,7 +15,10 @@
         <main class="container my-4 flex-grow-1">
             <div class="cabecera-vista d-flex align-items-center gap-3 p-3 mb-4 rounded-3">
                 <img class="icono-vista" src="/img/icono_aulas.png" alt="">
-                <h1 class="h3 mb-0">Listado de las aulas</h1>
+                <div>
+                    <h1 class="h3 mb-1">Aulas del centro</h1>
+                    <p class="text-body-secondary mb-0">Consulta la ubicación, la capacidad, el equipamiento y los cursos asignados a cada aula.</p>
+                </div>
             </div>
             <% if (locals.aulas && aulas.length> 0) { %>
                 <div class="table-responsive shadow-sm rounded">
@@ -26,7 +29,7 @@
                                 <th>Ubicación</th>
                                 <th>Capacidad</th>
                                 <th>Equipamiento</th>
-                                <th>Cursos:</th>
+                                <th>Cursos impartidos</th>
                             </tr>
                         </thead>
                         <tbody>
@@ -35,21 +38,27 @@
                                     <td class="fw-semibold">
                                         <%= a.nombre %>
                                     </td>
-                                    <td>
-                                        <i class="bi bi-building text-primary"></i>
+                                    <td class="aula-dato-breve">
+                                        <i class="bi bi-building text-primary" aria-hidden="true"></i>
                                         <%= a.edificio %>
+                                        <% if (a.planta != null && a.planta !== '') { %>
                                             <span class="text-muted small">(Planta <%= a.planta %>)</span>
+                                        <% } %>
                                     </td>
-                                    <td>
-                                        <i class="bi bi-people"></i>
-                                        <%= a.capacidad %> plazas
+                                    <td class="aula-dato-breve">
+                                        <i class="bi bi-people" aria-hidden="true"></i>
+                                        <%= a.capacidad %> <%= Number(a.capacidad) === 1 ? 'plaza' : 'plazas' %>
                                     </td>
                                     <td class="small text-muted">
                                         <%= a.equipamiento || 'Estándar' %>
                                     </td>
                                     <td class="small">                                        
-                                        <% if (a.cursos_asignados) { %>
-                                            <%= a.cursos_asignados %>
+                                        <% if (a.cursos_asignados.length > 0) { %>
+                                            <ul class="mb-0 ps-3">
+                                                <% a.cursos_asignados.forEach(curso => { %>
+                                                    <li><%= curso %></li>
+                                                <% }); %>
+                                            </ul>
                                         <% } else { %>
                                             <span class="text-muted fst-italic">Sin cursos asignados</span>
                                         <% } %>
