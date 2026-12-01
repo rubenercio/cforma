@@ -9,11 +9,28 @@ const nuevo = async (c) => {
 }
 
 const editar = async (c) => {
-    const datos = [c.id_docente, c.id_aula, c.nombre, c.descripcion || '', c.fecha_inicio, c.fecha_fin, c.horario, c.plazas, c.imagen, c.estado, c.id];
-    const sql = `UPDATE cursos SET id_docente = ?, id_aula = ?, nombre = ?, descripcion = ?, fecha_inicio = ?, fecha_fin = ?,
+    const conexion = await pool.getConnection();
+    try {
+        await conexion.beginTransaction();
+        const matriculas = await pool.execute(`SELECT COUNT(*) FROM matriculas WHERE id_curso = ? AND estado = 'activa'
+            FOR UPDATE`, [c.id]);
+        if (matriculas > c.plazas) {
+            throw new Object.assign(new Error('No se pueden establecer a un curso menos plazas que matrículas tuviera asignadas.'), {
+                code: 'PLAZAS_INSUFICIENTES'
+            });
+        }
+        const datos = [c.id_docente, c.id_aula, c.nombre, c.descripcion || '', c.fecha_inicio, c.fecha_fin, c.horario, c.plazas, c.imagen, c.estado, c.id];
+        const sql = `UPDATE cursos SET id_docente = ?, id_aula = ?, nombre = ?, descripcion = ?, fecha_inicio = ?, fecha_fin = ?,
         horario = ?, plazas = ?, imagen = COALESCE(?, imagen), estado = ? WHERE id_curso = ?`;
-    const [resultado] = await pool.execute(sql, datos);
-    return resultado.affectedRows;
+        const [resultado] = await pool.execute(sql, datos);
+        await conexion.commit();
+        return resultado.affectedRows;
+    } catch (err) {
+        await conexion.rollback();
+        throw err;
+    } finally {
+        conexion.release();
+    }
 }
 
 const buscar = async (id) => {
