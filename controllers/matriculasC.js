@@ -45,14 +45,15 @@ const matriculasC = {
     async eliminarMatricula(req, res) {
         try {
             let filas;
-            if (req.session.usuario.rol == 'alumno') {
+            if (req.session.usuario.rol === 'alumno') {
                 const id_curso = req.params.id;
                 const id_usuario = req.session.usuario.id;
                 filas = await matriculasM.cancelar(id_usuario, id_curso);
-            }
-            else {
+            } else if (req.session.usuario.rol === 'admin') {
                 const id = req.params.id;
                 filas = await matriculasM.cancelarPorId(id);
+            } else {
+                return res.status(403).json({ ok: false, error: 'No tienes permiso para cancelar matrículas.' });
             }
             if (filas !== 1) {
                 return res.status(409).json({ ok: false, error: 'No hay una matrícula activa para cancelar.' });

@@ -8,14 +8,14 @@ const usuariosC = {
     },
 
     async procesarRegistro(req, res) {
-        const { nombre, email, password, repass } = req.body;
+        const { nombre, email, password } = req.body;
 
         try {
             const resultado = validationResult(req);
             if (!resultado.isEmpty()) {
                 const errores = resultado.array().map(err => err.msg);
                 return res.status(400).render('registro', {
-                    usuario: req.session.usuario, datos: req.body, errores
+                    usuario: req.session.usuario, datos: { nombre, email }, errores
                 });
             }
             const passwordHash = await bcrypt.hash(password, 10);
@@ -33,7 +33,7 @@ const usuariosC = {
             if (err.code === 'ER_DUP_ENTRY') {
                 return res.status(409).render('registro', { usuario: null, errores: [ 'Ese correo ya está registrado' ] });
             }
-            console.error(err);
+            console.error('Error de usuarios:', err.code);
             return res.status(500).render('registro', { usuario: null, errores: [ 'Error interno al registrar' ] });
         }
     },
@@ -55,11 +55,12 @@ const usuariosC = {
                 return res.render('login', { error: 'Credenciales incorrectas' });
             }
 
-            req.session.usuario = { id: usuario.id_usuario, nombre: usuario.nombre, email: usuario.email, rol: usuario.rol };
-            console.log(req.session.usuario);
+            req.session.usuario = {
+                id: usuario.id_usuario, nombre: usuario.nombre, email: usuario.email, rol: usuario.rol
+            };
             res.redirect('/');
         } catch (err) {
-            console.error(err);
+            console.error('Error de usuarios:', err.code);
             res.status(500).render('login', { usuario: null, error: 'Error interno al iniciar sesión' });
         }
     },
@@ -88,7 +89,7 @@ const usuariosC = {
             }
             return res.json({ ok: true, mensaje: 'Usuario dado de baja correctamente' });
         } catch (err) {
-            console.error(err);
+            console.error('Error de usuarios:', err.code);
             return res.status(500).json({ ok: false, error: 'Error al dar de baja' });
         }
     },
@@ -102,7 +103,7 @@ const usuariosC = {
             }
             return res.json({ ok: true, mensaje: 'Usuario dado de alta correctamente' });
         } catch (err) {
-            console.error(err);
+            console.error('Error de usuarios:', err.code);
             return res.status(500).json({ ok: false, error: 'Error al reactivar' });
         }
     }

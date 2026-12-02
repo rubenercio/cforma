@@ -7,7 +7,7 @@ const cancelar = async (id_usuario, id_curso) => {
 }
 
 const cancelarPorId = async (id) => {
-    const [resultado] = await pool.execute(`UPDATE matriculas SET estado = 'cancelada' WHERE id_matricula = ?`, [id]);
+    const [resultado] = await pool.execute(`UPDATE matriculas SET estado = 'cancelada' WHERE id_matricula = ? AND estado = 'activa'`, [id]);
     return resultado.affectedRows;
 }
 

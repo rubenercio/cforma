@@ -1,3 +1,11 @@
+document.querySelectorAll('[data-confirmar-matricula]').forEach(formulario => {
+    formulario.addEventListener('submit', event => {
+        if (!confirm(`¿Matricularte en ${formulario.dataset.confirmarMatricula}?`)) {
+            event.preventDefault();
+        }
+    });
+});
+
 const listaCursos = document.getElementById('listaCursos');
 const buscador = document.getElementById('buscador');
 const btnOrdenar = document.getElementById('btnOrdenar');

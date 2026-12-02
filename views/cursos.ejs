@@ -104,7 +104,7 @@
                                             <button class="btn btn-sm btn-secondary" disabled>Sin plazas</button>
                                         <% } else { %>
                                             <form action="/matriculas/nueva/<%= c.id_curso %>" method="POST" class="m-0"
-                                                onsubmit="return confirm('¿Matricularte en <%= c.nombre %>?')">
+                                                data-confirmar-matricula="<%= c.nombre %>">
                                                 <button type="submit" class="btn btn-sm btn-warning">Inscribirme</button>
                                             </form>
                                         <% } %>

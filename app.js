@@ -5,6 +5,7 @@ const fs = require('fs');
 const morgan = require('morgan');
 const cookieParser = require('cookie-parser');
 const session = require('express-session');
+const { randomBytes } = require('crypto');
 
 const PORT = 3000;
 
@@ -23,7 +24,8 @@ app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 app.use(cookieParser());
 app.use(session({
-    secret: 'centroformacion',
+    secret: process.env.SESSION_SECRET || randomBytes(32).toString('hex'),
+    cookie: { sameSite: 'lax' },
     resave: false,
     saveUninitialized: false
 }));
@@ -31,6 +33,11 @@ app.use(session({
 /* ======================
      STATIC FILES
    ====================== */
+app.use((req, res, next) => {
+    res.set('X-Content-Type-Options', 'nosniff');
+    next();
+});
+
 app.use(express.static(path.join(__dirname, 'public')));
 
 /* ======================
@@ -77,19 +84,19 @@ app.use((req, res, next) => {
 });
 
 app.use((err, req, res, next) => {
-    console.error('Error en el servidor:', err.stack);
+    console.error('Error en el servidor:', err.code || err.name);
 
     const status = err.status || 500;
 
     if (req.originalUrl.startsWith('/api')) {
-        return res.status(status).json({ error: err.message || 'Error interno del servidor' });
+        return res.status(status).json({ error: status >= 500 ? 'Error interno del servidor' : err.message });
     }
 
     res.status(status).render('error', {
         titulo: `Error ${status}`,
         status,
-        mensaje: status === 500 ? 'Ha ocurrido un problema inesperado. Inténtalo de nuevo más tarde.' : err.message,
-        usuario: req.session.usuario || null
+        mensaje: status >= 500 ? 'Ha ocurrido un problema inesperado. Inténtalo de nuevo más tarde.' : err.message,
+        usuario: req.session?.usuario || null
     });
 });
 

@@ -2,8 +2,10 @@ const express = require('express');
 const router = express.Router();
 const cursosC = require('../controllers/cursosC');
 const { requiereAdmin } = require('../middlewares/autenticacion');
-const { reglasCurso } = require('../middlewares/validaciones'); 
+const { reglasCurso, validarIdRuta } = require('../middlewares/validaciones'); 
 const subirImagen = require('../middlewares/subirImagen');
+
+router.param('id', validarIdRuta);
 
 router.get('/', cursosC.listarCursos);
 router.get('/nuevo', requiereAdmin, cursosC.mostrarAltaCurso);

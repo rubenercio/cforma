@@ -59,7 +59,7 @@
                 <div class="tab-pane fade <%= tab === 'cursos' ? 'show active' : '' %>" id="tab-cursos" role="tabpanel" aria-labelledby="pestana-cursos">
                     <%- include('partials/admin/tabla', { entidad: 'cursos' , idCampo: 'id_curso' , filas: cursos, columnas: [ {
                         campo: 'nombre' , titulo: 'Curso' }, { campo: 'docente' , titulo: 'Docente' }, { campo: 'aula' ,
-                        titulo: 'Aula' }, { campo: 'plazas' , titulo: 'Plazas' }, { campo: 'estado' , titulo: 'Estado' ,
+                        titulo: 'Aula' }, { campo: 'plazas' , titulo: 'Plazas' }, { campo: 'imagen', titulo: 'Imagen' }, { campo: 'estado' , titulo: 'Estado' ,
                         tipo: 'estado' } ] }) %>
                 </div>
             
@@ -67,7 +67,7 @@
                 <div class="tab-pane fade <%= tab === 'docentes' ? 'show active' : '' %>" id="tab-docentes" role="tabpanel" aria-labelledby="pestana-docentes">
                     <%- include('partials/admin/tabla', { entidad: 'docentes' , idCampo: 'id_docente' , filas: docentes, columnas: [
                         { campo: 'nombre' , titulo: 'Docente' }, { campo: 'especialidad' , titulo: 'Especialidad' }, { campo: 'email'
-                        , titulo: 'Email' }, { campo: 'cursos_asignados' , titulo: 'Cursos impartidos' }, { campo: 'activo' , titulo: 'Estado'
+                        , titulo: 'Email' }, { campo: 'cursos_asignados' , titulo: 'Cursos impartidos' }, { campo: 'foto', titulo: 'Foto' }, { campo: 'activo' , titulo: 'Estado'
                         , tipo: 'estado' } ] }) %>
                 </div>
             

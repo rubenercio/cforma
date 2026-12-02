@@ -2,7 +2,9 @@ const express = require('express');
 const router = express.Router();
 const aulasC = require('../controllers/aulasC')
 const { requiereAdmin } = require('../middlewares/autenticacion');
-const { reglasAula } = require('../middlewares/validaciones');
+const { reglasAula, validarIdRuta } = require('../middlewares/validaciones');
+
+router.param('id', validarIdRuta);
 
 router.get('/', aulasC.listarAulas);
 router.get('/nuevo', requiereAdmin, aulasC.mostrarNuevaAula);

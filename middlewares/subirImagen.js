@@ -27,7 +27,14 @@ const subirImagen = (campo) => {
             error.status = 413;
             error.message = 'La imagen no puede superar los 2 MB.';
         }
-        next(error);
+        if (error) {
+            req.errorImagen = {
+                status: error.status || 400,
+                mensaje: error.status ? error.message : 'No se pudo procesar la subida de la imagen.'
+            };
+            req.body ??= {};
+        }
+        next();
     });
 };
 

@@ -2,9 +2,7 @@ const { body } = require('express-validator');
 const docentesM = require('../models/docentesM');
 const aulasM = require('../models/aulasM');
 
-// ==========================================
 // 1. CURSOS
-// ==========================================
 const reglasCurso = [
     body('nombre')
         .trim()
@@ -13,7 +11,8 @@ const reglasCurso = [
 
     body('horario')
         .trim()
-        .notEmpty().withMessage('El horario es obligatorio.'),
+        .notEmpty().withMessage('El horario es obligatorio.')
+        .isLength({ max: 100 }).withMessage('El horario no puede superar los 100 caracteres.'),
 
     body('fecha_inicio')
         .isDate({ format: 'YYYY-MM-DD', strictMode: true }).withMessage('La fecha de inicio es obligatoria y debe ser válida.'),
@@ -59,10 +58,18 @@ const reglasCurso = [
         })
 ];
 
-// ==========================================
 // 2. DOCENTES
-// ==========================================
 const reglasDocente = [
+    body('email')
+        .trim()
+        .isLength({ max: 150 }).withMessage('El correo no puede superar los 150 caracteres.')
+        .bail()
+        .isEmail().withMessage('Introduce un correo electrónico válido.'),
+    body('telefono')
+        .isString().withMessage('Introduce un teléfono válido.')
+        .bail()
+        .trim()
+        .isLength({ min: 1, max: 20 }).withMessage('El teléfono debe tener entre 1 y 20 caracteres.'),
     body('nombre')
         .trim()
         .notEmpty().withMessage('El nombre del docente es obligatorio.')
@@ -75,14 +82,23 @@ const reglasDocente = [
         .customSanitizer((valor) => (valor ? 1 : 0))
 ];
 
-// ==========================================
 // 3. AULAS
-// ==========================================
 const reglasAula = [
+    body('edificio')
+        .isString().withMessage('El edificio es obligatorio.')
+        .bail()
+        .trim()
+        .isLength({ min: 1, max: 50 }).withMessage('El edificio debe tener entre 1 y 50 caracteres.'),
+    body('planta')
+        .optional({ values: 'null' })
+        .isString().withMessage('Introduce una planta válida.')
+        .bail()
+        .trim()
+        .isLength({ max: 20 }).withMessage('La planta no puede superar los 20 caracteres.'),
     body('nombre')
         .trim()
         .notEmpty().withMessage('El nombre del aula es obligatorio.')
-        .isLength({ max: 100 }).withMessage('El nombre no puede superar los 100 caracteres.'),
+        .isLength({ max: 50 }).withMessage('El nombre del aula no puede superar los 50 caracteres.'),
 
     body('capacidad')
         .isInt({ min: 1 }).withMessage('La capacidad debe ser un número entero positivo.')
@@ -92,9 +108,7 @@ const reglasAula = [
         .isIn(['activa', 'inactiva']).withMessage('El estado del aula no es válido.')
 ];
 
-// ==========================================
 // 4. USUARIOS
-// ==========================================
 const reglasUsuarioBase = [
     body('nombre')
         .trim()
@@ -105,6 +119,7 @@ const reglasUsuarioBase = [
         .trim()
         .notEmpty().withMessage('El correo electrónico es obligatorio.')
         .isEmail().withMessage('El formato del correo electrónico no es válido.')
+        .isLength({ max: 150 }).withMessage('El correo no puede superar los 150 caracteres.')
         .normalizeEmail()
         .bail(),
     
@@ -152,7 +167,23 @@ const reglasUsuarioEditar = [
         .isLength({ min: 6 }).withMessage('La nueva contraseña debe tener al menos 6 caracteres.')
 ];
 
+function validarIdRuta(req, res, next, id) {
+    if (/^[1-9][0-9]{0,9}$/.test(id) && Number(id) <= 4294967295) {
+        return next();
+    }
+
+    const mensaje = 'El identificador debe ser un entero positivo válido.';
+    res.vary('Accept');
+    if (req.accepts(['html', 'json']) === 'json') {
+        return res.status(400).json({ ok: false, error: mensaje });
+    }
+    return res.status(400).render('error', {
+        titulo: 'Identificador inválido', status: 400, mensaje, usuario: req.session?.usuario
+    });
+}
+
 module.exports = {
+    validarIdRuta,
     reglasCurso,
     reglasDocente,
     reglasAula,

@@ -1,6 +1,19 @@
 const docentesM = require('../models/docentesM');
 const { validationResult } = require('express-validator');
 
+async function mostrarErrorFormulario(req, res, next, modo, status, errores) {
+    try {
+        const id = modo === 'editar' ? req.params.id : null;
+        const datos = { ...req.body };
+        return res.status(status).render('formulario', {
+            usuario: req.session.usuario, titulo: modo === 'editar' ? 'Editar Docente' : 'Nuevo Docente',
+            entidad: 'docentes', modo, id, datos, errores
+        });
+    } catch (error) {
+        return next(error);
+    }
+}
+
 const docentesC = {
     async mostrarNuevoDocente(req, res, next) {
         try {
@@ -13,20 +26,27 @@ const docentesC = {
 
     async nuevoDocente(req, res, next) {
         try {
+            if (req.errorImagen) {
+                const { status, mensaje } = req.errorImagen;
+                return mostrarErrorFormulario(req, res, next, 'crear', status, [mensaje]);
+            }
+
             const resultado = validationResult(req);
             if (!resultado.isEmpty()) {
-                const errores = resultado.array().map(err => err.msg);
-                return res.status(400).render('formulario', { usuario: req.session.usuario, titulo: 'Nuevo Docente',
-                    entidad: 'docentes', modo: 'crear', datos: req.body, errores });
+                const errores = resultado.array().map(error => error.msg);
+                return mostrarErrorFormulario(req, res, next, 'crear', 400, errores);
             }
-            const datos = req.body;
-            datos.activo = req.body.activo ? 1 : 0;
+
+            const datos = { ...req.body };
             datos.foto = req.file ? `imagenes/${req.file.filename}` : null;
-            const id = await docentesM.nuevo(datos);
-            console.log(`Curso creado con id ${id}`);
+            await docentesM.nuevo(datos);
             return res.redirect('/admin?tab=docentes');
-        } catch (err) {
-            next(err);
+        } catch (error) {
+            if (error.code === 'ER_DUP_ENTRY') {
+                return mostrarErrorFormulario(req, res, next, 'crear', 409, ['El correo ya está asignado a otro docente.']);
+            }
+            console.error('Error al guardar docentes:', error.code);
+            return mostrarErrorFormulario(req, res, next, 'crear', 500, ['No se pudieron guardar los cambios. Inténtalo de nuevo.']);
         }
     },
 
@@ -44,27 +64,32 @@ const docentesC = {
 
     async editarDocente(req, res, next) {
         try {
+            if (req.errorImagen) {
+                const { status, mensaje } = req.errorImagen;
+                return mostrarErrorFormulario(req, res, next, 'editar', status, [mensaje]);
+            }
+
             const resultado = validationResult(req);
             if (!resultado.isEmpty()) {
-                const errores = resultado.array().map(err => err.msg);
-                return res.status(400).render('formulario', {
-                    usuario: req.session.usuario, titulo: 'Editar Docente',
-                    entidad: 'docentes', id: req.params.id, modo: 'editar', datos: req.body, errores
-                });
+                const errores = resultado.array().map(error => error.msg);
+                return mostrarErrorFormulario(req, res, next, 'editar', 400, errores);
             }
-            const datos = req.body;
-            datos.id_docente = req.params.id;
-            datos.activo = req.body.activo ? 1 : 0;
+
+            const datos = { ...req.body, id_docente: req.params.id };
             datos.foto = req.file ? `imagenes/${req.file.filename}` : null;
-
-            console.log('REQ.FILE:', req.file);
-            console.log('DATOS A INSERTAR:', datos);
-
-            await docentesM.editar(datos);
-            console.log(`Docente editado exitosamente`);
+            if ((await docentesM.editar(datos)) === 0) {
+                throw Object.assign(new Error('El docente no existe.'), { status: 404 });
+            }
             return res.redirect('/admin?tab=docentes');
-        } catch (err) {
-            next(err);
+        } catch (error) {
+            if (error.code === 'ER_DUP_ENTRY') {
+                return mostrarErrorFormulario(req, res, next, 'editar', 409, ['El correo ya está asignado a otro docente.']);
+            }
+            if (error.status === 404) {
+                return mostrarErrorFormulario(req, res, next, 'editar', 404, [error.message]);
+            }
+            console.error('Error al guardar docentes:', error.code);
+            return mostrarErrorFormulario(req, res, next, 'editar', 500, ['No se pudieron guardar los cambios. Inténtalo de nuevo.']);
         }
     },
 

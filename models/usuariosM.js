@@ -19,7 +19,7 @@ const buscarPorCorreo = async (correo) => {
 }
 
 const listar = async () => {
-    const sql = `SELECT * FROM usuarios`;
+    const sql = `SELECT id_usuario, nombre, email, rol, fecha_registro, activo FROM usuarios`;
     const [resultado] = await pool.execute(sql);
     return resultado;
 }
