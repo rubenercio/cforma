@@ -9,7 +9,7 @@ async function mostrarErrorFormulario(req, res, next, modo, status, errores) {
         const id = modo === 'editar' ? req.params.id : null;
         const datos = { ...req.body };
         const [docentes, aulas] = await Promise.all([
-            docentesM.listarTodos(), aulasM.listarTodas()
+            docentesM.listar(), aulasM.listar()
         ]);
         return res.status(status).render('formulario', {
             usuario: req.session.usuario, titulo: modo === 'editar' ? 'Editar Curso' : 'Nuevo Curso',

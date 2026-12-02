@@ -114,6 +114,9 @@ const docentesC = {
             return res.json({ ok: true, mensaje: 'Docente dado de baja correctamente' });
         } catch (err) {
             console.error(err);
+            if (err.code == 'CURSOS_ASIGNADOS') {
+                return res.status(409).json({ ok: false, error: err.message })
+            }
             return res.status(500).json({ ok: false, error: 'Error al dar de baja' });
         }
     },

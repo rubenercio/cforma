@@ -9,11 +9,11 @@ const nuevo = async (d) => {
 }
 
 const editar = async (d) => {
-    const datos = [d.nombre, d.email, d.especialidad, d.telefono, d.foto, d.activo, d.id_docente];
+        const datos = [d.nombre, d.email, d.especialidad, d.telefono, d.foto, d.activo, d.id_docente];
     const sql = `UPDATE docentes SET nombre = ?, email = ?, especialidad = ?, telefono = ?, foto = COALESCE(?, foto), activo = ?
         WHERE id_docente = ?`;
     const [resultado] = await pool.execute(sql, datos);
-    return resultado.affectedRows;
+        return resultado.affectedRows;
 }
 
 const buscar = async (id) => {
@@ -43,9 +43,26 @@ const listarTodos = async () => {
 }
 
 const eliminar = async (id) => {
-    const sql = `UPDATE docentes SET activo = 0 WHERE id_docente = ? AND activo = 1`
-    const [resultado] = await pool.execute(sql, [id]);
-    return resultado.affectedRows;
+    const conexion = await pool.getConnection();
+    try {
+        await conexion.beginTransaction();
+        const [[{ cursos_docente }]] = await conexion.execute(
+            `SELECT COUNT(*) AS cursos_docente FROM cursos WHERE id_docente = ? 
+            AND estado = 'activo'`, [id]);
+        if (Number(cursos_docente) > 0) {
+            throw Object.assign(new Error('El docente tiene cursos asignados'), 
+            { code: 'CURSOS_ASIGNADOS' });
+        }
+        const sql = `UPDATE docentes SET activo = 0 WHERE id_docente = ? AND activo = 1`;
+        const [resultado] = await conexion.execute(sql, [id]);
+        await conexion.commit();
+        return resultado.affectedRows;
+    } catch (err) {
+        await conexion.rollback();
+        throw err;
+    } finally {
+        conexion.release()
+    }
 }
 
 const reactivar = async (id) => {

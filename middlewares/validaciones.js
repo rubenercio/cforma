@@ -38,8 +38,12 @@ const reglasCurso = [
         .bail()
         .toInt()
         .custom(async (idDocente) => {
-            if (!(await docentesM.buscar(idDocente))) {
+            const docente = await docentesM.buscar(idDocente); 
+            if (!docente) {
                 throw new Error('El docente seleccionado no existe.');
+            }
+            else if (!docente.activo) {
+                throw new Error('El docente seleccionado está inactivo.');
             }
         }),
 
@@ -51,6 +55,9 @@ const reglasCurso = [
             const aula = await aulasM.buscar(idAula);
             if (!aula) {
                 throw new Error('El aula seleccionada no existe.');
+            }
+            else if (aula.estado !== 'activa') {
+                throw new Error('El aula seleccionada está inactiva.');
             }
             if (req.body.plazas && Number(req.body.plazas) > Number(aula.capacidad)) {
                 throw new Error(`Las plazas (${req.body.plazas}) superan la capacidad del aula (${aula.capacidad}).`);

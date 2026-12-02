@@ -11,7 +11,7 @@ const editar = async (a) => {
     const datos = [a.nombre, a.edificio || null, a.planta || null, a.capacidad, a.equipamiento || null, a.estado, a.id_aula];
     const sql = `UPDATE aulas SET nombre = ?, edificio = ?, planta = ?, capacidad = ?, equipamiento = ?, estado = ? WHERE id_aula = ?`;
     const [resultado] = await pool.execute(sql, datos);
-    return resultado.affectedRows;
+        return resultado.affectedRows;
 }
 
 const buscar = async (id) => {
@@ -52,8 +52,28 @@ const listarTodas = async () => {
 }
 
 const eliminar = async (id) => {
-    const [res] = await pool.execute(`UPDATE aulas SET estado = 'inactiva' WHERE id_aula = ? AND estado = 'activa'`, [id]);
-    return res.affectedRows;
+    const conexion = await pool.getConnection();
+    try {
+        await conexion.beginTransaction();
+        const [[{ cursos_aula }]] = await conexion.execute(
+            `SELECT COUNT(*) AS cursos_aula FROM cursos WHERE id_aula = ? 
+            AND estado = 'activo'`, [id]);
+        if (Number(cursos_aula) > 0) {
+            throw Object.assign(new Error('El aula tiene cursos asignados'),
+                { code: 'CURSOS_ASIGNADOS' });
+        }
+        const sql = `UPDATE aulas SET estado = 'inactiva' WHERE id_aula = ? AND estado = 'activa'`;
+        const [resultado] = await conexion.execute(sql, [id]);
+        await conexion.commit();
+        return resultado.affectedRows;
+    } catch (err) {
+        await conexion.rollback();
+        throw err;
+    } finally {
+        conexion.release()
+    }
+
+    
 };
 
 const reactivar = async (id) => {
