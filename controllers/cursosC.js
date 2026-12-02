@@ -83,9 +83,9 @@ const cursosC = {
             console.log(`Curso editado de forma exitosa`);
             return res.redirect('/admin?tab=cursos');
         } catch (err) {
-            if (err.code == 'PLAZAS_INSUFICIENTES') {
+            if (err.code === 'PLAZAS_INSUFICIENTES') {
                 return res.status(409).render('error', {
-                    titulo: 'No se pudo editar la matrícula',
+                    titulo: 'No se pudo editar el curso',
                     status: 409,
                     mensaje: err.message,
                     usuario: req.session.usuario });

@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Estadísticas</title>
+    <link rel="icon" type="image/x-icon" href="/img/favicon.ico">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="/css/styles.css">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
+        crossorigin="anonymous"></script>
+</head>
+
+<body class="d-flex flex-column min-vh-100">
+    <%- include('partials/header') %>
+    <main id="contenido-principal" tabindex="-1" class="container my-4 flex-grow-1">
+        <div class="cabecera-vista d-flex flex-wrap align-items-center gap-3 p-3 mb-4 rounded-3">
+            <img class="icono-vista" src="/img/icono_estadisticas.png" alt="">
+            <div>
+                <h1 class="h3 mb-1">Estadísticas</h1>
+                <p class="text-body-secondary mb-0">Totales de registros del centro en todos los estados.</p>
+            </div>
+            <a class="btn btn-outline-secondary ms-sm-auto" href="/admin">Volver a administración</a>
+        </div>
+
+        <% const tarjetas = [
+            { nombre: 'Cursos', total: totales.cursos, icono: 'cursos' },
+            { nombre: 'Docentes', total: totales.docentes, icono: 'docentes' },
+            { nombre: 'Aulas', total: totales.aulas, icono: 'aulas' },
+            { nombre: 'Matrículas', total: totales.matriculas, icono: 'matriculas' },
+            { nombre: 'Usuarios', total: totales.usuarios, icono: 'usuario' }
+        ]; %>
+        <div class="row row-cols-2 row-cols-md-3 row-cols-lg-5 g-3">
+            <% tarjetas.forEach(tarjeta => { %>
+                <div class="col">
+                    <div class="card h-100 shadow-sm text-center">
+                        <div class="card-body">
+                            <img class="icono-vista mb-2" src="/img/icono_<%= tarjeta.icono %>.png" alt="">
+                            <h2 class="h6 text-body-secondary mb-1"><%= tarjeta.nombre %></h2>
+                            <p class="fs-3 fw-semibold mb-0"><%= tarjeta.total %></p>
+                        </div>
+                    </div>
+                </div>
+            <% }); %>
+        </div>
+    </main>
+    <%- include('partials/footer') %>
+    <%- include('partials/accesibilidad') %>
+    <script src="/js/accesibilidad.js"></script>
+</body>
+
+</html>

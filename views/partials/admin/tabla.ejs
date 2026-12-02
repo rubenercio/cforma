@@ -19,7 +19,7 @@
                         <%= col.titulo %>
                     </th>
                     <% }) %>
-                        <th scope="col">Acciones</th>
+                        <th scope="col" class="ps-3">Acciones</th>
             </tr>
         </thead>
         <tbody>
@@ -45,9 +45,9 @@
                             </td>
                             <% }) %>
 
-                            <td class="text-nowrap">
+                            <td class="text-nowrap ps-3">
                                 <% if (entidad!='matriculas') { %>
-                                    <a href="/<%= entidad %>/editar/<%= fila[idCampo] %>" class="btn btn-sm btn-outline-warning me-4">
+                                    <a href="/<%= entidad %>/editar/<%= fila[idCampo] %>" class="btn btn-sm btn-outline-warning me-1">
                                         Editar
                                     </a>
                                 <% } %>
