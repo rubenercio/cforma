@@ -8,6 +8,18 @@ const estadosMatricula = {
     CURSO_COMPLETO: 409
 };
 
+async function cancelarMatricula(res, cancelar) {
+    try {
+        const filas = await cancelar();
+        if (filas !== 1) {
+            return res.status(409).json({ ok: false, error: 'No hay una matrícula activa para cancelar.' });
+        }
+        return res.json({ ok: true });
+    } catch (error) {
+        return res.status(500).json({ ok: false, error: 'Error al dar de baja la matrícula' });
+    }
+}
+
 const matriculasC = {
     async cargarMatriculas(req, res, next) {
         try {
@@ -43,25 +55,11 @@ const matriculasC = {
     },
 
     async eliminarMatricula(req, res) {
-        try {
-            let filas;
-            if (req.session.usuario.rol === 'alumno') {
-                const id_curso = req.params.id;
-                const id_usuario = req.session.usuario.id;
-                filas = await matriculasM.cancelar(id_usuario, id_curso);
-            } else if (req.session.usuario.rol === 'admin') {
-                const id = req.params.id;
-                filas = await matriculasM.cancelarPorId(id);
-            } else {
-                return res.status(403).json({ ok: false, error: 'No tienes permiso para cancelar matrículas.' });
-            }
-            if (filas !== 1) {
-                return res.status(409).json({ ok: false, error: 'No hay una matrícula activa para cancelar.' });
-            }
-            return res.json({ ok: true });
-        } catch (err) {
-            return res.status(500).json({ ok: false, error: 'Error al dar de baja la matrícula'});
-        }
+        return cancelarMatricula(res, () => matriculasM.cancelar(req.session.usuario.id, req.params.id));
+    },
+
+    async eliminarMatriculaAdmin(req, res) {
+        return cancelarMatricula(res, () => matriculasM.cancelarPorId(req.params.id));
     },
 
     async reactivarMatricula(req, res) {

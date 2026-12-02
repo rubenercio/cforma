@@ -106,7 +106,51 @@ const usuariosC = {
             console.error('Error de usuarios:', err.code);
             return res.status(500).json({ ok: false, error: 'Error al reactivar' });
         }
-    }
+    },
+
+    async mostrarEditarUsuario(req, res, next) {
+        try {
+            const id = req.params.id;
+            const datos = await usuariosM.buscarPorId(id);
+            if (!datos) {
+                return next(Object.assign(new Error('El usuario no existe.'), { status: 404 }));
+            }
+            return res.render('formulario', {
+                usuario: req.session.usuario, titulo: 'Editar Usuario', entidad: 'usuarios',
+                modo: 'editar', id, datos, errores: []
+            });
+        } catch (error) {
+            return next(error);
+        }
+    },
+
+    async editarUsuario(req, res, next) {
+        const id = req.params.id;
+        const { nombre, email, rol, activo, password } = req.body;
+        const datos = { nombre, email, rol, activo };
+        const mostrarErrores = (status, errores) => res.status(status).render('formulario', {
+            usuario: req.session.usuario, titulo: 'Editar Usuario', entidad: 'usuarios',
+            modo: 'editar', id, datos, errores
+        });
+
+        try {
+            const resultado = validationResult(req);
+            if (!resultado.isEmpty()) {
+                return mostrarErrores(400, resultado.array().map(error => error.msg));
+            }
+
+            const hash = password ? await bcrypt.hash(password, 10) : null;
+            if ((await usuariosM.editar({ ...datos, id, password: hash })) === 0) {
+                return mostrarErrores(404, ['El usuario no existe.']);
+            }
+            return res.redirect('/admin?tab=usuarios');
+        } catch (error) {
+            if (error.code === 'ER_DUP_ENTRY') {
+                return mostrarErrores(409, ['Ese correo ya está registrado.']);
+            }
+            return next(error);
+        }
+    },
 };
 
 module.exports = usuariosC;

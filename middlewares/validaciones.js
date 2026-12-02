@@ -128,10 +128,7 @@ const reglasUsuarioBase = [
         .isEmail().withMessage('El formato del correo electrónico no es válido.')
         .isLength({ max: 150 }).withMessage('El correo no puede superar los 150 caracteres.')
         .normalizeEmail()
-        .bail(),
-    
-    body('activo')
-        .customSanitizer((valor) => (valor ? 1 : 0))
+        .bail()
 ];
 
 const reglasLogin = [
@@ -171,7 +168,17 @@ const reglasUsuarioEditar = [
     ...reglasUsuarioBase,
     body('password')
         .optional({ values: 'falsy' })
-        .isLength({ min: 6 }).withMessage('La nueva contraseña debe tener al menos 6 caracteres.')
+        .isString().withMessage('Introduce una contraseña válida.')
+        .bail()
+        .isLength({ min: 6 }).withMessage('La nueva contraseña debe tener al menos 6 caracteres.'),
+    body('rol')
+        .custom(rol => rol === 'alumno' || rol === 'admin')
+        .withMessage('Selecciona un rol válido.'),
+    body('activo')
+        .custom(activo => activo === undefined || activo === '1' || activo === 1)
+        .withMessage('El estado del usuario no es válido.')
+        .bail()
+        .customSanitizer(activo => activo === undefined ? 0 : 1)
 ];
 
 function validarIdRuta(req, res, next, id) {

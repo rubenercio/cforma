@@ -21,7 +21,7 @@
         <div class="cabecera-vista d-flex flex-wrap align-items-center gap-3 p-3 mb-4 rounded-3">
             <img class="icono-vista" src="/img/icono_configuracion.png" alt="">
             <h1 class="h3 mb-0">Panel de Administración</h1>
-            <a class="btn btn-outline-primary ms-sm-auto" href="/admin/estadisticas">Estad&iacute;sticas</a>
+            <a class="btn btn-outline-primary ms-sm-auto" href="/admin/estadisticas">Estadísticas</a>
         </div>
     
         <!-- 2. Pestañas de navegación -->
@@ -57,7 +57,7 @@
             <div class="tab-content">
                 <!-- PESTAÑA CURSOS -->
                 <div class="tab-pane fade <%= tab === 'cursos' ? 'show active' : '' %>" id="tab-cursos" role="tabpanel" aria-labelledby="pestana-cursos">
-                    <%- include('partials/admin/tabla', { entidad: 'cursos' , idCampo: 'id_curso' , filas: cursos, columnas: [ {
+                    <%- include('partials/tabla', { entidad: 'cursos' , idCampo: 'id_curso' , filas: cursos, columnas: [ {
                         campo: 'nombre' , titulo: 'Curso' }, { campo: 'docente' , titulo: 'Docente' }, { campo: 'aula' ,
                         titulo: 'Aula' }, { campo: 'plazas' , titulo: 'Plazas' }, { campo: 'imagen', titulo: 'Imagen' }, { campo: 'estado' , titulo: 'Estado' ,
                         tipo: 'estado' } ] }) %>
@@ -65,7 +65,7 @@
             
                 <!-- PESTAÑA DOCENTES -->
                 <div class="tab-pane fade <%= tab === 'docentes' ? 'show active' : '' %>" id="tab-docentes" role="tabpanel" aria-labelledby="pestana-docentes">
-                    <%- include('partials/admin/tabla', { entidad: 'docentes' , idCampo: 'id_docente' , filas: docentes, columnas: [
+                    <%- include('partials/tabla', { entidad: 'docentes' , idCampo: 'id_docente' , filas: docentes, columnas: [
                         { campo: 'nombre' , titulo: 'Docente' }, { campo: 'especialidad' , titulo: 'Especialidad' }, { campo: 'email'
                         , titulo: 'Email' }, { campo: 'cursos_asignados' , titulo: 'Cursos impartidos' }, { campo: 'foto', titulo: 'Foto' }, { campo: 'activo' , titulo: 'Estado'
                         , tipo: 'estado' } ] }) %>
@@ -73,7 +73,7 @@
             
                 <!-- PESTAÑA AULAS -->
                 <div class="tab-pane fade <%= tab === 'aulas' ? 'show active' : '' %>" id="tab-aulas" role="tabpanel" aria-labelledby="pestana-aulas">
-                    <%- include('partials/admin/tabla', { entidad: 'aulas' , idCampo: 'id_aula' , filas: aulas, columnas: [ {
+                    <%- include('partials/tabla', { entidad: 'aulas' , idCampo: 'id_aula' , filas: aulas, columnas: [ {
                         campo: 'nombre' , titulo: 'Aula' }, { campo: 'edificio' , titulo: 'Edificio' }, { campo: 'planta' ,
                         titulo: 'Planta' }, { campo: 'capacidad' , titulo: 'Capacidad' }, { campo: 'cursos_asignados' ,
                         titulo: 'Cursos asignados' }, { campo: 'estado' , titulo: 'Estado' , tipo: 'estado' } ] }) %>
@@ -81,7 +81,7 @@
             
                 <!-- PESTAÑA USUARIOS -->
                 <div class="tab-pane fade <%= tab === 'usuarios' ? 'show active' : '' %>" id="tab-usuarios" role="tabpanel" aria-labelledby="pestana-usuarios">
-                    <%- include('partials/admin/tabla', { entidad: 'usuarios' , idCampo: 'id_usuario' , filas: usuarios, columnas: [
+                    <%- include('partials/tabla', { entidad: 'usuarios' , idCampo: 'id_usuario' , filas: usuarios, columnas: [
                         { campo: 'nombre' , titulo: 'Nombre' }, { campo: 'email' , titulo: 'Email' }, { campo: 'rol' , titulo: 'Rol'
                         , tipo: 'rol' }, { campo: 'activo' , titulo: 'Estado' , tipo: 'estado' } ] }) %>
                 </div>
@@ -89,7 +89,7 @@
                 <!-- PESTAÑA MATRÍCULAS -->
                 <div class="tab-pane fade <%= tab === 'matriculas' ? 'show active' : '' %>" id="tab-matriculas" role="tabpanel"
                     aria-labelledby="pestana-matriculas">
-                    <%- include('partials/admin/tabla', { entidad: 'matriculas' , idCampo: 'id_matricula' , filas: matriculas, columnas: [ {
+                    <%- include('partials/tabla', { entidad: 'matriculas' , idCampo: 'id_matricula', rutaEliminar: '/admin/matriculas/eliminar', filas: matriculas, columnas: [ {
                         campo: 'nombre_curso' , titulo: 'Nombre del curso' }, { campo: 'nombre_alumno' , titulo: 'Alumno matriculado' }, 
                         { campo: 'fecha_matricula' , titulo: 'Fecha de matriculación' }, { campo: 'estado' , titulo: 'Estado' , tipo: 'estado' } ] }) %>
                 </div>

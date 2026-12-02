@@ -1,13 +1,13 @@
-<% const sufijoTabla = locals.idTabla || entidad; %>
+<%
+    const sufijoTabla = locals.idTabla || entidad;
+    const rutaEliminar = locals.rutaEliminar || `/${entidad}/eliminar`;
+%>
 <div class="d-flex justify-content-between align-items-center mb-3 gap-2">
-    <input type="search" class="form-control form-control-sm w-auto filtro-tabla" data-tabla="tabla-<%= sufijoTabla %>"
-        aria-label="Filtrar <%= locals.nombreTabla || entidad %>" placeholder="Filtrar <%= entidad %>...">
-
-        <% if (entidad!='matriculas' ) { %>
-            <a href="/<%= entidad %>/nuevo" class="btn btn-primary mb-3">
-                Nuevo registro
-            </a>
-        <% } %>
+    <% if (entidad!='matriculas' ) { %>
+        <a href="/<%= entidad %>/nuevo" class="btn btn-primary mb-3">
+            Nuevo registro
+        </a>
+    <% } %>
 </div>
 
 <div class="table-responsive bg-body rounded shadow-sm">
@@ -53,12 +53,14 @@
                                 <% } %>
                                 <% if (esActivo) { %> 
                                     <button type="button" class="btn btn-sm btn-outline-danger btn-estado" data-accion="baja"
-                                        data-url="/<%= entidad %>/eliminar/<%= fila[idCampo] %>" title="Dar de baja">
+                                        data-url="<%= rutaEliminar %>/<%= fila[idCampo] %>"
+                                        data-url-reactivar="/<%= entidad %>/reactivar/<%= fila[idCampo] %>" title="Dar de baja">
                                         Dar de baja
                                     </button>
                                 <% } else { %> 
                                     <button type="button" class="btn btn-sm btn-outline-success btn-estado" data-accion="reactivar"
-                                        data-url="/<%= entidad %>/reactivar/<%= fila[idCampo] %>" title="Reactivar">
+                                        data-url="/<%= entidad %>/reactivar/<%= fila[idCampo] %>"
+                                        data-url-eliminar="<%= rutaEliminar %>/<%= fila[idCampo] %>" title="Reactivar">
                                         Reactivar
                                     </button>
                                 <% } %>                                         

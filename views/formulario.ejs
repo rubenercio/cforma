@@ -223,9 +223,9 @@
                 <div class="mb-3">
                     <label for="usuario-rol" class="form-label">Rol</label>
                     <select id="usuario-rol" name="rol" class="form-select" required>
-                        <option value="usuario" <%=(datos.rol || 'usuario' )==='usuario' ? 'selected' : ''
-                            %>>Usuario</option>
-                        <option value="admin" <%=datos.rol==='admin' ? 'selected' : '' %>>Admin</option>
+                        <option value="alumno" <%=(datos.rol || 'alumno' )==='alumno' ? 'selected' : ''
+                            %>>Alumno</option>
+                        <option value="admin" <%=datos.rol==='admin' ? 'selected' : '' %>>Administrador</option>
                     </select>
                 </div>
 

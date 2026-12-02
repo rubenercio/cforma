@@ -27,12 +27,12 @@
             <a class="btn btn-outline-secondary ms-sm-auto" href="/admin">Volver a administración</a>
         </div>
 
-        <% const tarjetas = [
+        <% const tarjetas = [        
+            { nombre: 'Alumnos', total: totales.alumnos, icono: 'usuario' },
             { nombre: 'Cursos', total: totales.cursos, icono: 'cursos' },
             { nombre: 'Docentes', total: totales.docentes, icono: 'docentes' },
             { nombre: 'Aulas', total: totales.aulas, icono: 'aulas' },
-            { nombre: 'Matrículas', total: totales.matriculas, icono: 'matriculas' },
-            { nombre: 'Usuarios', total: totales.usuarios, icono: 'usuario' }
+            { nombre: 'Matrículas', total: totales.matriculas, icono: 'matriculas' }
         ]; %>
         <div class="row row-cols-2 row-cols-md-3 row-cols-lg-5 g-3">
             <% tarjetas.forEach(tarjeta => { %>

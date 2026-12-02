@@ -6,7 +6,7 @@ const contarRegistros = async () => {
                (SELECT COUNT(*) FROM docentes) AS docentes,
                (SELECT COUNT(*) FROM aulas) AS aulas,
                (SELECT COUNT(*) FROM matriculas) AS matriculas,
-               (SELECT COUNT(*) FROM usuarios) AS usuarios
+               (SELECT COUNT(*) FROM usuarios WHERE rol = 'alumno') AS alumnos
     `);
     return totales;
 };

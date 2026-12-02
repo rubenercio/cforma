@@ -8,7 +8,7 @@ router.param('id', validarIdRuta);
 
 router.get('/', matriculasC.cargarMatriculas);
 router.post('/nueva/:id', requiereAlumno, matriculasC.nuevaMatricula);
-router.post('/eliminar/:id', matriculasC.eliminarMatricula);
+router.post('/eliminar/:id', requiereAlumno, matriculasC.eliminarMatricula);
 router.post('/reactivar/:id', requiereAlumno, matriculasC.reactivarMatricula);
 
 module.exports = router;
