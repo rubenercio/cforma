@@ -86,7 +86,7 @@ body.alto-contraste .pie-centro {
 }
 
 .foto-listado {
-    aspect-ratio: 16 / 9;
+    aspect-ratio: 16 / 14;
     object-fit: cover;
 }
 

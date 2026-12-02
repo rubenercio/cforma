@@ -1,7 +1,6 @@
 const { body } = require('express-validator');
 const docentesM = require('../models/docentesM');
 const aulasM = require('../models/aulasM');
-const usuariosM = require('../models/usuariosM');
 
 // ==========================================
 // 1. CURSOS
@@ -17,10 +16,10 @@ const reglasCurso = [
         .notEmpty().withMessage('El horario es obligatorio.'),
 
     body('fecha_inicio')
-        .isISO8601().withMessage('La fecha de inicio es obligatoria y debe ser válida.'),
+        .isDate({ format: 'YYYY-MM-DD', strictMode: true }).withMessage('La fecha de inicio es obligatoria y debe ser válida.'),
 
     body('fecha_fin')
-        .isISO8601().withMessage('La fecha de finalización es obligatoria y debe ser válida.')
+        .isDate({ format: 'YYYY-MM-DD', strictMode: true }).withMessage('La fecha de finalización es obligatoria y debe ser válida.')
         .custom((fechaFin, { req }) => {
             if (req.body.fecha_inicio && fechaFin < req.body.fecha_inicio) {
                 throw new Error('La fecha de finalización no puede ser anterior a la de inicio.');
@@ -37,15 +36,23 @@ const reglasCurso = [
 
     body('id_docente')
         .isInt({ min: 1 }).withMessage('Debes seleccionar un docente válido.')
+        .bail()
         .toInt()
-        .bail(),
+        .custom(async (idDocente) => {
+            if (!(await docentesM.buscar(idDocente))) {
+                throw new Error('El docente seleccionado no existe.');
+            }
+        }),
 
     body('id_aula')
         .isInt({ min: 1 }).withMessage('Debes seleccionar un aula válida.')
-        .toInt()
         .bail()
+        .toInt()
         .custom(async (idAula, { req }) => {
             const aula = await aulasM.buscar(idAula);
+            if (!aula) {
+                throw new Error('El aula seleccionada no existe.');
+            }
             if (req.body.plazas && Number(req.body.plazas) > Number(aula.capacidad)) {
                 throw new Error(`Las plazas (${req.body.plazas}) superan la capacidad del aula (${aula.capacidad}).`);
             }
@@ -105,11 +112,29 @@ const reglasUsuarioBase = [
         .customSanitizer((valor) => (valor ? 1 : 0))
 ];
 
+const reglasLogin = [
+    body('email')
+        .isString().withMessage('El correo electrónico es obligatorio.')
+        .bail()
+        .trim()
+        .notEmpty().withMessage('El correo electrónico es obligatorio.')
+        .bail()
+        .isEmail().withMessage('Introduce un correo electrónico válido.'),
+    body('password')
+        .isString().withMessage('La contraseña es obligatoria.')
+        .bail()
+        .notEmpty().withMessage('La contraseña es obligatoria.')
+];
+
 const reglasUsuarioRegistro = [
     ...reglasUsuarioBase,
     body('password')
+        .isString().withMessage('La contraseña es obligatoria.')
+        .bail()
         .notEmpty().withMessage('La contraseña es obligatoria.')
-        .isLength({ min: 6 }).withMessage('La contraseña debe tener al menos 6 caracteres.'),
+        .bail()
+        .matches(/^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[^a-zA-Z\d]).{6,10}$/)
+        .withMessage('La contraseña debe tener entre 6 y 10 caracteres e incluir mayúscula, minúscula, número y s\u00edmbolo.'),
     
     body('repass')
         .isString().withMessage('Repite la contraseña.')
@@ -131,6 +156,7 @@ module.exports = {
     reglasCurso,
     reglasDocente,
     reglasAula,
+    reglasLogin,
     reglasUsuarioRegistro,
     reglasUsuarioEditar
 };

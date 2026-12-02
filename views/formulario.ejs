@@ -244,6 +244,9 @@
     </main>
     <%- include('partials/footer') %>
     <%- include('partials/accesibilidad') %>
+    <% if (entidad === 'cursos') { %>
+        <script src="/js/formulario-curso.js"></script>
+    <% } %>
     <script src="/js/accesibilidad.js"></script>
 </body>
 </html>

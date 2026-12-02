@@ -32,19 +32,16 @@
                                     <%= error %>
                                 </div>
                             <% }; %>
-                            <form id="formIncio" action="/login" method="POST" novalidate>
+                            <form id="formIncio" action="/login" method="POST">
                                 <div class="mb-3">
                                     <label for="email" class="form-label">Correo electrónico</label>
-                                    <input type="email" id="email" name="email" class="form-control">
+                                    <input type="email" id="email" name="email" class="form-control" autocomplete="username" required>
                                     <div class="invalid-feedback"></div>
                                 </div>
                                 <div class="mb-3">
                                     <label for="password" class="form-label">Contraseña</label>
                                     <input type="password" id="password" name="password" class="form-control"
-                                        aria-describedby="ayudaPass">
-                                    <div id="ayudaPass" class="form-text">6-10 caracteres, con mayúscula, minúscula,
-                                        número y
-                                        símbolo.</div>
+                                        autocomplete="current-password" required>
                                     <div class="invalid-feedback"></div>
                                 </div>
                                 <button type="submit" class="btn btn-primary w-100">Iniciar sesión</button>

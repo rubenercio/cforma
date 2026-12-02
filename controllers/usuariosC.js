@@ -39,6 +39,14 @@ const usuariosC = {
     },
 
     async iniciarSesion(req, res) {
+        const resultado = validationResult(req);
+        if (!resultado.isEmpty()) {
+            return res.status(400).render('login', {
+                usuario: req.session.usuario || null,
+                error: resultado.array({ onlyFirstError: true }).map(({ msg }) => msg).join(' ')
+            });
+        }
+
         const { email, password } = req.body;
 
         try {
