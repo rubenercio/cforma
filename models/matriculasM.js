@@ -6,6 +6,11 @@ const cancelar = async (id_usuario, id_curso) => {
     return resultado.affectedRows;
 }
 
+const cancelarPorId = async (id) => {
+    const [resultado] = await pool.execute(`UPDATE matriculas SET estado = 'cancelada' WHERE id_matricula = ?`, [id]);
+    return resultado.affectedRows;
+}
+
 const listar = async () => {
     const [resultado] = await pool.execute(`SELECT m.*, c.nombre AS nombre_curso, u.nombre AS nombre_alumno FROM matriculas m 
         LEFT JOIN cursos c ON m.id_curso = c.id_curso LEFT JOIN usuarios u ON m.id_usuario = u.id_usuario`);
@@ -119,4 +124,4 @@ const matricular = async (id_usuario, id_curso, { soloReactivar = false } = {}) 
 
 const reactivar = (id_usuario, id_curso) => matricular(id_usuario, id_curso, { soloReactivar: true });
 
-module.exports = { matricular, cancelar, reactivar, listar, listarPorUsuario };
+module.exports = { matricular, cancelar, cancelarPorId, reactivar, listar, listarPorUsuario };

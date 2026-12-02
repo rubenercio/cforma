@@ -52,7 +52,7 @@
         </div>
     
         <!-- 2. Pestañas de navegación -->
-        <% const tab = ['cursos', 'docentes', 'aulas', 'usuarios'].includes(locals.tabActiva) ? tabActiva : 'cursos'; %>
+        <% const tab = ['cursos', 'docentes', 'aulas', 'matriculas', 'usuarios'].includes(locals.tabActiva) ? tabActiva : 'cursos'; %>
             <ul class="nav nav-tabs mb-3" role="tablist" aria-label="Secciones de administraci?n">
                 <li class="nav-item" role="presentation">
                     <button class="nav-link <%= tab === 'cursos' ? 'active' : '' %>" data-bs-toggle="tab"

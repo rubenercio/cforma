@@ -11,7 +11,10 @@ document.addEventListener('click', async (e) => {
     btn.disabled = true;
 
     try {
-        const resp = await fetch(btn.dataset.url, { method: 'POST' });
+        const resp = await fetch(btn.dataset.url, {
+            method: 'POST',
+            headers: { Accept: 'application/json' }
+        });
         const datos = await resp.json();
         if (!resp.ok || !datos.ok) throw new Error(datos.error || 'Error en el servidor');
 

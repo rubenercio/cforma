@@ -1,33 +1,37 @@
+const responderAccesoDenegado = (req, res, status, mensaje) => {
+    res.vary('Accept');
+
+    if (req.accepts(['html', 'json']) === 'json') {
+        return res.status(status).json({ ok: false, error: mensaje });
+    }
+
+    if (status === 401) {
+        return res.redirect('/login');
+    }
+
+    return res.status(status).render('error', {
+        titulo: '403 - Acceso denegado',
+        status,
+        mensaje,
+        usuario: req.session.usuario
+    });
+};
+
 const requiereSesion = (req, res, next) => {
     if (!req.session.usuario) {
-        return res.redirect('/login');
+        return responderAccesoDenegado(req, res, 401, 'Debes iniciar sesión.');
     }
-    next();
+    return next();
 };
 
-const requiereAdmin = (req, res, next) => {
-    if (!req.session.usuario) {
-        return res.redirect('/login');
+const requiereRol = (rol, mensaje) => (req, res, next) => requiereSesion(req, res, () => {
+    if (req.session.usuario.rol !== rol) {
+        return responderAccesoDenegado(req, res, 403, mensaje);
     }
-    if (req.session.usuario.rol != 'admin') {
-        return res.status(403).render('error', { titulo: '403 - Acceso denegado', status: 403,
-            mensaje: 'No tienes permisos de administrador para acceder a esta función.', usuario: req.session.usuario
-         });
-    }
-    next();
-};
+    return next();
+});
 
-const requiereAlumno = (req, res, next) => {
-    if (!req.session.usuario) {
-        return res.redirect('/login');
-    }
-    if (req.session.usuario.rol != 'alumno') {
-        return res.status(403).render('error', {
-            titulo: '403 - Acceso denegado', status: 403,
-            mensaje: 'Debes ser alumno para acceder a esta función.', usuario: req.session.usuario
-        });
-    }
-    next();
-};
+const requiereAdmin = requiereRol('admin', 'No tienes permisos de administrador para acceder a esta función.');
+const requiereAlumno = requiereRol('alumno', 'Debes ser alumno para acceder a esta función.');
 
 module.exports = { requiereSesion, requiereAdmin, requiereAlumno };
