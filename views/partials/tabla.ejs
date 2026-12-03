@@ -39,8 +39,10 @@
                                         class="badge <%= fila[col.campo] === 'admin' ? 'bg-primary' : 'bg-secondary' %>">
                                         <%= fila[col.campo] %>
                                     </span>
+                                <% } else if (col.tipo === 'archivo') { %>
+                                    <%= String(fila[col.campo] ?? '').split(/[\\/]/).pop() || '—' %>
                                 <% } else { %>
-                                    <%= fila[col.campo] || '—' %>
+                                    <%= fila[col.campo] === 0 ? 0 : fila[col.campo] || '—' %>
                                 <% } %>
                             </td>
                             <% }) %>

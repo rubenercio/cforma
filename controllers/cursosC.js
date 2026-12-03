@@ -100,7 +100,7 @@ const cursosC = {
             await cursosM.editar(datos);
             return res.redirect('/admin?tab=cursos');
         } catch (error) {
-            if (error.code === 'PLAZAS_INSUFICIENTES' || error.status === 404) {
+            if (['PLAZAS_INSUFICIENTES', 'CURSO_CON_MATRICULAS'].includes(error.code) || error.status === 404) {
                 return mostrarErrorFormulario(req, res, next, 'editar', error.status || 409, [error.message]);
             }
             console.error('Error al guardar cursos:', error.code);
@@ -117,8 +117,10 @@ const cursosC = {
             }
             return res.json({ ok: true });
         } catch (err) {
-            res.status(500).json({
-                ok: false, error: 'Error al dar de baja'});
+            if (err.code === 'CURSO_CON_MATRICULAS') {
+                return res.status(409).json({ ok: false, error: err.message });
+            }
+            return res.status(500).json({ ok: false, error: 'Error al dar de baja' });
         }
     },
 

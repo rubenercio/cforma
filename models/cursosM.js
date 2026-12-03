@@ -8,21 +8,37 @@ const nuevo = async (c) => {
     return resultado.insertId;
 }
 
+function comprobarBaja(ocupadas) {
+    if (ocupadas > 0) {
+        throw Object.assign(new Error('No se puede dar de baja un curso con matrículas activas.'), {
+            code: 'CURSO_CON_MATRICULAS'
+        });
+    }
+}
+
+async function contarMatriculasActivas(conexion, id) {
+    const [[{ ocupadas }]] = await conexion.execute(
+        "SELECT COUNT(*) AS ocupadas FROM matriculas WHERE id_curso = ? AND estado = 'activa'", [id]
+    );
+    return Number(ocupadas);
+}
+
 const editar = async (c) => {
     const conexion = await pool.getConnection();
     try {
         await conexion.beginTransaction();
         const [cursos] = await conexion.execute(
-            `SELECT id_curso FROM cursos WHERE id_curso = ? FOR UPDATE`, [c.id]
+            `SELECT estado FROM cursos WHERE id_curso = ? FOR UPDATE`, [c.id]
         );
         if (cursos.length === 0) {
             throw Object.assign(new Error('El curso no existe.'), { status: 404 });
         }
 
-        const [[{ ocupadas }]] = await conexion.execute(
-            `SELECT COUNT(*) AS ocupadas FROM matriculas WHERE id_curso = ? AND estado = 'activa'`, [c.id]
-        );
-        if (Number(ocupadas) > Number(c.plazas)) {
+        const ocupadas = await contarMatriculasActivas(conexion, c.id);
+        if (cursos[0].estado === 'activo' && c.estado === 'inactivo') {
+            comprobarBaja(ocupadas);
+        }
+        if (ocupadas > Number(c.plazas)) {
             throw Object.assign(new Error(`El curso tiene ${ocupadas} matrículas activas. Debe conservar al menos ${ocupadas} plazas.`), {
                 code: 'PLAZAS_INSUFICIENTES'
             });
@@ -69,7 +85,8 @@ const listar = async () => {
 }
 
 const listarTodos = async () => {
-    const sql = `SELECT c.*, d.nombre AS docente, a.nombre AS aula
+    const sql = `SELECT c.*, d.nombre AS docente, a.nombre AS aula,
+        (SELECT COUNT(*) FROM matriculas m WHERE m.id_curso = c.id_curso AND m.estado = 'activa') AS ocupadas
         FROM cursos c LEFT JOIN docentes d ON c.id_docente = d.id_docente
         LEFT JOIN aulas a ON c.id_aula = a.id_aula
     `;
@@ -78,8 +95,29 @@ const listarTodos = async () => {
 }
 
 const eliminar = async (id) => {
-    const [res] = await pool.execute(`UPDATE cursos SET estado = 'inactivo' WHERE id_curso = ? AND estado = 'activo'`, [id]);
-    return res.affectedRows;
+    const conexion = await pool.getConnection();
+    try {
+        await conexion.beginTransaction();
+        const [cursos] = await conexion.execute(
+            "SELECT id_curso FROM cursos WHERE id_curso = ? AND estado = 'activo' FOR UPDATE", [id]
+        );
+        if (cursos.length === 0) {
+            await conexion.commit();
+            return 0;
+        }
+
+        comprobarBaja(await contarMatriculasActivas(conexion, id));
+        const [resultado] = await conexion.execute(
+            "UPDATE cursos SET estado = 'inactivo' WHERE id_curso = ?", [id]
+        );
+        await conexion.commit();
+        return resultado.affectedRows;
+    } catch (error) {
+        await conexion.rollback();
+        throw error;
+    } finally {
+        conexion.release();
+    }
 };
 
 const reactivar = async (id) => {
