@@ -46,15 +46,13 @@ function abrirModal(curso) {
     const ul = document.createElement('ul');
     ul.className = 'list-group list-group-flush';
 
-    const esActivo = curso.estado === 1 || curso.estado === true || curso.estado === 'activo';
     const campos = [
         ['Docente responsable', curso.docente || 'Sin asignar'],
         ['Aula asignada', curso.aula || 'Por determinar'],
         ['Fecha de inicio', new Date(curso.fecha_inicio).toLocaleDateString('es-ES')],
         ['Fecha de finalización', new Date(curso.fecha_fin).toLocaleDateString('es-ES')],
         ['Horario', curso.horario || 'No especificado'],
-        ['Ocupación', `${curso.ocupadas}/${curso.plazas}`],
-        ['Estado', esActivo ? 'Activo' : 'Inactivo']
+        ['Ocupación', `${curso.ocupadas}/${curso.plazas}`]
     ];
 
     campos.forEach(([etiqueta, valor]) => {

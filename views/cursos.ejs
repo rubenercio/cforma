@@ -22,10 +22,10 @@
         <div class="cabecera-vista d-flex align-items-center gap-3 p-3 mb-4 rounded-3">
             <img class="icono-vista" src="/img/icono_cursos.png" alt="">
             <div>
-                <h1 class="h3 mb-1">Cat&aacute;logo de cursos</h1>
+                <h1 class="h3 mb-1">Catálogo de cursos</h1>
                 <p class="text-body-secondary mb-0">
                         Busca cursos por nombre o docente y consulta sus fechas y plazas disponibles.<% if (locals.usuario?.rol === 'alumno') { %>
-                            Inscr&iacute;bete desde el cat&aacute;logo si quedan plazas.<% } %>
+                            Inscríbete desde el catálogo si quedan plazas.<% } %>
                     </p>
             </div>
         </div>
@@ -64,7 +64,7 @@
                         data-docente="<%= (c.docente || '').toLowerCase() %>"
                         data-fecha="<%= new Date(c.fecha_inicio).getTime() %>">
                         <div class="card h-100 shadow-sm">
-                            <img src="<%= c.imagen || '/img/noImage.jpg' %>" alt="Imagen de <%= c.nombre %>" class="card-img-top foto-listado"
+                            <img src="<%= c.imagen || '/img/noImage.jpg' %>" alt="Imagen de <%= c.nombre %>" class="card-img-top"
                                 onerror="this.onerror=null; this.src='/img/noImage.jpg';">
             
                             <div class="card-body d-flex flex-column">
