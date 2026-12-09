@@ -1,29 +1,41 @@
 {
-  "name": "practica-aw",
+  "name": "cforma",
   "version": "1.0.0",
+  "private": true,
+  "description": "Full-stack training center management system featuring MVC architecture, role-based access control and transactional enrollment management.",
   "main": "app.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1",
-    "dev": "nodemon app.js"
+    "start": "node --env-file-if-exists=.env app.js",
+    "dev": "nodemon --exec \"node --env-file-if-exists=.env\" app.js"
+  },
+  "engines": {
+    "node": ">=22.9.0"
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/rubenercio/practica-aw.git"
+    "url": "git+https://github.com/rubenercio/cforma.git"
   },
   "keywords": [
-    "aplicaciones",
+    "application",
     "web",
     "node",
-    "cliente",
-    "servidor",
-    "choped"
+    "express",
+    "javascript",
+    "sql",
+    "mariadb",
+    "ejs",
+    "mvc",
+    "full-stack",
+    "client",
+    "server",
+    "authentication"
   ],
-  "author": "",
+  "author": "Rubén Varela Jiménez",
   "license": "ISC",
   "bugs": {
-    "url": "https://github.com/rubenercio/practica-aw/issues"
+    "url": "https://github.com/rubenercio/cforma/issues"
   },
-  "homepage": "https://github.com/rubenercio/practica-aw#readme",
+  "homepage": "https://github.com/rubenercio/cforma#readme",
   "description": "",
   "dependencies": {
     "bcrypt": "^6.0.0",
