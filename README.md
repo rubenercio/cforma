@@ -21,12 +21,14 @@ role-based access control and accessibility.
 
 ## Tech Stack
 
-| Frontend : HTML, CSS, JavaScript, Bootstrap, EJS |
-| Backend : Node.js, Express.js |
-| Database : MariaDB, MySQL2 |
-| Authentication : bcrypt, express-session |
-| Validation : express-validator |
-| File uploads : Multer |
+| Layer | Technologies |
+| --- | --- |
+| Frontend | HTML, CSS, JavaScript, Bootstrap, EJS |
+| Backend | Node.js, Express.js |
+| Database | MariaDB, MySQL2 |
+| Authentication | bcrypt, express-session |
+| Validation | express-validator |
+| File uploads | Multer |
 
 ## Architecture
 
