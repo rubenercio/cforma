@@ -83,8 +83,3 @@ The application follows the Model-View-Controller (MVC) pattern.
 - Server-side validation and centralized error handling.
 - Session-based authentication and authorization.
 - Accessibility preferences stored on the client side.
-
-## Documentation
-
-Additional usage information is available in the
-[User Manual](Manual.pdf).
