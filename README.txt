@@ -1,70 +1,90 @@
-Gestor de un Centro de Formación
-Instrucciones de instalación y ejecución
+# CForma — Training Center Management System
 
-1. Requisitos
+A full-stack web application for managing training centers, courses,
+classrooms, instructors and student enrollments.
 
-- Node.js 22 LTS o posterior y npm.
-- MariaDB. Puedes usar la instalación incluida en XAMPP.
-- El archivo aw_practica.sql oficial, disponible en el Campus Virtual.
+Built with Node.js, Express and MariaDB following the MVC
+architectural pattern, with a focus on data consistency,
+role-based access control and accessibility.
 
-2. Preparar la base de datos
+## Features
 
-Inicia MariaDB. Si utilizas XAMPP, inicia el servicio MySQL desde
-su panel de control. Si vas a usar phpMyAdmin, inicia también Apache.
+- User registration and authentication.
+- Role-based access control (administrator and student).
+- Course, classroom and instructor management.
+- Student enrollment, cancellation and reactivation.
+- Transactional enrollment management to prevent overbooking.
+- Image upload and server-side input validation.
+- Administration dashboard and statistics.
+- Light mode, dark mode and high-contrast mode.
+- Configurable font size and persistent accessibility preferences.
 
-Importa el archivo aw_practica.sql oficial. Si el script no crea la base de datos, 
-crea una con el nombre aw_practica, selecciónala e importa el script dentro de ella.
-Haz el mismo proceso para cargar los datos iniciales con aw_datos.sql.
+## Tech Stack
 
-3. Configurar la conexión [OPCIONAL]
+| Frontend : HTML, CSS, JavaScript, Bootstrap, EJS |
+| Backend : Node.js, Express.js |
+| Database : MariaDB, MySQL2 |
+| Authentication : bcrypt, express-session |
+| Validation : express-validator |
+| File uploads : Multer |
 
-En la carpeta raíz del proyecto, crea un archivo llamado .env y rellénalo
-para cada variable process.env.* de config/db.js
+## Architecture
 
-Ejemplo para una instalación local de XAMPP con el usuario root
-y contraseña vacía:
-    DB_HOST=localhost
-    DB_USER=root
-    DB_PASSWORD=
-    DB_NAME=aw_practica
+The application follows the Model-View-Controller (MVC) pattern.
 
-Ajusta los valores según tu instalación. El archivo .env es local, está en el .gitignore.
+- **Models:** Database access and data consistency.
+- **Views:** Server-side rendering with EJS.
+- **Controllers:** Request handling and application logic.
+- **Routes:** HTTP endpoint definitions.
+- **Middlewares:** Authentication, authorization and validation.
 
-4. Instalar y arrancar la aplicación
+## Getting Started
 
-Abre una terminal en la raíz del proyecto, donde está package.json,
-y ejecuta:
+### Prerequisites
 
-    npm ci
+- Node.js 22 or later
+- npm
+- MariaDB
 
-Las contraseñas de los usuarios de aw_datos.sql están en texto plano. La aplicación 
-verifica las contraseñas con bcrypt, por lo que primero debes convertirlas a hashes. 
-Para ello ejecuta el siguiente comando en la terminal:
-    
-    node encriptar-pwds.js
+### Installation
 
-Por último, para ejecutar la aplicación puedes usar:
+1. Clone the repository:
 
-    npm run dev
+   ```bash
+   git clone https://github.com/rubenercio/cforma.git
+   cd cforma
+   ```
 
-Este script arranca la aplicación con Nodemon sin cargar la configuración del .env. 
-Para usarlas puedes iniciar la aplicación directamente con:
+2. Install dependencies:
 
-    node --env-file=.env app.js
+   ```bash
+   npm ci
+   ```
 
-Abre http://localhost:3000 en el navegador.
-Para detener el servidor, pulsa Ctrl+C en la terminal.
+3. Import `cforma.sql` using MariaDB or phpMyAdmin.
 
-5. Si la aplicación no arranca
+4. Copy `.env.example` to `.env` and configure your database
+   connection if necessary.
 
-- Comprueba que MariaDB esté en ejecución.
-- Revisa que el archivo .env esté en la raíz del proyecto.
-- Verifica que DB_NAME coincida con la base de datos importada
-y que el usuario configurado tenga acceso a ella.
-- Si el puerto 3000 está ocupado, detén el proceso que lo utiliza
-y vuelve a iniciar la aplicación.
-- Si XAMPP no puede iniciar MariaDB porque el puerto 3306 está
-ocupado, comprueba si ya hay un servidor MySQL o MariaDB en ese
-puerto. Si puedes usarlo, importa allí la base de datos. Si
-configuras MariaDB en otro puerto, indica ese puerto en
-config/db.js
+5. Start the application:
+
+   ```bash
+   node --env-file=.env app.js
+   ```
+
+6. Open http://localhost:3000 in your browser.
+
+## Technical Highlights
+
+- Parameterized SQL queries.
+- Password hashing with bcrypt.
+- Database transactions and row-level locking to prevent
+  concurrent enrollment conflicts.
+- Server-side validation and centralized error handling.
+- Session-based authentication and authorization.
+- Accessibility preferences stored on the client side.
+
+## Documentation
+
+Additional usage information is available in the
+[User Manual](Manual.pdf).
