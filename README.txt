@@ -1,4 +1,4 @@
-Práctica Aplicaciones Web 2026 - Centro de Formación
+Gestor de un Centro de Formación
 Instrucciones de instalación y ejecución
 
 1. Requisitos
