@@ -10,7 +10,7 @@ const nuevo = async (c) => {
 
 function comprobarBaja(ocupadas) {
     if (ocupadas > 0) {
-        throw Object.assign(new Error('No se puede dar de baja un curso con matrículas activas.'), {
+        throw Object.assign(new Error('A course with active enrollments cannot be deactivated.'), {
             code: 'CURSO_CON_MATRICULAS'
         });
     }
@@ -31,7 +31,7 @@ const editar = async (c) => {
             `SELECT estado FROM cursos WHERE id_curso = ? FOR UPDATE`, [c.id]
         );
         if (cursos.length === 0) {
-            throw Object.assign(new Error('El curso no existe.'), { status: 404 });
+            throw Object.assign(new Error('The course does not exist.'), { status: 404 });
         }
 
         const ocupadas = await contarMatriculasActivas(conexion, c.id);
@@ -39,7 +39,7 @@ const editar = async (c) => {
             comprobarBaja(ocupadas);
         }
         if (ocupadas > Number(c.plazas)) {
-            throw Object.assign(new Error(`El curso tiene ${ocupadas} matrículas activas. Debe conservar al menos ${ocupadas} plazas.`), {
+            throw Object.assign(new Error(`This course has ${ocupadas} active enrollments and must retain at least ${ocupadas} seats.`), {
                 code: 'PLAZAS_INSUFICIENTES'
             });
         }

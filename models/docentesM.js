@@ -50,7 +50,7 @@ const eliminar = async (id) => {
             `SELECT COUNT(*) AS cursos_docente FROM cursos WHERE id_docente = ? 
             AND estado = 'activo'`, [id]);
         if (Number(cursos_docente) > 0) {
-            throw Object.assign(new Error('El docente tiene cursos asignados'), 
+            throw Object.assign(new Error('This instructor has courses assigned to them.'),
             { code: 'CURSOS_ASIGNADOS' });
         }
         const sql = `UPDATE docentes SET activo = 0 WHERE id_docente = ? AND activo = 1`;

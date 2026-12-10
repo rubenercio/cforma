@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="en">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Panel de administración</title>
+    <title>Administration Dashboard</title>
     <link rel="icon" type="image/x-icon" href="/img/favicon.ico">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
         integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
@@ -20,79 +20,79 @@
     <main id="contenido-principal" tabindex="-1" class="container my-4 flex-grow-1">
         <div class="cabecera-vista d-flex flex-wrap align-items-center gap-3 p-3 mb-4 rounded-3">
             <img class="icono-vista" src="/img/icono_configuracion.png" alt="">
-            <h1 class="h3 mb-0">Panel de Administración</h1>
-            <a class="btn btn-outline-primary ms-sm-auto" href="/admin/estadisticas">Estadísticas</a>
+            <h1 class="h3 mb-0">Administration Dashboard</h1>
+            <a class="btn btn-outline-primary ms-sm-auto" href="/admin/estadisticas">Statistics</a>
         </div>
     
-        <!-- 2. Pestañas de navegación -->
+        <!-- 2. Navigation tabs -->
         <% const tab = ['cursos', 'docentes', 'aulas', 'matriculas', 'usuarios'].includes(locals.tabActiva) ? tabActiva : 'cursos'; %>
-            <ul class="nav nav-tabs mb-3" role="tablist" aria-label="Secciones de administración">
+            <ul class="nav nav-tabs mb-3" role="tablist" aria-label="Administration sections">
                 <li class="nav-item" role="presentation">
                     <button class="nav-link <%= tab === 'cursos' ? 'active' : '' %>" data-bs-toggle="tab"
                         data-bs-target="#tab-cursos" id="pestana-cursos" type="button" role="tab"
-                        aria-controls="tab-cursos" aria-selected="<%= tab === 'cursos' %>"<% if (tab !== 'cursos') { %> tabindex="-1"<% } %>>Cursos</button>
+                        aria-controls="tab-cursos" aria-selected="<%= tab === 'cursos' %>"<% if (tab !== 'cursos') { %> tabindex="-1"<% } %>>Courses</button>
                 </li>
                 <li class="nav-item" role="presentation">
                     <button class="nav-link <%= tab === 'docentes' ? 'active' : '' %>" data-bs-toggle="tab"
                         data-bs-target="#tab-docentes" id="pestana-docentes" type="button" role="tab"
-                        aria-controls="tab-docentes" aria-selected="<%= tab === 'docentes' %>"<% if (tab !== 'docentes') { %> tabindex="-1"<% } %>>Docentes</button>
+                        aria-controls="tab-docentes" aria-selected="<%= tab === 'docentes' %>"<% if (tab !== 'docentes') { %> tabindex="-1"<% } %>>Instructors</button>
                 </li>
                 <li class="nav-item" role="presentation">
                     <button class="nav-link <%= tab === 'aulas' ? 'active' : '' %>" data-bs-toggle="tab"
                         data-bs-target="#tab-aulas" id="pestana-aulas" type="button" role="tab"
-                        aria-controls="tab-aulas" aria-selected="<%= tab === 'aulas' %>"<% if (tab !== 'aulas') { %> tabindex="-1"<% } %>>Aulas</button>
+                        aria-controls="tab-aulas" aria-selected="<%= tab === 'aulas' %>"<% if (tab !== 'aulas') { %> tabindex="-1"<% } %>>Classrooms</button>
                 </li>
                 <li class="nav-item" role="presentation">
                     <button class="nav-link <%= tab === 'matriculas' ? 'active' : '' %>" data-bs-toggle="tab"
                         data-bs-target="#tab-matriculas" id="pestana-matriculas" type="button" role="tab" aria-controls="tab-matriculas"
-                        aria-selected="<%= tab === 'matriculas' %>" <% if (tab !=='matriculas' ) { %> tabindex="-1"<% } %>>Matrículas</button>
+                        aria-selected="<%= tab === 'matriculas' %>" <% if (tab !=='matriculas' ) { %> tabindex="-1"<% } %>>Enrollments</button>
                 </li>
                 <li class="nav-item" role="presentation">
                     <button class="nav-link <%= tab === 'usuarios' ? 'active' : '' %>" data-bs-toggle="tab"
                         data-bs-target="#tab-usuarios" id="pestana-usuarios" type="button" role="tab"
-                        aria-controls="tab-usuarios" aria-selected="<%= tab === 'usuarios' %>"<% if (tab !== 'usuarios') { %> tabindex="-1"<% } %>>Usuarios</button>
+                        aria-controls="tab-usuarios" aria-selected="<%= tab === 'usuarios' %>"<% if (tab !== 'usuarios') { %> tabindex="-1"<% } %>>Users</button>
                 </li>
             </ul>
     
             <div class="tab-content">
-                <!-- PESTAÑA CURSOS -->
+                <!-- COURSES TAB -->
                 <div class="tab-pane fade <%= tab === 'cursos' ? 'show active' : '' %>" id="tab-cursos" role="tabpanel" aria-labelledby="pestana-cursos">
                     <%- include('partials/tabla', { entidad: 'cursos' , idCampo: 'id_curso' , filas: cursos, columnas: [ {
-                        campo: 'nombre' , titulo: 'Curso' }, { campo: 'docente' , titulo: 'Docente' }, { campo: 'aula' ,
-                        titulo: 'Aula' }, { campo: 'plazas' , titulo: 'Plazas' }, { campo: 'ocupadas', titulo: 'Ocupadas' },
-                        { campo: 'imagen', titulo: 'Imagen', tipo: 'archivo' }, { campo: 'estado' , titulo: 'Estado' ,
+                        campo: 'nombre' , titulo: 'Course' }, { campo: 'docente' , titulo: 'Instructor' }, { campo: 'aula' ,
+                        titulo: 'Classroom' }, { campo: 'plazas' , titulo: 'Seats' }, { campo: 'ocupadas', titulo: 'Seats filled' },
+                        { campo: 'imagen', titulo: 'Image', tipo: 'archivo' }, { campo: 'estado' , titulo: 'Status' ,
                         tipo: 'estado' } ] }) %>
                 </div>
             
-                <!-- PESTAÑA DOCENTES -->
+                <!-- INSTRUCTORS TAB -->
                 <div class="tab-pane fade <%= tab === 'docentes' ? 'show active' : '' %>" id="tab-docentes" role="tabpanel" aria-labelledby="pestana-docentes">
                     <%- include('partials/tabla', { entidad: 'docentes' , idCampo: 'id_docente' , filas: docentes, columnas: [
-                        { campo: 'nombre' , titulo: 'Docente' }, { campo: 'especialidad' , titulo: 'Especialidad' }, { campo: 'email'
-                        , titulo: 'Email' }, { campo: 'cursos_asignados' , titulo: 'Cursos impartidos' }, { campo: 'foto', titulo: 'Foto', tipo: 'archivo' }, { campo: 'activo' , titulo: 'Estado'
+                        { campo: 'nombre' , titulo: 'Instructor' }, { campo: 'especialidad' , titulo: 'Specialty' }, { campo: 'email'
+                        , titulo: 'Email' }, { campo: 'cursos_asignados' , titulo: 'Courses taught' }, { campo: 'foto', titulo: 'Photo', tipo: 'archivo' }, { campo: 'activo' , titulo: 'Status'
                         , tipo: 'estado' } ] }) %>
                 </div>
             
-                <!-- PESTAÑA AULAS -->
+                <!-- CLASSROOMS TAB -->
                 <div class="tab-pane fade <%= tab === 'aulas' ? 'show active' : '' %>" id="tab-aulas" role="tabpanel" aria-labelledby="pestana-aulas">
                     <%- include('partials/tabla', { entidad: 'aulas' , idCampo: 'id_aula' , filas: aulas, columnas: [ {
-                        campo: 'nombre' , titulo: 'Aula' }, { campo: 'edificio' , titulo: 'Edificio' }, { campo: 'planta' ,
-                        titulo: 'Planta' }, { campo: 'capacidad' , titulo: 'Capacidad' }, { campo: 'cursos_asignados' ,
-                        titulo: 'Cursos asignados' }, { campo: 'estado' , titulo: 'Estado' , tipo: 'estado' } ] }) %>
+                        campo: 'nombre' , titulo: 'Classroom' }, { campo: 'edificio' , titulo: 'Building' }, { campo: 'planta' ,
+                        titulo: 'Floor' }, { campo: 'capacidad' , titulo: 'Capacity' }, { campo: 'cursos_asignados' ,
+                        titulo: 'Assigned courses' }, { campo: 'estado' , titulo: 'Status' , tipo: 'estado' } ] }) %>
                 </div>
             
-                <!-- PESTAÑA USUARIOS -->
+                <!-- USERS TAB -->
                 <div class="tab-pane fade <%= tab === 'usuarios' ? 'show active' : '' %>" id="tab-usuarios" role="tabpanel" aria-labelledby="pestana-usuarios">
                     <%- include('partials/tabla', { entidad: 'usuarios' , idCampo: 'id_usuario' , filas: usuarios, columnas: [
-                        { campo: 'nombre' , titulo: 'Nombre' }, { campo: 'email' , titulo: 'Email' }, { campo: 'rol' , titulo: 'Rol'
-                        , tipo: 'rol' }, { campo: 'activo' , titulo: 'Estado' , tipo: 'estado' } ] }) %>
+                        { campo: 'nombre' , titulo: 'Name' }, { campo: 'email' , titulo: 'Email' }, { campo: 'rol' , titulo: 'Role'
+                        , tipo: 'rol' }, { campo: 'activo' , titulo: 'Status' , tipo: 'estado' } ] }) %>
                 </div>
 
-                <!-- PESTAÑA MATRÍCULAS -->
+                <!-- ENROLLMENTS TAB -->
                 <div class="tab-pane fade <%= tab === 'matriculas' ? 'show active' : '' %>" id="tab-matriculas" role="tabpanel"
                     aria-labelledby="pestana-matriculas">
                     <%- include('partials/tabla', { entidad: 'matriculas' , idCampo: 'id_matricula', rutaEliminar: '/admin/matriculas/eliminar', filas: matriculas, columnas: [ {
-                        campo: 'nombre_curso' , titulo: 'Nombre del curso' }, { campo: 'nombre_alumno' , titulo: 'Alumno matriculado' }, 
-                        { campo: 'fecha_matricula' , titulo: 'Fecha de matriculación' }, { campo: 'estado' , titulo: 'Estado' , tipo: 'estado' } ] }) %>
+                        campo: 'nombre_curso' , titulo: 'Course name' }, { campo: 'nombre_alumno' , titulo: 'Enrolled student' },
+                        { campo: 'fecha_matricula' , titulo: 'Enrollment date' }, { campo: 'estado' , titulo: 'Status' , tipo: 'estado' } ] }) %>
                 </div>
             </div>
     </main>

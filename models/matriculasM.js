@@ -36,13 +36,13 @@ const matricular = async (id_usuario, id_curso, { soloReactivar = false } = {}) 
         const curso = cursos[0];
 
         if (!curso) {
-            throw Object.assign(new Error('El curso no existe.'), {
+            throw Object.assign(new Error('The course does not exist.'), {
                 code: 'CURSO_NO_ENCONTRADO'
             });
         }
 
         if (curso.estado !== 'activo') {
-            throw Object.assign(new Error('El curso está inactivo.'), {
+            throw Object.assign(new Error('The course is inactive.'), {
                 code: 'CURSO_INACTIVO'
             });
         }
@@ -57,13 +57,13 @@ const matricular = async (id_usuario, id_curso, { soloReactivar = false } = {}) 
         const matricula = matriculas[0];
 
         if (matricula?.estado === 'activa') {
-            throw Object.assign(new Error('Ya estás matriculado en este curso.'), {
+            throw Object.assign(new Error('You are already enrolled in this course.'), {
                 code: 'MATRICULA_ACTIVA'
             });
         }
 
         if (soloReactivar && matricula?.estado !== 'cancelada') {
-            throw Object.assign(new Error('No hay una matrícula cancelada para reactivar.'), {
+            throw Object.assign(new Error('There is no canceled enrollment to reactivate.'), {
                 code: 'MATRICULA_NO_CANCELADA'
             });
         }
@@ -76,7 +76,7 @@ const matricular = async (id_usuario, id_curso, { soloReactivar = false } = {}) 
         );
 
         if (Number(ocupadas) >= Number(curso.plazas)) {
-            throw Object.assign(new Error('No quedan plazas disponibles.'), {
+            throw Object.assign(new Error('There are no seats available.'), {
                 code: 'CURSO_COMPLETO'
             });
         }
@@ -94,7 +94,7 @@ const matricular = async (id_usuario, id_curso, { soloReactivar = false } = {}) 
             filasReactivadas = resultado.affectedRows;
             if (filasReactivadas !== 1) {
                 if (!soloReactivar) {
-                    throw Object.assign(new Error('No se pudo reactivar la matrícula.'), {
+                    throw Object.assign(new Error('Could not reactivate the enrollment.'), {
                         code: 'MATRICULA_NO_CANCELADA'
                     });
                 }

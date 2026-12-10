@@ -1,7 +1,7 @@
 [
     {
         "file": "profe2.png",
-        "category": "Docente",
+        "category": "Instructor",
         "x": 381,
         "y": 9,
         "width": 336,
@@ -9,7 +9,7 @@
     },
     {
         "file": "profe3.png",
-        "category": "Docente",
+        "category": "Instructor",
         "x": 738,
         "y": 13,
         "width": 334,
@@ -17,7 +17,7 @@
     },
     {
         "file": "profe4.png",
-        "category": "Docente",
+        "category": "Instructor",
         "x": 1096,
         "y": 16,
         "width": 336,
@@ -25,7 +25,7 @@
     },
     {
         "file": "profe5.png",
-        "category": "Docente",
+        "category": "Instructor",
         "x": 28,
         "y": 366,
         "width": 328,
@@ -33,7 +33,7 @@
     },
     {
         "file": "profe6.png",
-        "category": "Docente",
+        "category": "Instructor",
         "x": 381,
         "y": 365,
         "width": 332,
@@ -41,7 +41,7 @@
     },
     {
         "file": "profe7.png",
-        "category": "Docente",
+        "category": "Instructor",
         "x": 745,
         "y": 364,
         "width": 334,
@@ -49,7 +49,7 @@
     },
     {
         "file": "profe8.png",
-        "category": "Docente",
+        "category": "Instructor",
         "x": 1102,
         "y": 366,
         "width": 328,
@@ -57,7 +57,7 @@
     },
     {
         "file": "profe9.png",
-        "category": "Docente",
+        "category": "Instructor",
         "x": 19,
         "y": 724,
         "width": 338,
@@ -65,7 +65,7 @@
     },
     {
         "file": "profe10.png",
-        "category": "Docente",
+        "category": "Instructor",
         "x": 381,
         "y": 723,
         "width": 334,
@@ -73,7 +73,7 @@
     },
     {
         "file": "profe11.png",
-        "category": "Docente",
+        "category": "Instructor",
         "x": 742,
         "y": 727,
         "width": 336,
@@ -81,7 +81,7 @@
     },
     {
         "file": "profe12.png",
-        "category": "Docente",
+        "category": "Instructor",
         "x": 1104,
         "y": 724,
         "width": 328,

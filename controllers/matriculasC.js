@@ -12,11 +12,11 @@ async function cancelarMatricula(res, cancelar) {
     try {
         const filas = await cancelar();
         if (filas !== 1) {
-            return res.status(409).json({ ok: false, error: 'No hay una matrícula activa para cancelar.' });
+            return res.status(409).json({ ok: false, error: 'There is no active enrollment to cancel.' });
         }
         return res.json({ ok: true });
     } catch (error) {
-        return res.status(500).json({ ok: false, error: 'Error al dar de baja la matrícula' });
+        return res.status(500).json({ ok: false, error: 'Could not cancel the enrollment' });
     }
 }
 
@@ -38,13 +38,13 @@ const matriculasC = {
             const id_curso = req.params.id;
             const id_usuario = req.session.usuario.id;
             const id = await matriculasM.matricular(id_usuario, id_curso);
-            console.log(`Matricula creada con ID ${id}`);
+            console.log(`Enrollment created with ID ${id}`);
             res.redirect('/cursos');
         } catch (err) {
             const status = estadosMatricula[err.code];
             if (estadosMatricula[err.code]) {
                 return res.status(status).render('error', {
-                    titulo: 'No se pudo completar la matrícula',
+                    titulo: 'Could not complete the enrollment',
                     status,
                     mensaje: err.message,
                     usuario: req.session.usuario
@@ -68,13 +68,13 @@ const matriculasC = {
             const id_usuario = req.session.usuario.id;            
             const filas = await matriculasM.reactivar(id_usuario, id_curso);
             if (filas !== 1) {
-                return res.status(409).json({ ok: false, error: 'No se pudo reactivar la matrícula.' });
+                return res.status(409).json({ ok: false, error: 'Could not reactivate the enrollment.' });
             }
             return res.json({ ok: true });
         } catch (err) {
             const status = estadosMatricula[err.code];
             if (!estadosMatricula[err.code]) {
-                return res.status(500).json({ ok: false, error: 'Error al reactivar la matrícula' });
+                return res.status(500).json({ ok: false, error: 'Could not reactivate the enrollment' });
             }
             return res.status(status).json({ ok: false, error: err.message });            
         }

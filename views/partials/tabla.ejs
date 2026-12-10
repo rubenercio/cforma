@@ -5,7 +5,7 @@
 <div class="d-flex justify-content-between align-items-center mb-3 gap-2">
     <% if (entidad!='matriculas' ) { %>
         <a href="/<%= entidad %>/nuevo" class="btn btn-primary mb-3">
-            Nuevo registro
+            New record
         </a>
     <% } %>
 </div>
@@ -19,7 +19,7 @@
                         <%= col.titulo %>
                     </th>
                     <% }) %>
-                        <th scope="col" class="ps-3">Acciones</th>
+                        <th scope="col" class="ps-3">Actions</th>
             </tr>
         </thead>
         <tbody>
@@ -32,12 +32,12 @@
                             <td>
                                 <% if (col.tipo==='estado' ) { %>
                                     <span class="badge badge-estado <%= esActivo ? 'bg-success' : 'bg-secondary' %>">
-                                        <%= esActivo ? 'Activo' : 'Inactivo' %>
+                                        <%= esActivo ? 'Active' : entidad === 'matriculas' ? 'Canceled' : 'Inactive' %>
                                     </span>
                                 <% } else if (col.tipo==='rol' ) { %>
                                     <span
                                         class="badge <%= fila[col.campo] === 'admin' ? 'bg-primary' : 'bg-secondary' %>">
-                                        <%= fila[col.campo] %>
+                                        <%= fila[col.campo] === 'admin' ? 'Administrator' : 'Student' %>
                                     </span>
                                 <% } else if (col.tipo === 'archivo') { %>
                                     <%= String(fila[col.campo] ?? '').split(/[\\/]/).pop() || '—' %>
@@ -50,20 +50,21 @@
                             <td class="text-nowrap ps-3">
                                 <% if (entidad!='matriculas') { %>
                                     <a href="/<%= entidad %>/editar/<%= fila[idCampo] %>" class="btn btn-sm btn-outline-warning me-1">
-                                        Editar
+                                        Edit
                                     </a>
                                 <% } %>
                                 <% if (esActivo) { %> 
+                                    <% const etiquetaBaja = entidad === 'matriculas' ? 'Cancel enrollment' : 'Deactivate'; %>
                                     <button type="button" class="btn btn-sm btn-outline-danger btn-estado" data-accion="baja"
                                         data-url="<%= rutaEliminar %>/<%= fila[idCampo] %>"
-                                        data-url-reactivar="/<%= entidad %>/reactivar/<%= fila[idCampo] %>" title="Dar de baja">
-                                        Dar de baja
+                                        data-url-reactivar="/<%= entidad %>/reactivar/<%= fila[idCampo] %>" title="<%= etiquetaBaja %>">
+                                        <%= etiquetaBaja %>
                                     </button>
                                 <% } else { %> 
                                     <button type="button" class="btn btn-sm btn-outline-success btn-estado" data-accion="reactivar"
                                         data-url="/<%= entidad %>/reactivar/<%= fila[idCampo] %>"
-                                        data-url-eliminar="<%= rutaEliminar %>/<%= fila[idCampo] %>" title="Reactivar">
-                                        Reactivar
+                                        data-url-eliminar="<%= rutaEliminar %>/<%= fila[idCampo] %>" title="Reactivate">
+                                        Reactivate
                                     </button>
                                 <% } %>                                         
                             </td>
@@ -72,7 +73,7 @@
                 <% } else { %>
                     <tr>
                         <td colspan="<%= columnas.length + 1 %>" class="text-center text-muted py-3">
-                            No hay registros en <%= entidad %>.
+                            No records to display.
                         </td>
                     </tr>
                 <% } %>

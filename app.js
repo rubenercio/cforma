@@ -13,9 +13,9 @@ const PORT = 3000;
 const pool = require('./config/db');
 
 pool.getConnection()
-    .then(() => console.log('Conectado a la BD ✔'))
+    .then(() => console.log('Connected to the database ✔'))
     .catch(err => {
-        console.error('Error al conectar a la BD ✘', err);
+        console.error('Could not connect to the database ✘', err);
         process.exit(1);
 });
 
@@ -70,36 +70,36 @@ app.use('/admin', requiereAdmin, adminRoutes);
 app.use('/api', apiRoutes);
 
 app.use((req, res, next) => {
-    // Si la petición iba a /api/..., responde con JSON
+    // Return JSON for API requests
     if (req.headers.accept?.includes('application/json') || req.xhr) {
-        return res.status(404).json({ error: 'Recurso de API no encontrado' });
+        return res.status(404).json({ error: 'API resource not found' });
     }
 
     res.status(404).render('error', {
-        titulo: '404 - Página no encontrada',
+        titulo: '404 - Page not found',
         status: 404,
-        mensaje: `La ruta "${req.originalUrl}" no existe en este servidor.`,
+        mensaje: `The path "${req.originalUrl}" does not exist on this server.`,
         usuario: req.session?.usuario || null
     });
 });
 
 app.use((err, req, res, next) => {
-    console.error('Error en el servidor:', err.code || err.name);
+    console.error('Server error:', err.code || err.name);
 
     const status = err.status || 500;
 
     if (req.originalUrl.startsWith('/api')) {
-        return res.status(status).json({ error: status >= 500 ? 'Error interno del servidor' : err.message });
+        return res.status(status).json({ error: status >= 500 ? 'Internal server error' : err.message });
     }
 
     res.status(status).render('error', {
         titulo: `Error ${status}`,
         status,
-        mensaje: status >= 500 ? 'Ha ocurrido un problema inesperado. Inténtalo de nuevo más tarde.' : err.message,
+        mensaje: status >= 500 ? 'An unexpected error occurred. Please try again later.' : err.message,
         usuario: req.session?.usuario || null
     });
 });
 
 app.listen(PORT, () => {
-    console.log(`Web del Centro en ejecución en http://localhost:${PORT}`);
+    console.log(`Training center website running at http://localhost:${PORT}`);
 });

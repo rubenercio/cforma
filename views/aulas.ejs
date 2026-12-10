@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Aulas</title>
+    <title>Classrooms</title>
     <link rel="icon" type="image/x-icon" href="/img/favicon.ico">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
@@ -16,9 +16,9 @@
             <div class="cabecera-vista d-flex align-items-center gap-3 p-3 mb-4 rounded-3">
                 <img class="icono-vista" src="/img/icono_aulas.png" alt="">
                 <div>
-                    <h1 class="h3 mb-1">Aulas del centro</h1>
+                    <h1 class="h3 mb-1">Classrooms</h1>
                     <p class="text-body-secondary mb-0">
-                        Consulta la ubicación, la capacidad, el equipamiento y los cursos impartidos en cada aula.</p>
+                        See each classroom's location, capacity, equipment, and courses.</p>
                 </div>
             </div>
             <% if (locals.aulas && aulas.length> 0) { %>
@@ -26,11 +26,11 @@
                     <table class="table table-hover align-middle mb-0 bg-body">
                         <thead class="cabecera-tabla">
                             <tr>
-                                <th>Aula</th>
-                                <th>Ubicación</th>
-                                <th>Capacidad</th>
-                                <th>Equipamiento</th>
-                                <th>Cursos impartidos</th>
+                                <th>Classroom</th>
+                                <th>Location</th>
+                                <th>Capacity</th>
+                                <th>Equipment</th>
+                                <th>Courses taught</th>
                             </tr>
                         </thead>
                         <tbody>
@@ -43,15 +43,15 @@
                                         <i class="bi bi-building text-primary" aria-hidden="true"></i>
                                         <%= a.edificio %>
                                         <% if (a.planta != null && a.planta !== '') { %>
-                                            <span class="text-muted small">(Planta <%= a.planta %>)</span>
+                                            <span class="text-muted small">(Floor <%= a.planta %>)</span>
                                         <% } %>
                                     </td>
                                     <td class="aula-dato-breve">
                                         <i class="bi bi-people" aria-hidden="true"></i>
-                                        <%= a.capacidad %> <%= Number(a.capacidad) === 1 ? 'plaza' : 'plazas' %>
+                                        <%= a.capacidad %> <%= Number(a.capacidad) === 1 ? 'seat' : 'seats' %>
                                     </td>
                                     <td class="small text-muted">
-                                        <%= a.equipamiento || 'Estándar' %>
+                                        <%= a.equipamiento || 'Standard' %>
                                     </td>
                                     <td class="small">                                        
                                         <% if (a.cursos_asignados.length > 0) { %>
@@ -61,7 +61,7 @@
                                                 <% }); %>
                                             </ul>
                                         <% } else { %>
-                                            <span class="text-muted fst-italic">Sin cursos asignados</span>
+                                            <span class="text-muted fst-italic">No courses assigned</span>
                                         <% } %>
                                     </td>
                                 </tr>
@@ -70,7 +70,7 @@
                     </table>
                 </div>
                 <% } else { %>
-                    <div class="alert alert-warning text-center">No hay aulas registradas en este momento.</div>
+                    <div class="alert alert-warning text-center">No classrooms are currently listed.</div>
                 <% } %>
         </main>
         <%- include('partials/footer') %>

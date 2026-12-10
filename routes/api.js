@@ -9,8 +9,8 @@ router.get('/cursos', async (req, res) => {
         const cursos = await cursosM.listar();
         return res.json(cursos);
     } catch (err) {
-        console.error('Error leyendo cursos:', err);
-        res.status(500).json({ error: 'No se pudieron cargar los cursos' });
+        console.error('Could not read courses:', err);
+        res.status(500).json({ error: 'Could not load the courses' });
     }
 });
 
@@ -19,8 +19,8 @@ router.get('/docentes', (req, res) => {
         const docentes = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'data', 'docentes.json'), 'utf8'));
         res.json(docentes);
     } catch (err) {
-        console.error('Error leyendo docentes:', err);
-        res.status(500).json({ error: 'No se pudieron cargar los docentes' });
+        console.error('Could not read instructors:', err);
+        res.status(500).json({ error: 'Could not load the instructors' });
     }
 });
 

@@ -4,7 +4,7 @@ const fechaFin = document.getElementById('curso-fin');
 function validarFechas() {
     const fechasInvertidas = fechaInicio.value && fechaFin.value && fechaFin.value < fechaInicio.value;
     fechaFin.setCustomValidity(fechasInvertidas
-        ? 'La fecha de finalización no puede ser anterior a la de inicio.'
+        ? 'The end date cannot be before the start date.'
         : '');
 }
 

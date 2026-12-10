@@ -11,7 +11,7 @@ async function actualizarMatriculas() {
         cache: 'no-store'
     });
     if (!respuesta.ok || respuesta.redirected) {
-        throw new Error('El cambio se guardó, pero no se pudo actualizar la vista. Recarga la página.');
+        throw new Error('Your change was saved. Reload the page to see the updated enrollment.');
     }
 
     const vista = new DOMParser().parseFromString(await respuesta.text(), 'text/html');
@@ -19,7 +19,7 @@ async function actualizarMatriculas() {
     const actualizados = vista.querySelectorAll(selectorMatriculas);
 
     if (actualizados.length !== tablasMatriculas.length * 2 || actualizados.length !== actuales.length) {
-        throw new Error('El cambio se guardó, pero no se pudo actualizar la vista. Recarga la página.');
+        throw new Error('Your change was saved. Reload the page to see the updated enrollment.');
     }
 
     const focoEnTabla = [...actuales].some(elemento => elemento.contains(document.activeElement));
@@ -34,7 +34,7 @@ document.addEventListener('click', async event => {
     if (!boton || actualizandoMatriculas) return;
 
     const cancelar = boton.dataset.accion === 'baja';
-    const mensaje = cancelar ? '¿Cancelar esta matrícula?' : '¿Reactivar esta matrícula?';
+    const mensaje = cancelar ? 'Cancel this enrollment?' : 'Reactivate this enrollment?';
     if (!confirm(mensaje)) return;
 
     actualizandoMatriculas = true;
@@ -45,7 +45,7 @@ document.addEventListener('click', async event => {
         });
         const datos = await respuesta.json();
         if (!respuesta.ok || !datos.ok) {
-            throw new Error(datos.error || 'No se pudo actualizar la matrícula.');
+            throw new Error(datos.error || 'Could not update the enrollment.');
         }
 
         await actualizarMatriculas();

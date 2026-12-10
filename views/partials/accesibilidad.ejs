@@ -1,36 +1,36 @@
 <button type="button" class="btn btn-primary position-fixed bottom-0 end-0 m-3 rounded-circle shadow"
     style="z-index: 1050;" data-bs-toggle="offcanvas" data-bs-target="#panelAccesibilidad"
-    aria-controls="panelAccesibilidad" aria-label="Abrir panel de accesibilidad">
+    aria-controls="panelAccesibilidad" aria-label="Open accessibility panel">
     <i class="bi bi-universal-access"></i>
 </button>
 
-<!-- Panel deslizante -->
+<!-- Slide-out panel -->
 <div class="offcanvas offcanvas-end" tabindex="-1" id="panelAccesibilidad" aria-labelledby="tituloAccesibilidad">
     <div class="offcanvas-header">
-        <h2 class="offcanvas-title h5" id="tituloAccesibilidad">Accesibilidad</h2>
-        <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Cerrar panel de accesibilidad"></button>
+        <h2 class="offcanvas-title h5" id="tituloAccesibilidad">Accessibility</h2>
+        <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close accessibility panel"></button>
     </div>
     <div class="offcanvas-body">
         <div class="mb-3">
-            <label class="form-label">Tema</label>
+            <label class="form-label">Theme</label>
             <div class="btn-group w-100" role="group">
-                <button type="button" class="btn btn-outline-secondary" data-tema="light">Claro</button>
-                <button type="button" class="btn btn-outline-secondary" data-tema="dark">Oscuro</button>
+                <button type="button" class="btn btn-outline-secondary" data-tema="light">Light</button>
+                <button type="button" class="btn btn-outline-secondary" data-tema="dark">Dark</button>
             </div>
         </div>
         
         <div class="mb-3">
-            <label class="form-label">Tamaño de fuente</label>
+            <label class="form-label">Font size</label>
             <div class="btn-group w-100" role="group">
-                <button type="button" class="btn btn-outline-secondary" data-fuente="16" aria-label="Tamaño de fuente normal">A</button>
-                <button type="button" class="btn btn-outline-secondary" data-fuente="18" aria-label="Tamaño de fuente grande">A+</button>
-                <button type="button" class="btn btn-outline-secondary" data-fuente="20" aria-label="Tamaño de fuente muy grande">A++</button>
+                <button type="button" class="btn btn-outline-secondary" data-fuente="16" aria-label="Default font size">A</button>
+                <button type="button" class="btn btn-outline-secondary" data-fuente="18" aria-label="Large font size">A+</button>
+                <button type="button" class="btn btn-outline-secondary" data-fuente="20" aria-label="Extra-large font size">A++</button>
             </div>
         </div>
         
         <div class="form-check form-switch">
             <input class="form-check-input" type="checkbox" id="toggleContraste">
-            <label class="form-check-label" for="toggleContraste">Alto contraste</label>
+            <label class="form-check-label" for="toggleContraste">High contrast</label>
         </div>
     </div>
 </div>

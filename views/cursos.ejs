@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="en">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Cursos</title>
+    <title>Courses</title>
     <link rel="icon" type="image/x-icon" href="/img/favicon.ico">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
         integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
@@ -22,22 +22,22 @@
         <div class="cabecera-vista d-flex align-items-center gap-3 p-3 mb-4 rounded-3">
             <img class="icono-vista" src="/img/icono_cursos.png" alt="">
             <div>
-                <h1 class="h3 mb-1">Catálogo de cursos</h1>
+                <h1 class="h3 mb-1">Course Catalog</h1>
                 <p class="text-body-secondary mb-0">
-                        Busca cursos por nombre o docente y consulta sus fechas y plazas disponibles.<% if (locals.usuario?.rol === 'alumno') { %>
-                            Inscríbete desde el catálogo si quedan plazas.<% } %>
+                        Search by course name or instructor to see dates and available seats.<% if (locals.usuario?.rol === 'alumno') { %>
+                            You can enroll here when seats are available.<% } %>
                     </p>
             </div>
         </div>
 
         <div class="row g-2 mb-4">
             <div class="col-12 col-md-5">
-                <input type="search" id="buscador" aria-label="Buscar cursos por nombre o docente" class="form-control"
-                    placeholder="Buscar por nombre o docente...">
+                <input type="search" id="buscador" aria-label="Search courses by name or instructor" class="form-control"
+                    placeholder="Search by name or instructor...">
             </div>
             <div class="col-6 col-md-4">
                 <button id="btnOrdenar" class="btn btn-outline-secondary w-100">
-                    <i class="bi bi-sort-down"></i> Ordenar por fecha (asc)
+                    <i class="bi bi-sort-down"></i> Sort by start date (oldest first)
                 </button>
             </div>
         </div>
@@ -48,13 +48,13 @@
             </div>
         <% } else if (locals.cursos && cursos.length === 0) { %> 
             <div id="mensajeVacio" class="alert alert-info" role="alert">
-                No hay cursos que coincidan con los filtros.
+                No courses match your filters.
             </div>
         <% } else { %>
             <div id="listaCursos" class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
                 <% cursos.forEach(c=> {
-                    const inicioFmt = new Date(c.fecha_inicio).toLocaleDateString('es-ES');
-                    const finFmt = new Date(c.fecha_fin).toLocaleDateString('es-ES');
+                    const inicioFmt = new Date(c.fecha_inicio).toLocaleDateString('en-GB');
+                    const finFmt = new Date(c.fecha_fin).toLocaleDateString('en-GB');
                     const plazas = Number(c.plazas);
                     const ocupadas = Number(c.ocupadas);
                     const pct = plazas > 0 ? Math.min(100, Math.max(0, Math.floor(ocupadas / plazas * 100))) : 0;
@@ -64,7 +64,7 @@
                         data-docente="<%= (c.docente || '').toLowerCase() %>"
                         data-fecha="<%= new Date(c.fecha_inicio).getTime() %>">
                         <div class="card h-100 shadow-sm">
-                            <img src="<%= c.imagen || '/img/noImage.jpg' %>" alt="Imagen de <%= c.nombre %>" class="card-img-top"
+                            <img src="<%= c.imagen || '/img/noImage.jpg' %>" alt="Image for <%= c.nombre %>" class="card-img-top"
                                 onerror="this.onerror=null; this.src='/img/noImage.jpg';">
             
                             <div class="card-body d-flex flex-column">
@@ -73,39 +73,39 @@
                                 </h5>
                                 <p class="card-text text-muted mb-1">
                                     <i class="bi bi-person-fill"></i>
-                                    <%= c.docente || 'Sin asignar' %>
+                                    <%= c.docente || 'Unassigned' %>
                                 </p>
                                 <p class="card-text text-muted mb-2">
                                     <i class="bi bi-calendar-event"></i>
                                     <%= inicioFmt %> — <%= finFmt %>
                                 </p>
                                 <div class="d-flex flex-wrap justify-content-between gap-1 small mb-1">
-                                    <span><strong><%= libres %></strong> <%= libres === 1 ? 'plaza libre' : 'plazas libres' %></span>
-                                    <span class="text-body-secondary"><%= pct %>% de ocupación</span>
+                                    <span><strong><%= libres %></strong> <%= libres === 1 ? 'seat available' : 'seats available' %></span>
+                                    <span class="text-body-secondary"><%= pct %>% full</span>
                                 </div>
                                 <div class="progress ocupacion-curso mb-3 rounded-pill" role="progressbar"
-                                    aria-label="Ocupaci&oacute;n de <%= c.nombre %>" aria-valuenow="<%= pct %>"
+                                    aria-label="Seats filled for <%= c.nombre %>" aria-valuenow="<%= pct %>"
                                     aria-valuemin="0" aria-valuemax="100"
-                                    aria-valuetext="<%= ocupadas %> de <%= plazas %> plazas ocupadas">
+                                    aria-valuetext="<%= ocupadas %> of <%= plazas %> seats filled">
                                     <div class="progress-bar rounded-pill <%= libres === 0 ? 'bg-danger' : 'bg-primary' %>"></div>
                                 </div>
             
                                 <div class="mt-auto d-flex justify-content-center align-items-center gap-4">
                                     <button type="button" class="btn btn-sm btn-info btn-ver-mas"
                                         data-curso="<%= JSON.stringify(c) %>">
-                                        <i class="bi bi-info-circle"></i> Ver más
+                                        <i class="bi bi-info-circle"></i> View details
                                     </button>
                                     <% if (usuario.rol=='alumno' && locals.matriculados) { %>
                                         <% if (matriculados.includes(c.id_curso)) { %>
                                             <button class="btn btn-sm btn-success">
-                                                <i class="bi bi-check-circle"></i> Matriculado
+                                                <i class="bi bi-check-circle"></i> Enrolled
                                             </button>
                                         <% } else if (c.disponibles <= 0) { %>
-                                            <button class="btn btn-sm btn-secondary" disabled>Sin plazas</button>
+                                            <button class="btn btn-sm btn-secondary" disabled>Full</button>
                                         <% } else { %>
                                             <form action="/matriculas/nueva/<%= c.id_curso %>" method="POST" class="m-0"
                                                 data-confirmar-matricula="<%= c.nombre %>">
-                                                <button type="submit" class="btn btn-sm btn-warning">Inscribirme</button>
+                                                <button type="submit" class="btn btn-sm btn-warning">Enroll</button>
                                             </form>
                                         <% } %>
                                     <% } %>
@@ -127,11 +127,11 @@
                 <div class="modal-header">
                     <h5 class="modal-title" id="modalTitulo"></h5>
                     <button type="button" class="btn-close" data-bs-dismiss="modal"
-                        aria-label="Cerrar"></button>
+                        aria-label="Close"></button>
                 </div>
                 <div class="modal-body" id="modalCuerpo"></div>
                 <div class="modal-footer">
-                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cerrar</button>
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
                 </div>
             </div>
         </div>

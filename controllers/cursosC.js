@@ -12,7 +12,7 @@ async function mostrarErrorFormulario(req, res, next, modo, status, errores) {
             docentesM.listar(), aulasM.listar()
         ]);
         return res.status(status).render('formulario', {
-            usuario: req.session.usuario, titulo: modo === 'editar' ? 'Editar Curso' : 'Nuevo Curso',
+            usuario: req.session.usuario, titulo: modo === 'editar' ? 'Edit Course' : 'New Course',
             entidad: 'cursos', modo, id, datos, errores, docentes, aulas
         });
     } catch (error) {
@@ -26,7 +26,7 @@ const cursosC = {
             const docentes = await docentesM.listar();
             const aulas = await aulasM.listar();            
             return res.render('formulario', { 
-                usuario: req.session.usuario || null, titulo: 'Nuevo Curso', entidad: 'cursos', modo: 'crear', id: {},
+                usuario: req.session.usuario || null, titulo: 'New Course', entidad: 'cursos', modo: 'crear', id: {},
                 datos: {}, docentes, aulas, errores: {} });
         } catch (err) {
             return next(err);
@@ -50,8 +50,8 @@ const cursosC = {
             await cursosM.nuevo(datos);
             return res.redirect('/admin?tab=cursos');
         } catch (error) {
-            console.error('Error al guardar cursos:', error.code);
-            return mostrarErrorFormulario(req, res, next, 'crear', 500, ['No se pudieron guardar los cambios. Inténtalo de nuevo.']);
+            console.error('Could not save courses:', error.code);
+            return mostrarErrorFormulario(req, res, next, 'crear', 500, ['Could not save your changes. Please try again.']);
         }
     },
 
@@ -65,7 +65,7 @@ const cursosC = {
         } catch (err) {
             console.log(err);
             return res.status(500).render('cursos', { usuario: req.session.usuario || null, cursos: {},
-                error: 'No se pudieron cargar los cursos'});
+                error: 'Could not load the courses'});
         }
     },
 
@@ -75,7 +75,7 @@ const cursosC = {
             const aulas = await aulasM.listar();
             const datos = await cursosM.buscar(req.params.id);
             return res.render('formulario', {
-                usuario: req.session.usuario || null, titulo: 'Editar Curso', entidad: 'cursos', modo: 'editar', id: datos.id_curso,
+                usuario: req.session.usuario || null, titulo: 'Edit Course', entidad: 'cursos', modo: 'editar', id: datos.id_curso,
                 datos, docentes, aulas, errores: {}
             });
         } catch (err) {
@@ -103,8 +103,8 @@ const cursosC = {
             if (['PLAZAS_INSUFICIENTES', 'CURSO_CON_MATRICULAS'].includes(error.code) || error.status === 404) {
                 return mostrarErrorFormulario(req, res, next, 'editar', error.status || 409, [error.message]);
             }
-            console.error('Error al guardar cursos:', error.code);
-            return mostrarErrorFormulario(req, res, next, 'editar', 500, ['No se pudieron guardar los cambios. Inténtalo de nuevo.']);
+            console.error('Could not save courses:', error.code);
+            return mostrarErrorFormulario(req, res, next, 'editar', 500, ['Could not save your changes. Please try again.']);
         }
     },
 
@@ -113,14 +113,14 @@ const cursosC = {
             const { id } = req.params;
             const filas = await cursosM.eliminar(id);
             if (filas !== 1) {
-                return res.status(409).json({ ok: false, error: 'El registro no existe o no se puede dar de baja en su estado actual.' });
+                return res.status(409).json({ ok: false, error: 'The record does not exist or cannot be deactivated in its current state.' });
             }
             return res.json({ ok: true });
         } catch (err) {
             if (err.code === 'CURSO_CON_MATRICULAS') {
                 return res.status(409).json({ ok: false, error: err.message });
             }
-            return res.status(500).json({ ok: false, error: 'Error al dar de baja' });
+            return res.status(500).json({ ok: false, error: 'Could not deactivate the record' });
         }
     },
 
@@ -128,12 +128,12 @@ const cursosC = {
         try {
             const filas = await cursosM.reactivar(req.params.id);
             if (filas !== 1) {
-                return res.status(409).json({ ok: false, error: 'El registro no existe o no se puede reactivar en su estado actual.' });
+                return res.status(409).json({ ok: false, error: 'The record does not exist or cannot be reactivated in its current state.' });
             }
-            return res.json({ ok: true, mensaje: 'Curso dado de alta correctamente' });
+            return res.json({ ok: true, mensaje: 'Course reactivated' });
         } catch (err) {
             console.error(err);
-            return res.status(500).json({ ok: false, error: 'Error al reactivar' });
+            return res.status(500).json({ ok: false, error: 'Could not reactivate the record' });
         }
     }
 }

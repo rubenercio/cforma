@@ -1,7 +1,7 @@
 [
     {
         "file": "juan-pardo.png",
-        "category": "Alumno",
+        "category": "Student",
         "x": 24,
         "y": 13,
         "width": 315,
@@ -9,7 +9,7 @@
     },
     {
         "file": "marta-rueda.png",
-        "category": "Alumno",
+        "category": "Student",
         "x": 387,
         "y": 13,
         "width": 313,
@@ -17,7 +17,7 @@
     },
     {
         "file": "gonzalo-ramirez.png",
-        "category": "Alumno",
+        "category": "Student",
         "x": 757,
         "y": 16,
         "width": 309,
@@ -25,7 +25,7 @@
     },
     {
         "file": "silvia-matute.png",
-        "category": "Alumno",
+        "category": "Student",
         "x": 1119,
         "y": 22,
         "width": 309,
@@ -33,7 +33,7 @@
     },
     {
         "file": "paola-fuertes.png",
-        "category": "Alumno",
+        "category": "Student",
         "x": 19,
         "y": 368,
         "width": 322,
@@ -41,7 +41,7 @@
     },
     {
         "file": "calixto-alonso.png",
-        "category": "Alumno",
+        "category": "Student",
         "x": 383,
         "y": 366,
         "width": 317,
@@ -49,7 +49,7 @@
     },
     {
         "file": "natalia-quintana.png",
-        "category": "Alumno",
+        "category": "Student",
         "x": 742,
         "y": 365,
         "width": 324,
@@ -57,7 +57,7 @@
     },
     {
         "file": "miguel-ventimiglia.png",
-        "category": "Alumno",
+        "category": "Student",
         "x": 1108,
         "y": 361,
         "width": 320,
@@ -65,7 +65,7 @@
     },
     {
         "file": "ramiro-garcia.png",
-        "category": "Alumno",
+        "category": "Student",
         "x": 19,
         "y": 722,
         "width": 320,
@@ -73,7 +73,7 @@
     },
     {
         "file": "nuria-carrillo.png",
-        "category": "Alumno",
+        "category": "Student",
         "x": 385,
         "y": 717,
         "width": 315,
@@ -81,7 +81,7 @@
     },
     {
         "file": "felipe-blanco.png",
-        "category": "Alumno",
+        "category": "Student",
         "x": 742,
         "y": 725,
         "width": 326,
@@ -89,7 +89,7 @@
     },
     {
         "file": "claudia-rodriguez.png",
-        "category": "Alumno",
+        "category": "Student",
         "x": 1108,
         "y": 717,
         "width": 320,

@@ -2,7 +2,7 @@
     {
         "nombre": "Gustavo Vázquez",
         "email": "gustavaz@ucm.es",
-        "especialidad": "Lengua italiana",
+        "especialidad": "Italian Language",
         "telefono": 74367324,
         "foto": "profe1.png",
         "activo": true
@@ -10,7 +10,7 @@
     {
         "nombre": "Laia Palau",
         "email": "laiapa@ucm.es",
-        "especialidad": "Biomecánica",
+        "especialidad": "Biomechanics",
         "telefono": 673485623,
         "foto": "profe2.png",
         "activo": true
@@ -18,7 +18,7 @@
     {
         "nombre": "José Ángel Hierro",
         "email": "josanhierro@ucm.es",
-        "especialidad": "Metalurgia ligera",
+        "especialidad": "Light Metallurgy",
         "telefono": 72835424,
         "foto": "profe3.png",
         "activo": true

@@ -31,10 +31,10 @@ const usuariosC = {
 
         } catch (err) {
             if (err.code === 'ER_DUP_ENTRY') {
-                return res.status(409).render('registro', { usuario: null, errores: [ 'Ese correo ya está registrado' ] });
+                return res.status(409).render('registro', { usuario: null, errores: [ 'This email is already registered' ] });
             }
-            console.error('Error de usuarios:', err.code);
-            return res.status(500).render('registro', { usuario: null, errores: [ 'Error interno al registrar' ] });
+            console.error('User error:', err.code);
+            return res.status(500).render('registro', { usuario: null, errores: [ 'An internal error occurred during registration' ] });
         }
     },
 
@@ -52,7 +52,7 @@ const usuariosC = {
         try {
             const usuario = await usuariosM.buscarPorCorreo(email);
             if (!usuario || !usuario.activo || !(await bcrypt.compare(password, usuario.password))) {
-                return res.render('login', { error: 'Credenciales incorrectas' });
+                return res.render('login', { error: 'Invalid credentials' });
             }
 
             req.session.usuario = {
@@ -60,8 +60,8 @@ const usuariosC = {
             };
             res.redirect('/');
         } catch (err) {
-            console.error('Error de usuarios:', err.code);
-            res.status(500).render('login', { usuario: null, error: 'Error interno al iniciar sesión' });
+            console.error('User error:', err.code);
+            res.status(500).render('login', { usuario: null, error: 'An internal error occurred during login' });
         }
     },
 
@@ -72,7 +72,7 @@ const usuariosC = {
     async cerrarSesion(req, res) {
         req.session.destroy((err) => {
             if (err) {
-                console.error('Error al cerrar sesión:', err);
+                console.error('Could not log out:', err);
                 return res.redirect('/');
             }
             res.clearCookie('connect.sid');
@@ -85,12 +85,12 @@ const usuariosC = {
             const { id } = req.params;
             const filas = await usuariosM.eliminar(id);
             if (filas !== 1) {
-                return res.status(409).json({ ok: false, error: 'El registro no existe o no se puede dar de baja en su estado actual.' });
+                return res.status(409).json({ ok: false, error: 'The record does not exist or cannot be deactivated in its current state.' });
             }
-            return res.json({ ok: true, mensaje: 'Usuario dado de baja correctamente' });
+            return res.json({ ok: true, mensaje: 'User deactivated' });
         } catch (err) {
-            console.error('Error de usuarios:', err.code);
-            return res.status(500).json({ ok: false, error: 'Error al dar de baja' });
+            console.error('User error:', err.code);
+            return res.status(500).json({ ok: false, error: 'Could not deactivate the record' });
         }
     },
 
@@ -99,12 +99,12 @@ const usuariosC = {
             const { id } = req.params;
             const filas = await usuariosM.reactivar(id);
             if (filas !== 1) {
-                return res.status(409).json({ ok: false, error: 'El registro no existe o no se puede reactivar en su estado actual.' });
+                return res.status(409).json({ ok: false, error: 'The record does not exist or cannot be reactivated in its current state.' });
             }
-            return res.json({ ok: true, mensaje: 'Usuario dado de alta correctamente' });
+            return res.json({ ok: true, mensaje: 'User reactivated' });
         } catch (err) {
-            console.error('Error de usuarios:', err.code);
-            return res.status(500).json({ ok: false, error: 'Error al reactivar' });
+            console.error('User error:', err.code);
+            return res.status(500).json({ ok: false, error: 'Could not reactivate the record' });
         }
     },
 
@@ -113,10 +113,10 @@ const usuariosC = {
             const id = req.params.id;
             const datos = await usuariosM.buscarPorId(id);
             if (!datos) {
-                return next(Object.assign(new Error('El usuario no existe.'), { status: 404 }));
+                return next(Object.assign(new Error('The user does not exist.'), { status: 404 }));
             }
             return res.render('formulario', {
-                usuario: req.session.usuario, titulo: 'Editar Usuario', entidad: 'usuarios',
+                usuario: req.session.usuario, titulo: 'Edit User', entidad: 'usuarios',
                 modo: 'editar', id, datos, errores: []
             });
         } catch (error) {
@@ -129,7 +129,7 @@ const usuariosC = {
         const { nombre, email, rol, activo, password } = req.body;
         const datos = { nombre, email, rol, activo };
         const mostrarErrores = (status, errores) => res.status(status).render('formulario', {
-            usuario: req.session.usuario, titulo: 'Editar Usuario', entidad: 'usuarios',
+            usuario: req.session.usuario, titulo: 'Edit User', entidad: 'usuarios',
             modo: 'editar', id, datos, errores
         });
 
@@ -141,12 +141,12 @@ const usuariosC = {
 
             const hash = password ? await bcrypt.hash(password, 10) : null;
             if ((await usuariosM.editar({ ...datos, id, password: hash })) === 0) {
-                return mostrarErrores(404, ['El usuario no existe.']);
+                return mostrarErrores(404, ['The user does not exist.']);
             }
             return res.redirect('/admin?tab=usuarios');
         } catch (error) {
             if (error.code === 'ER_DUP_ENTRY') {
-                return mostrarErrores(409, ['Ese correo ya está registrado.']);
+                return mostrarErrores(409, ['This email is already registered.']);
             }
             return next(error);
         }

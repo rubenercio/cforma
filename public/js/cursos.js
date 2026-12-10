@@ -1,6 +1,6 @@
 document.querySelectorAll('[data-confirmar-matricula]').forEach(formulario => {
     formulario.addEventListener('submit', event => {
-        if (!confirm(`¿Matricularte en ${formulario.dataset.confirmarMatricula}?`)) {
+        if (!confirm(`Enroll in ${formulario.dataset.confirmarMatricula}?`)) {
             event.preventDefault();
         }
     });
@@ -40,19 +40,19 @@ function abrirModal(curso) {
     cuerpo.innerHTML = '';
 
     const desc = document.createElement('p');
-    desc.textContent = curso.descripcion || 'Sin descripción disponible.';
+    desc.textContent = curso.descripcion || 'No description available.';
     cuerpo.appendChild(desc);
 
     const ul = document.createElement('ul');
     ul.className = 'list-group list-group-flush';
 
     const campos = [
-        ['Docente responsable', curso.docente || 'Sin asignar'],
-        ['Aula asignada', curso.aula || 'Por determinar'],
-        ['Fecha de inicio', new Date(curso.fecha_inicio).toLocaleDateString('es-ES')],
-        ['Fecha de finalización', new Date(curso.fecha_fin).toLocaleDateString('es-ES')],
-        ['Horario', curso.horario || 'No especificado'],
-        ['Ocupación', `${curso.ocupadas}/${curso.plazas}`]
+        ['Instructor', curso.docente || 'Unassigned'],
+        ['Classroom', curso.aula || 'To be determined'],
+        ['Start date', new Date(curso.fecha_inicio).toLocaleDateString('en-GB')],
+        ['End date', new Date(curso.fecha_fin).toLocaleDateString('en-GB')],
+        ['Schedule', curso.horario || 'Unspecified'],
+        ['Seats filled', `${curso.ocupadas}/${curso.plazas}`]
     ];
 
     campos.forEach(([etiqueta, valor]) => {
@@ -97,7 +97,7 @@ buscador.addEventListener('input', aplicarFiltros);
 btnOrdenar.addEventListener('click', () => {
     ordenAsc = !ordenAsc;
     btnOrdenar.innerHTML = ordenAsc
-        ? '<i class="bi bi-sort-down"></i> Ordenar por fecha (asc)'
-        : '<i class="bi bi-sort-up"></i> Ordenar por fecha (desc)';
+        ? '<i class="bi bi-sort-down"></i> Sort by start date (oldest first)'
+        : '<i class="bi bi-sort-up"></i> Sort by start date (newest first)';
     aplicarFiltros();
 });

@@ -102,38 +102,38 @@ INSERT INTO usuarios (id_usuario, nombre, email, password, rol, fecha_registro, 
 (112, 'Pablo Prieto', 'pablo.prieto@cforma.test', '$2b$10$Z/NPZVVEfAmnobct5dxzR.SLMqBbjyveXNyyikFNbn1ePuWDIJ/cW', 'alumno', '2026-11-02 10:00:00', 1);
 
 INSERT INTO docentes (id_docente, nombre, email, especialidad, telefono, foto, activo) VALUES
-(1, 'Miguel García', 'miguel.garcia@cforma.test', 'Desarrollo web', '600 001 101', 'img/docentes/docente01.png', 1),
-(2, 'Ana López', 'ana.lopez@cforma.test', 'Bases de datos', '600 002 102', 'img/docentes/docente02.png', 1),
-(3, 'Javier Ramos', 'javier.ramos@cforma.test', 'Ciberseguridad', '600 003 103', 'img/docentes/docente03.png', 1),
-(4, 'Elena Salas', 'elena.salas@cforma.test', 'Análisis de datos', '600 004 104', 'img/docentes/docente04.png', 1),
-(5, 'Carmen Soto', 'carmen.soto@cforma.test', 'Inteligencia artificial', '600 005 105', 'img/docentes/docente05.png', 1),
-(6, 'David Martín', 'david.martin@cforma.test', 'Marketing digital', '600 006 106', 'img/docentes/docente06.png', 1),
-(7, 'Beatriz Vega', 'beatriz.vega@cforma.test', 'Diseño gráfico', '600 007 107', 'img/docentes/docente07.png', 1),
-(8, 'Luis Moreno', 'luis.moreno@cforma.test', 'Ofimática', '600 008 108', 'img/docentes/docente08.png', 1),
-(9, 'Marta Ibáñez', 'marta.ibanez@cforma.test', 'Programación Python', '600 009 109', 'img/docentes/docente09.png', 1),
-(10, 'Andrés Pérez', 'andres.perez@cforma.test', 'Sistemas informáticos', '600 010 110', 'img/docentes/docente10.png', 1),
-(11, 'Natalia Cruz', 'natalia.cruz@cforma.test', 'Gestión de proyectos', '600 011 111', 'img/docentes/docente11.png', 1),
-(12, 'Óscar Gil', 'oscar.gil@cforma.test', 'Accesibilidad web', '600 012 112', 'img/docentes/docente12.png', 1);
+(1, 'Miguel García', 'miguel.garcia@cforma.test', 'Web Development', '600 001 101', 'img/docentes/docente01.png', 1),
+(2, 'Ana López', 'ana.lopez@cforma.test', 'Databases', '600 002 102', 'img/docentes/docente02.png', 1),
+(3, 'Javier Ramos', 'javier.ramos@cforma.test', 'Cybersecurity', '600 003 103', 'img/docentes/docente03.png', 1),
+(4, 'Elena Salas', 'elena.salas@cforma.test', 'Data Analysis', '600 004 104', 'img/docentes/docente04.png', 1),
+(5, 'Carmen Soto', 'carmen.soto@cforma.test', 'Artificial Intelligence', '600 005 105', 'img/docentes/docente05.png', 1),
+(6, 'David Martín', 'david.martin@cforma.test', 'Digital Marketing', '600 006 106', 'img/docentes/docente06.png', 1),
+(7, 'Beatriz Vega', 'beatriz.vega@cforma.test', 'Graphic Design', '600 007 107', 'img/docentes/docente07.png', 1),
+(8, 'Luis Moreno', 'luis.moreno@cforma.test', 'Office Productivity', '600 008 108', 'img/docentes/docente08.png', 1),
+(9, 'Marta Ibáñez', 'marta.ibanez@cforma.test', 'Python Programming', '600 009 109', 'img/docentes/docente09.png', 1),
+(10, 'Andrés Pérez', 'andres.perez@cforma.test', 'Computer Systems', '600 010 110', 'img/docentes/docente10.png', 1),
+(11, 'Natalia Cruz', 'natalia.cruz@cforma.test', 'Project Management', '600 011 111', 'img/docentes/docente11.png', 1),
+(12, 'Óscar Gil', 'oscar.gil@cforma.test', 'Web Accessibility', '600 012 112', 'img/docentes/docente12.png', 1);
 
 INSERT INTO aulas (id_aula, nombre, edificio, planta, capacidad, equipamiento, estado) VALUES
-(1, 'Aula 101', 'Edificio A', '1', 30, 'Proyector, pizarra, wifi', 'activa'),
-(2, 'Aula TIC 201', 'Edificio A', '2', 24, '24 ordenadores, proyector, wifi', 'activa'),
-(3, 'Sala de seminarios', 'Edificio B', '0', 18, 'Pantalla, videoconferencia', 'activa'),
-(4, 'Taller 1', 'Edificio B', '1', 20, 'Equipamiento de taller, mesas de trabajo', 'activa'),
-(5, 'Aula colaborativa', 'Edificio C', '1', 28, 'Mesas móviles, panel digital', 'activa'),
-(6, 'Salón de actos', 'Edificio C', '0', 80, 'Proyección, sonido, micrófonos', 'activa'),
-(7, 'Aula 302', 'Edificio A', '3', 25, 'Proyector, wifi', 'activa'),
-(8, 'Laboratorio 2', 'Edificio B', '2', 16, 'Puestos de prácticas, material de laboratorio', 'inactiva');
+(1, 'Classroom 101', 'Building A', '1', 30, 'Projector, whiteboard, Wi-Fi', 'activa'),
+(2, 'Computer Lab 201', 'Building A', '2', 24, '24 computers, projector, Wi-Fi', 'activa'),
+(3, 'Seminar Room', 'Building B', '0', 18, 'Screen, video conferencing', 'activa'),
+(4, 'Workshop 1', 'Building B', '1', 20, 'Workshop equipment, workbenches', 'activa'),
+(5, 'Collaborative Classroom', 'Building C', '1', 28, 'Movable tables, digital display', 'activa'),
+(6, 'Auditorium', 'Building C', '0', 80, 'Projection, sound system, microphones', 'activa'),
+(7, 'Classroom 302', 'Building A', '3', 25, 'Projector, Wi-Fi', 'activa'),
+(8, 'Lab 2', 'Building B', '2', 16, 'Workstations, lab equipment', 'inactiva');
 
 INSERT INTO cursos (id_curso, id_docente, id_aula, nombre, descripcion, fecha_inicio, fecha_fin, horario, plazas, imagen, estado) VALUES
-(1, 1, 2, 'Desarrollo web con JavaScript', 'HTML, CSS, JavaScript y aplicaciones web interactivas.', '2027-01-11', '2027-03-12', 'Lunes y miércoles 17:00-19:00', 20, 'img/cursos/curso01.png', 'activo'),
-(2, 2, 1, 'Bases de datos relacionales', 'Modelado relacional, SQL y MariaDB.', '2027-01-18', '2027-03-19', 'Martes y jueves 17:00-19:00', 22, 'img/cursos/curso02.png', 'activo'),
-(3, 3, 3, 'Fundamentos de ciberseguridad', 'Amenazas comunes, controles y seguridad web.', '2027-02-01', '2027-04-16', 'Viernes 16:00-19:00', 15, 'img/cursos/curso03.png', 'activo'),
-(4, 4, 5, 'Análisis de datos', 'Preparación, análisis y visualización de datos.', '2027-02-08', '2027-04-30', 'Lunes y miércoles 18:00-20:00', 24, 'img/cursos/curso04.png', 'activo'),
-(5, 5, 6, 'Introducción a la inteligencia artificial', 'Conceptos, herramientas y casos de uso responsables.', '2027-03-01', '2027-05-07', 'Martes 16:00-19:00', 40, 'img/cursos/curso05.png', 'activo'),
-(6, 6, 7, 'Marketing digital', 'Estrategia de contenidos y medición de campañas.', '2027-03-08', '2027-05-21', 'Jueves 17:00-19:00', 20, 'img/cursos/curso06.png', 'activo'),
-(7, 7, 4, 'Diseño gráfico digital', 'Principios visuales y herramientas de diseño.', '2027-04-05', '2027-06-04', 'Miércoles 16:00-19:00', 18, 'img/cursos/curso07.png', 'activo'),
-(8, 8, 1, 'Herramientas de ofimática', 'Documentos, hojas de cálculo y presentaciones.', '2027-01-25', '2027-03-26', 'Viernes 16:00-18:00', 25, 'img/cursos/curso08.png', 'inactivo');
+(1, 1, 2, 'Web Development with JavaScript', 'HTML, CSS, JavaScript, and interactive web applications.', '2027-01-11', '2027-03-12', 'Mondays and Wednesdays 17:00-19:00', 20, 'img/cursos/curso01.png', 'activo'),
+(2, 2, 1, 'Relational Databases', 'Relational modeling, SQL, and MariaDB.', '2027-01-18', '2027-03-19', 'Tuesdays and Thursdays 17:00-19:00', 22, 'img/cursos/curso02.png', 'activo'),
+(3, 3, 3, 'Cybersecurity Fundamentals', 'Common threats, controls, and web security.', '2027-02-01', '2027-04-16', 'Fridays 16:00-19:00', 15, 'img/cursos/curso03.png', 'activo'),
+(4, 4, 5, 'Data Analysis', 'Data preparation, analysis, and visualization.', '2027-02-08', '2027-04-30', 'Mondays and Wednesdays 18:00-20:00', 24, 'img/cursos/curso04.png', 'activo'),
+(5, 5, 6, 'Introduction to Artificial Intelligence', 'Concepts, tools, and responsible use cases.', '2027-03-01', '2027-05-07', 'Tuesdays 16:00-19:00', 40, 'img/cursos/curso05.png', 'activo'),
+(6, 6, 7, 'Digital Marketing', 'Content strategy and campaign measurement.', '2027-03-08', '2027-05-21', 'Thursdays 17:00-19:00', 20, 'img/cursos/curso06.png', 'activo'),
+(7, 7, 4, 'Digital Graphic Design', 'Visual principles and design tools.', '2027-04-05', '2027-06-04', 'Wednesdays 16:00-19:00', 18, 'img/cursos/curso07.png', 'activo'),
+(8, 8, 1, 'Office Productivity Tools', 'Documents, spreadsheets, and presentations.', '2027-01-25', '2027-03-26', 'Fridays 16:00-18:00', 25, 'img/cursos/curso08.png', 'inactivo');
 
 INSERT INTO matriculas (id_matricula, id_usuario, id_curso, fecha_matricula, estado) VALUES
 (1, 101, 1, '2026-11-05 10:00:00', 'activa'),

@@ -6,7 +6,7 @@ async function mostrarErrorFormulario(req, res, next, modo, status, errores) {
         const id = modo === 'editar' ? req.params.id : null;
         const datos = { ...req.body };
         return res.status(status).render('formulario', {
-            usuario: req.session.usuario, titulo: modo === 'editar' ? 'Editar Docente' : 'Nuevo Docente',
+            usuario: req.session.usuario, titulo: modo === 'editar' ? 'Edit Instructor' : 'New Instructor',
             entidad: 'docentes', modo, id, datos, errores
         });
     } catch (error) {
@@ -17,7 +17,7 @@ async function mostrarErrorFormulario(req, res, next, modo, status, errores) {
 const docentesC = {
     async mostrarNuevoDocente(req, res, next) {
         try {
-            return res.render('formulario', { usuario: req.session.usuario, titulo: 'Nuevo Docente', entidad: 'docentes',
+            return res.render('formulario', { usuario: req.session.usuario, titulo: 'New Instructor', entidad: 'docentes',
                  modo: 'crear', id: null, datos: {}, errores: {} });
         } catch (err) {
             next(err);
@@ -43,10 +43,10 @@ const docentesC = {
             return res.redirect('/admin?tab=docentes');
         } catch (error) {
             if (error.code === 'ER_DUP_ENTRY') {
-                return mostrarErrorFormulario(req, res, next, 'crear', 409, ['El correo ya está asignado a otro docente.']);
+                return mostrarErrorFormulario(req, res, next, 'crear', 409, ['This email is already assigned to another instructor.']);
             }
-            console.error('Error al guardar docentes:', error.code);
-            return mostrarErrorFormulario(req, res, next, 'crear', 500, ['No se pudieron guardar los cambios. Inténtalo de nuevo.']);
+            console.error('Could not save instructors:', error.code);
+            return mostrarErrorFormulario(req, res, next, 'crear', 500, ['Could not save your changes. Please try again.']);
         }
     },
 
@@ -54,7 +54,7 @@ const docentesC = {
         try {
             const datos = await docentesM.buscar(req.params.id);
             return res.render('formulario', {
-                usuario: req.session.usuario, titulo: 'Editar Docente', entidad: 'docentes',
+                usuario: req.session.usuario, titulo: 'Edit Instructor', entidad: 'docentes',
                 modo: 'editar', id: req.params.id, datos, errores: {}
             });
         } catch (err) {
@@ -78,18 +78,18 @@ const docentesC = {
             const datos = { ...req.body, id_docente: req.params.id };
             datos.foto = req.file ? `imagenes/${req.file.filename}` : null;
             if ((await docentesM.editar(datos)) === 0) {
-                throw Object.assign(new Error('El docente no existe.'), { status: 404 });
+                throw Object.assign(new Error('The instructor does not exist.'), { status: 404 });
             }
             return res.redirect('/admin?tab=docentes');
         } catch (error) {
             if (error.code === 'ER_DUP_ENTRY') {
-                return mostrarErrorFormulario(req, res, next, 'editar', 409, ['El correo ya está asignado a otro docente.']);
+                return mostrarErrorFormulario(req, res, next, 'editar', 409, ['This email is already assigned to another instructor.']);
             }
             if (error.status === 404) {
                 return mostrarErrorFormulario(req, res, next, 'editar', 404, [error.message]);
             }
-            console.error('Error al guardar docentes:', error.code);
-            return mostrarErrorFormulario(req, res, next, 'editar', 500, ['No se pudieron guardar los cambios. Inténtalo de nuevo.']);
+            console.error('Could not save instructors:', error.code);
+            return mostrarErrorFormulario(req, res, next, 'editar', 500, ['Could not save your changes. Please try again.']);
         }
     },
 
@@ -99,8 +99,8 @@ const docentesC = {
             return res.render('docentes', { usuario: req.session.usuario || null, docentes });
 
         } catch (err) {
-            res.status(500).render('error', { titulo: '500 - Error del servidor', status: 500, 
-                mensaje: 'No se pudieron cargar los docentes', usuario: req.session.usuario || null });
+            res.status(500).render('error', { titulo: '500 - Server error', status: 500,
+                mensaje: 'Could not load the instructors', usuario: req.session.usuario || null });
         }
     },
 
@@ -109,15 +109,15 @@ const docentesC = {
             const { id }= req.params;
             const filas = await docentesM.eliminar(id);
             if (filas !== 1) {
-                return res.status(409).json({ ok: false, error: 'El registro no existe o no se puede dar de baja en su estado actual.' });
+                return res.status(409).json({ ok: false, error: 'The record does not exist or cannot be deactivated in its current state.' });
             }
-            return res.json({ ok: true, mensaje: 'Docente dado de baja correctamente' });
+            return res.json({ ok: true, mensaje: 'Instructor deactivated' });
         } catch (err) {
             console.error(err);
             if (err.code == 'CURSOS_ASIGNADOS') {
                 return res.status(409).json({ ok: false, error: err.message })
             }
-            return res.status(500).json({ ok: false, error: 'Error al dar de baja' });
+            return res.status(500).json({ ok: false, error: 'Could not deactivate the record' });
         }
     },
 
@@ -125,12 +125,12 @@ const docentesC = {
         try {
             const filas = await docentesM.reactivar(req.params.id);
             if (filas !== 1) {
-                return res.status(409).json({ ok: false, error: 'El registro no existe o no se puede reactivar en su estado actual.' });
+                return res.status(409).json({ ok: false, error: 'The record does not exist or cannot be reactivated in its current state.' });
             }
-            return res.json({ ok: true, mensaje: 'Docente dado de alta correctamente' });
+            return res.json({ ok: true, mensaje: 'Instructor reactivated' });
         } catch (err) {
             console.error(err);
-            return res.status(500).json({ ok: false, error: 'Error al reactivar' });
+            return res.status(500).json({ ok: false, error: 'Could not reactivate the record' });
         }
     }
 }

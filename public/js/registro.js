@@ -23,19 +23,19 @@ form.addEventListener('submit', async (e) => {
     const { nombre, email, password, repass } = form.elements;
 
     [nombre].forEach(campo => {
-        if (!campo.value.trim()) { marcarError(campo, 'Campo obligatorio'); ok = false; }
+        if (!campo.value.trim()) { marcarError(campo, 'Required field'); ok = false; }
         else marcarOk(campo);
     });
 
-    if (!regexEmail.test(email.value)) { marcarError(email, 'Correo electrónico no válido'); ok = false; }
+    if (!regexEmail.test(email.value)) { marcarError(email, 'Invalid email address'); ok = false; }
     else marcarOk(email);
 
     if (!regexPass.test(password.value)) {
-        marcarError(password, 'La contraseña no cumple los requisitos'); ok = false;
+        marcarError(password, 'The password does not meet the requirements'); ok = false;
     } else marcarOk(password);
 
     if (repass.value !== password.value || !repass.value) {
-        marcarError(repass, 'Las contraseñas no coinciden'); ok = false;
+        marcarError(repass, 'The passwords do not match'); ok = false;
     } else marcarOk(repass);
 
     if (!ok) {

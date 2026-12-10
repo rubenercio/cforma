@@ -10,7 +10,7 @@ const responderAccesoDenegado = (req, res, status, mensaje) => {
     }
 
     return res.status(status).render('error', {
-        titulo: '403 - Acceso denegado',
+        titulo: '403 - Access denied',
         status,
         mensaje,
         usuario: req.session.usuario
@@ -19,7 +19,7 @@ const responderAccesoDenegado = (req, res, status, mensaje) => {
 
 const requiereSesion = (req, res, next) => {
     if (!req.session.usuario) {
-        return responderAccesoDenegado(req, res, 401, 'Debes iniciar sesión.');
+        return responderAccesoDenegado(req, res, 401, 'Please log in.');
     }
     return next();
 };
@@ -31,7 +31,7 @@ const requiereRol = (rol, mensaje) => (req, res, next) => requiereSesion(req, re
     return next();
 });
 
-const requiereAdmin = requiereRol('admin', 'No tienes permisos de administrador para acceder a esta función.');
-const requiereAlumno = requiereRol('alumno', 'Debes ser alumno para acceder a esta función.');
+const requiereAdmin = requiereRol('admin', 'Administrator permissions are required to access this feature.');
+const requiereAlumno = requiereRol('alumno', 'Only students can access this feature.');
 
 module.exports = { requiereSesion, requiereAdmin, requiereAlumno };

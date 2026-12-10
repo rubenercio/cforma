@@ -11,7 +11,7 @@ const upload = multer({
     fileFilter(req, file, cb) {
         const extension = path.extname(file.originalname).toLowerCase();
         if (!extensiones.has(extension)) {
-            const error = new Error('Selecciona una imagen JPG, JPEG, PNG o WebP.');
+            const error = new Error('Select a JPG, JPEG, PNG, or WebP image.');
             error.status = 400;
             return cb(error);
         }
@@ -25,12 +25,12 @@ const subirImagen = (campo) => {
     return (req, res, next) => procesar(req, res, (error) => {
         if (error?.code === 'LIMIT_FILE_SIZE') {
             error.status = 413;
-            error.message = 'La imagen no puede superar los 2 MB.';
+            error.message = 'The image must be 2 MB or smaller.';
         }
         if (error) {
             req.errorImagen = {
                 status: error.status || 400,
-                mensaje: error.status ? error.message : 'No se pudo procesar la subida de la imagen.'
+                mensaje: error.status ? error.message : 'Could not process the image upload.'
             };
             req.body ??= {};
         }
